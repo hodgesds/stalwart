@@ -119,6 +119,10 @@ Only fields actually present in each configured JSON document are editable.
 Unconfigured components show a setup message. History requires the existing
 operations/history companion policy; mail recovery requires its separate native
 policy. A management grant does not bypass either component's authorization.
+See [host history setup](HISTORY_SETUP.md) to install/start the collector and
+connect existing history readers. Collector settings can remain host-managed
+while the live dashboard works; do not bind its root-only credential file as a
+management settings document.
 This UI is not an upstream Enterprise dashboard/history/tenant implementation.
 Topology changes, creating bindings, migrations, key rotation and granting access
 remain host/native-administration operations.

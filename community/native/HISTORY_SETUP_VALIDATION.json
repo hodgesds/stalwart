@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-29",
+  "branch": "community/mail-operations-v1.4.0",
+  "base_commit": "b64282bf6",
+  "private_connector_tests": {
+    "passed": true,
+    "count": 17,
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 community/native/test-connect-history.py",
+    "scope": "Disposable private files, existing reader grants, credential separation, conflicting outputs, symlinks/hardlinks, loopback restriction, authenticated exact-source probe and redirect rejection"
+  },
+  "management_browser": {
+    "passed": true,
+    "count": 29,
+    "viewports": [1280, 390],
+    "scope": "Current JavaScript against a synthetic loopback API, including history setup errors and host-managed settings; native authorization tested separately"
+  },
+  "native_integration": {
+    "passed": true,
+    "count": 7,
+    "scope": "New connector with authenticated probe, disposable native accounts/API keys, actual native operations API and actual local collector with two sources; management and collector input bytes preserved",
+    "native_binary_sha256": "2358bc3303deafd357b5a7ecdbc7ad988d05bc0f5df9d03a4c05abd8564a88ee",
+    "limits": "Prebuilt AGPL3 native fixture has unchanged operations API; no new main binary build. Collector fixture has identical Rust source to current checkout but predates its libc 0.2.192 dependency update. New UI JavaScript validated separately."
+  },
+  "installer": {
+    "bash_syntax_passed": true,
+    "non_root_rejection_passed": true,
+    "systemd_installation_executed": false,
+    "limits": "Root installation, current release collector build, host SQLite version, systemd hardening, native exporter configuration and staging mail remain host acceptance steps."
+  },
+  "scope_preservation": {
+    "passed": true,
+    "base": "8bfeff87acb50e58a4a101fc65802dee424736d6",
+    "protected_files": 202,
+    "protected_snippets": 2511,
+    "fully_protected_files": 93
+  },
+  "mail_sent": false,
+  "production_data_used": false,
+  "deployed": false,
+  "pushed": false
+}

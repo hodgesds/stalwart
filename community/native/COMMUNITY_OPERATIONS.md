@@ -27,6 +27,11 @@ instance-operations permission and use a dedicated least-privilege API key.
 
 ## Private startup configuration
 
+For the standard local systemd layout, use the [history setup installer and
+runbook](HISTORY_SETUP.md). It preserves existing management grants and collector
+credentials, installs/starts the collector and connects only its read credential.
+The manual policy format below also supports custom host layouts.
+
 Set `STALWART_COMMUNITY_OPERATIONS_FILE` to an absolute private regular JSON file
 (mode 0600, no group/other permissions). It is loaded once before listeners start;
 malformed/unsafe policy fails startup. Restart to apply reviewed changes. A reload

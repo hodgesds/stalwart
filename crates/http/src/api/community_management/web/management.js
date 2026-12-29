@@ -83,6 +83,14 @@
     recovery_not_configured: 'Retained-mail recovery is not configured for this instance.',
     restore_requires_review: 'This restore conflicts with an existing operation or requires review. It has not been retried.',
   };
+  const historyErrors = {
+    disabled: 'Delivery history is not connected. A host administrator must configure the local history collector and its operations connection.',
+    unavailable: 'The delivery-history connection is unavailable. A host administrator must review its private policy.',
+    history_unavailable: 'The history collector could not be reached or verified. A host administrator must check the collector service, source and read credential.',
+    operator_not_allowed: 'Your management login is valid, but this account is not authorized by the history connection policy.',
+    rate_limited: 'Too many history requests. Wait briefly before refreshing.',
+    busy: 'The history connection is busy. Wait briefly before refreshing.',
+  };
   async function request(path, options = {}) {
     const session = generation, credential = token;
     if (!credential) throw new Error('Sign in to continue.');
@@ -97,7 +105,10 @@
       const value = await response.json().catch(() => null);
       if (session !== generation || credential !== token) throw new DOMException('Session ended', 'AbortError');
       if (response.status === 401) { reset('Your session ended. Sign in again.'); throw new DOMException('Session ended', 'AbortError'); }
-      if (!response.ok) throw new Error(errors[value?.error] || (response.status === 403 ? 'Access denied. Your current account or token lacks the required permission.' : 'The request could not be completed. Refresh or check the service.'));
+      if (!response.ok) {
+        const history = path.startsWith('/api/community/operations/');
+        throw new Error((history && historyErrors[value?.error]) || errors[value?.error] || (history && response.status === 404 ? historyErrors.disabled : response.status === 403 ? 'Access denied. Your current account or token lacks the required permission.' : 'The request could not be completed. Refresh or check the service.'));
+      }
       return value;
     } finally { pending.delete(controller); }
   }
@@ -200,7 +211,7 @@
   }
   function renderDocument(feature, doc, session, view) {
     const card = panel('Configuration', 'Only approved settings are exposed. Credentials, file paths and access grants are managed separately on the host.');
-    if (!doc.configured) { card.append(note('No configuration is registered for this feature. A host administrator must connect its policy before settings can be managed here.')); return card; }
+    if (!doc.configured) { card.append(note(feature.id === 'history' ? 'Collector settings are managed on the host. Dashboard data uses a separately configured history connection; this settings notice does not indicate whether that connection is working.' : 'No configuration is registered for this feature. A host administrator must connect its policy before settings can be managed here.')); return card; }
     if (doc.inventory?.length) {
       const keys = [...new Set(doc.inventory.flatMap(row => Object.keys(row)))];
       card.append(table(keys.map(k => k.replaceAll('_', ' ')), doc.inventory.map(row => keys.map(k => row[k]))));

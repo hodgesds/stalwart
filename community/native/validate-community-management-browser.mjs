@@ -17,6 +17,7 @@ const csp = "default-src 'none'; script-src 'self'; style-src 'self'; connect-sr
 const key = 'API_' + 'A'.repeat(38), viewer = 'API_' + 'B'.repeat(38);
 const features = ['history','recovery','replicas','shards','directories','provisioning','backups','certificates','feedback','secrets','branding'];
 let title = 'Fixture management', revision = '1'.repeat(64), writes = [], oauth = null, delayed = false, held = [];
+let historyFailure = null, historySettings = true;
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 function json(response, status, value) { response.writeHead(status, {'Content-Type':'application/json','Cache-Control':'no-store','Content-Security-Policy':csp}); response.end(JSON.stringify(value)); }
 const server = http.createServer(async (request,response) => {
@@ -49,6 +50,7 @@ const server = http.createServer(async (request,response) => {
   if(url.pathname===base+'/jobs')return json(response,200,{jobs:[]});
   if(url.pathname.startsWith(base+'/documents/')) {
     const feature=url.pathname.split('/').pop();
+    if(feature==='history' && !historySettings)return json(response,200,{configured:false,feature,fields:[],inventory:[]});
     if(request.method==='POST') {
       if(readOnly)return json(response,403,{error:'permission_denied'});
       const body=JSON.parse(raw);writes.push({path:url.pathname,body,headers:request.headers});
@@ -67,6 +69,7 @@ const server = http.createServer(async (request,response) => {
   if(url.pathname.startsWith(base+'/actions/'))return json(response,200,{state:{ActiveState:'inactive',Result:'success'},current_unit_state_only:true});
   if(url.pathname===base+'/native/recovery/records')return json(response,200,{records:[{id:'b'.repeat(32),sourceAccountId:12,capturedAt:1700000000,expiresAt:1800000000,status:'ready'}]});
   if(url.pathname==='/jmap/') { const call=JSON.parse(raw).methodCalls[0]; if(!call[1].accountId)return json(response,400,{error:'account_required'}); return json(response,200,{methodResponses:[[call[0],call[0]==='x:Certificate/query'?{ids:[],total:0,position:0}:{list:[],notFound:[]},'management-certificates']]}); }
+  if(url.pathname.startsWith('/api/community/operations/') && historyFailure)return json(response,historyFailure.status,{error:historyFailure.error});
   if(url.pathname==='/api/community/operations/metrics')return json(response,200,{source:'fixture-source',data:{summary:{server_acceptance_observations:3,failure_observations:0,unattributed_records:0,sampled_events:3,truncated:false},alerts:{open:[],resolved:[]}}});
   if(url.pathname==='/api/community/operations/history')return json(response,200,{data:{events:[{event:'delivery.delivered',observed_at_unix:1700000000,queue_ref:'c'.repeat(64),smtp_code:250}]}});
   return json(response,404,{error:'not_found'});
@@ -97,6 +100,13 @@ try {
   assert(oauth.exchange && crypto.createHash('sha256').update(oauth.exchange.code_verifier).digest('base64url')===oauth.query.code_challenge,'same-origin OAuth popup completes S256 PKCE');
   assert(await evaluate('localStorage.length===0 && sessionStorage.length===0 && !location.href.includes("token")'),'no tokens in browser storage or URLs');
   for(const feature of features){await click(feature);assert(await evaluate('!document.getElementById("workspace").hidden'),'screen opens: '+feature);}
+  historySettings=false;await click('history');
+  assert(await evaluate('document.getElementById("content").textContent.includes("Collector settings are managed on the host") && document.getElementById("content").textContent.includes("Remote-acceptance observations")'),'host-managed collector settings do not hide a working dashboard');
+  for(const failure of [{status:404,error:'disabled',text:'Delivery history is not connected'},{status:502,error:'history_unavailable',text:'The history collector could not be reached or verified'},{status:403,error:'operator_not_allowed',text:'not authorized by the history connection policy'}]){
+    historyFailure=failure;await click('history');
+    assert(await evaluate(`document.getElementById('content').textContent.includes(${JSON.stringify(failure.text)}) && !document.getElementById('workspace').hidden`),'specific history setup failure: '+failure.error);
+  }
+  historyFailure=null;historySettings=true;
   await click('branding');await wait('!!document.querySelector("[data-field=\\"/title\\"]")','branding form');
   await evaluate(`(()=>{const input=document.querySelector('[data-field="/title"]');input.value='<img src=x onerror=window.poisoned=1>';document.querySelector('#content form').requestSubmit();})()`);
   await wait('document.getElementById("confirmation").open','save confirmation');

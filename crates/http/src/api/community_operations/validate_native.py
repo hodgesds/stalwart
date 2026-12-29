@@ -6,9 +6,11 @@ import argparse
 import importlib.util
 import json
 import os
+import pwd
 import secrets
 import sqlite3
 import subprocess
+import sys
 import tempfile
 import time
 import urllib.error
@@ -90,12 +92,29 @@ def run(args):
                 alert_id=cursor.lastrowid
                 database.execute("INSERT INTO alert_events(source,alert_id,event,revision,created_at) VALUES('source-a',?,'opened',1,?)",(alert_id,now))
             history=start_history()
-            token_file=root/'read-token';token_file.write_text(read);os.chmod(token_file,0o400)
-            policy_path=root/'operations.json'
-            policy={'version':1,'instance':'disposable-native','source':'source-a','endpoint':history_origin+'/','allowed_upstream_ips':['127.0.0.1'],'allow_loopback_http':True,'read_token_file':str(token_file),'operator_account_ids':[identities['allowed'],identities['limited']],'title':'Independent <console>','accent':'#176b63','logo_png_file':str(Path(__file__).parent/'pixel.png')}
+            token_file=root/'read-token';policy_path=root/'operations.json'
+            management_path=root/'connector-management.json'
+            H.private_json(management_path,{'version':1,'instance':'disposable-native','grants':[
+                {'account_id':identities[name],'read':['history'] if name!='unlisted' else ['branding'],'write':[]}
+                for name in ['allowed','unlisted','limited']]})
+            original_management=management_path.read_bytes();original_history=history_config.read_bytes()
+            connected=subprocess.run([sys.executable,str(ROOT/'community/native/connect-history.py'),
+                '--management-policy',str(management_path),'--history-config',str(history_config),
+                '--operations-policy',str(policy_path),'--read-token-file',str(token_file),
+                '--service-user',pwd.getpwuid(os.geteuid()).pw_name,'--source','source-a','--probe'],
+                env=env,capture_output=True,timeout=10)
+            H.check(connected.returncode==0,'Private host history connector failed')
+            H.check(management_path.read_bytes()==original_management and history_config.read_bytes()==original_history,
+                    'Host connector changed management grants or collector credentials')
+            H.check(read.encode() not in connected.stdout+connected.stderr,'Host connector printed a credential')
+            policy=json.loads(policy_path.read_bytes())
+            H.check(set(policy['operator_account_ids'])=={identities['allowed'],identities['limited']},
+                    'Host connector widened the history reader scope')
+            checks.append('host-connector-preserves-policies-and-existing-history-reader-scope')
+            policy['title']='Independent <console>'
             # Supplied source fixture is private-copied before being configured.
             image=root/'logo.png';image.write_bytes((Path(__file__).parent/'pixel.png').read_bytes());os.chmod(image,0o600);policy['logo_png_file']=str(image)
-            H.private_json(policy_path,policy);env['STALWART_COMMUNITY_OPERATIONS_FILE']=str(policy_path)
+            policy_path.write_text(json.dumps(policy));env['STALWART_COMMUNITY_OPERATIONS_FILE']=str(policy_path)
             server=start_native();clients={name:H.Client(origin,'Bearer '+key) for name,key in keys.items()}
             status,headers,page=raw(anonymous,'GET',PREFIX)
             H.check(status==200 and b'Native operator API key' in page,'Independent native console missing')

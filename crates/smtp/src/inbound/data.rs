@@ -935,7 +935,15 @@ impl<T: SessionStream> Session<T> {
                     .with_dkim2_verified(dkim2_verified)
                     .with_exploded(sieve_redirected)
                     .with_quotas(quotas)
-                    .with_metadata(origin.metadata()),
+                    .with_metadata(origin.metadata())
+                    .with_feedback_account_id(if origin == MessageOrigin::Client {
+                        self.data
+                            .access_token
+                            .as_ref()
+                            .map(|token| token.account_id())
+                    } else {
+                        None
+                    }),
             )
             .await
         {

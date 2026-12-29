@@ -133,7 +133,8 @@ impl Server {
 
         // Obtain external directory, if configured
         let directory = self
-            .get_directory_for_cached_domain(&domain)
+            .get_directory_for_domain(domain_part)
+            .await?
             .filter(|directory| directory.can_lookup_recipients());
         if let Some(directory) = directory {
             let is_subaddressed = local_part.as_ref() != local_part_orig;
@@ -162,14 +163,39 @@ impl Server {
 
             match directory.recipient(address.as_ref()).await? {
                 Recipient::Account(account) => {
+                    if self.core.storage.directory_policy.has_explicit_routes() {
+                        self.core
+                            .storage
+                            .directory_policy
+                            .assert_result(domain_part, &account.email)
+                            .map_err(|_| {
+                                trc::AuthEvent::Failed.into_err().reason(
+                                    "Directory recipient crosses an explicit authority boundary",
+                                )
+                            })?;
+                    }
                     self.synchronize_account(account).await?;
                     self.cache_directory_recipient(address.as_ref());
                     return Ok(accept(address));
                 }
                 Recipient::Group(group) => {
+                    if self.core.storage.directory_policy.has_explicit_routes() {
+                        self.core
+                            .storage
+                            .directory_policy
+                            .assert_result(domain_part, &group.email)
+                            .map_err(|_| {
+                                trc::AuthEvent::Failed.into_err().reason(
+                                    "Directory group crosses an explicit authority boundary",
+                                )
+                            })?;
+                    }
                     self.synchronize_group(group).await?;
                     self.cache_directory_recipient(address.as_ref());
                     return Ok(accept(address));
+                }
+                Recipient::Invalid if self.core.storage.directory_policy.has_explicit_routes() => {
+                    return Ok(RcptResolution::UnknownRecipient);
                 }
                 Recipient::Invalid => {}
             }

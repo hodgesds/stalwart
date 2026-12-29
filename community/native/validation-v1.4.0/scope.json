@@ -1,0 +1,12 @@
+{
+  "baseCommit": "8bfeff87acb50e58a4a101fc65802dee424736d6",
+  "rustFilesChecked": 2874,
+  "protectedFilesChecked": 202,
+  "protectedSnippetsChecked": 2511,
+  "fullyProtectedFilesChecked": 93,
+  "changedTrackedFiles": 262,
+  "untrackedFiles": 93,
+  "failures": [],
+  "passed": true,
+  "scope": "Local byte-preservation check; not a license opinion or provenance proof."
+}

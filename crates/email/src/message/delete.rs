@@ -70,6 +70,14 @@ impl EmailDeletion for Server {
         document_ids: RoaringBitmap,
     ) -> trc::Result<RoaringBitmap> {
         let changed_by = self.charged_to(changed_by, account_id).await?;
+        #[cfg(not(feature = "enterprise"))]
+        Box::pin(crate::community_recovery::before_email_delete(
+            self,
+            account_id,
+            &document_ids,
+            changed_by.account_id,
+        ))
+        .await?;
         let cache = self
             .get_cached_messages(account_id)
             .await

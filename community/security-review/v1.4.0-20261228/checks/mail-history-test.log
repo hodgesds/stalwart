@@ -1,0 +1,85 @@
+   Compiling clang-sys v1.8.1
+   Compiling parking_lot_core v0.9.12
+   Compiling hyper v1.13.1
+   Compiling bindgen v0.69.5
+   Compiling parking_lot v0.12.5
+   Compiling tokio-util v0.7.19
+   Compiling hyper-util v0.1.22
+   Compiling tower v0.5.3
+   Compiling futures-intrusive v0.5.0
+   Compiling sqlx-core v0.8.6
+   Compiling libsqlite3-sys v0.30.1
+   Compiling sqlx-sqlite v0.8.6
+   Compiling hyper-rustls v0.27.11
+   Compiling tower-http v0.6.11
+   Compiling axum v0.8.9
+   Compiling sqlx v0.8.6
+   Compiling reqwest v0.13.5
+   Compiling stalwart-community-mail-history v0.1.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/community/mail-history)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 18.35s
+     Running unittests src/lib.rs (/home/daniel/git/stalwart-mail-operations-20261222/community/mail-history/target/debug/deps/stalwart_community_mail_history-03f2ef413e8e3e04)
+
+running 29 tests
+test notifications::tests::destination_validation_rejects_dns_credentials_queries_and_unapproved_plaintext ... ok
+test operations_observations::tests::operations_configuration_bounds_and_credentials_fail_closed ... ok
+test notifications::tests::disabled_legacy_config_never_queues_or_sends ... ok
+test operations_observations::tests::operations_lifecycle_reuses_shared_alerts_and_preserves_critical_episodes ... ok
+test operations_observations::tests::operations_receipt_clock_grace_gap_and_missing_checks_are_explicit_unknowns ... ok
+test operations_observations::tests::operations_replay_ordering_skew_and_bounds_leave_latest_state_unchanged ... ok
+test notifications::tests::outbox_failure_rolls_back_the_alert_lifecycle_atomically ... ok
+test notifications::tests::interrupted_final_claim_dead_letters_without_exceeding_its_attempt_budget ... ok
+test private_fs::tests::database_lock_is_single_writer_and_never_truncates_existing_contents ... ok
+test private_fs::tests::database_main_file_and_sidecars_reject_nonprivate_links_and_aliases ... ok
+test private_fs::tests::database_parent_is_pinned_and_replaced_configured_root_is_refused ... ok
+test private_fs::tests::opened_descriptor_and_final_entry_must_still_agree ... ok
+test private_fs::tests::private_reads_require_bounded_single_inode_and_trusted_ancestors ... ok
+test private_fs::tests::startup_sidecar_identity_is_pinned_through_open_checks ... ok
+test private_fs::tests::actual_sqlite_pool_keeps_private_wal_and_lock_and_reopens_cleanly ... ok
+test notifications::tests::lifecycle_is_atomic_noise_suppressed_and_credentials_remain_scoped ... ok
+test notifications::tests::redirects_are_terminal_and_are_never_followed ... ok
+test operations_observations::tests::operations_roles_source_scope_and_typed_payloads_do_not_disclose_data ... ok
+test notifications::tests::outbox_inspection_is_bounded_and_cannot_select_another_source_or_trigger_delivery ... ok
+test notifications::tests::full_destination_dead_letters_new_events_without_blocking_a_peer ... ok
+test notifications::tests::independent_workers_deliver_while_another_receiver_waits ... ok
+test operations_observations::tests::operations_restart_preserves_sequence_registration_and_pending_alert_state ... ok
+test notifications::tests::age_and_terminal_retention_remain_bounded_while_delivery_is_paused ... ok
+test operations_observations::tests::operations_source_retirement_cannot_reset_replay_or_leave_unbounded_open_checks ... ok
+test notifications::tests::interrupted_inflight_attempt_is_recovered_only_after_lease_expiry ... ok
+test operations_observations::tests::operations_policy_changes_preserve_binding_and_bound_all_latest_rows ... ok
+test notifications::tests::retries_and_restart_preserve_the_same_event_and_payload ... ok
+test notifications::tests::private_unique_destination_credentials_and_identity_are_startup_requirements ... ok
+test notifications::tests::timeout_has_unknown_outcome_and_a_bounded_dead_letter ... ok
+
+test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.09s
+
+     Running unittests src/main.rs (/home/daniel/git/stalwart-mail-operations-20261222/community/mail-history/target/debug/deps/stalwart_community_mail_history-f196e2b2a79d9d47)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/history.rs (/home/daniel/git/stalwart-mail-operations-20261222/community/mail-history/target/debug/deps/history-3b8763c6e8cb46ba)
+
+running 19 tests
+test acknowledgement_credentials_must_be_distinct_from_every_other_secret ... ok
+test invalid_configuration_cannot_share_credentials_or_bind_publicly ... ok
+test realistic_community_exporter_shape_preserves_inherited_context_without_sensitive_fields ... ok
+test operational_counters_expose_attribution_gaps_only_to_the_source_reader ... ok
+test concurrent_retried_batches_record_one_durable_event ... ok
+test malformed_oversized_or_compressed_input_fails_without_partial_ingestion ... ok
+test retains_only_allowlisted_pseudonymous_fields_and_deduplicates_native_otlp ... ok
+test credentials_cannot_cross_source_or_ingest_read_boundaries ... ok
+test search_pagination_and_export_keep_event_times_and_scope ... ok
+test legacy_configs_without_acknowledgement_credentials_remain_read_only ... ok
+test file_database_survives_restart_with_private_permissions ... ok
+test unrelated_events_and_complex_sensitive_values_are_not_interpreted_or_retained ... ok
+test operations_schema_upgrades_existing_history_without_rebuilding_it ... ok
+test ingestion_gap_is_armed_only_after_a_successful_batch_and_attribution_uses_bounded_buckets ... ok
+test alerts_are_scoped_deduplicated_acknowledged_and_reopened_as_new_episodes ... ok
+test capacity_is_atomic_per_source_and_retention_releases_it ... ok
+test critical_capacity_escalation_requires_new_acknowledgement_without_duplicate_alerts ... ok
+test dashboard_sampling_is_bounded_and_insufficient_evidence_does_not_resolve_an_alert ... ok
+test alert_history_receipts_and_pagination_expire_without_reusing_episode_numbers ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+

@@ -94,7 +94,11 @@ impl Server {
 
     #[inline(always)]
     pub fn get_default_directory(&self) -> Option<&Arc<Directory>> {
-        self.core.storage.directory.as_ref()
+        if self.core.storage.directory_policy.has_explicit_routes() {
+            Some(self.core.storage.directory_policy.rejected_directory())
+        } else {
+            self.core.storage.directory.as_ref()
+        }
     }
 
     #[inline(always)]

@@ -27,6 +27,8 @@ pub mod sql;
 pub mod write;
 
 pub struct MysqlStore {
+    #[cfg(not(feature = "enterprise"))]
+    pub(crate) community_reads: Option<Arc<crate::community_replica::ReadReplicas<Pool>>>,
     pub(crate) conn_pool: Pool,
     pub(crate) sql: Arc<SqlStatements>,
 }

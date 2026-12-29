@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "instance": "business-a-smtp",
+  "origin": "https://secrets.example.net",
+  "allowed_ips": ["192.0.2.10"],
+  "api_prefix": "/v1/secret",
+  "secret_path": "business-a/smtp",
+  "secret_version": 42,
+  "read_token_file": "/run/credentials/stalwart-secrets-business-a.service/manager-reader",
+  "write_token_file": null,
+  "allow_loopback_http": false
+}

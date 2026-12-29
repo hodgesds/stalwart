@@ -1,0 +1,1 @@
+Synthetic loopback binary/HTTP smoke passed: ingestion, auth, dedup, export, counters, dashboard, alert acknowledgement, SIGTERM and restart.

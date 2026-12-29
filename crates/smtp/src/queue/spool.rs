@@ -416,6 +416,8 @@ pub(crate) struct QueueParams<'x, 'y> {
     pub raw_message: &'x [u8],
     pub raw_headers: Option<&'x [u8]>,
     pub metadata: Vec<Metadata>,
+    // Trusted authenticated SMTP session identity; telemetry-only, never serialized.
+    pub feedback_account_id: Option<u32>,
     pub encrypted_recipients: Vec<u64>,
     pub dkim2_signed: bool,
     pub quotas: Vec<QuotaReservation>,
@@ -476,6 +478,7 @@ impl MessageWrapper {
             server,
             train_spam,
             mut metadata,
+            feedback_account_id,
             quotas,
             ..
         } = params;
@@ -502,6 +505,18 @@ impl MessageWrapper {
         } else {
             raw_message.into()
         };
+        let feedback_attribution = crate::community_feedback::attribute(
+            self.message.flags,
+            crate::community_feedback::account(
+                feedback_account_id,
+                metadata.iter().find_map(|m| match m {
+                    Metadata::Submission { account_id } => Some(*account_id),
+                    _ => None,
+                }),
+            ),
+            &self.message.return_path,
+            message.as_ref(),
+        );
         self.message.blob_hash = BlobHash::generate(message.as_ref());
         let blob_size = message.len();
 
@@ -745,6 +760,8 @@ impl MessageWrapper {
             return QueueOutcome::Failed;
         }
 
+        macro_rules! emit_queued_event {
+            ($($extra:tt)*) => {
         trc::event!(
             Queue(event),
             SpanId = session_id,
@@ -767,7 +784,19 @@ impl MessageWrapper {
                 .map(trc::Value::Timestamp),
             NextDsn = self.message.next_dsn(None).map(trc::Value::Timestamp),
             Expires = self.message.expires(None).map(trc::Value::Timestamp),
+            $($extra)*
         );
+            }
+        }
+        if let Some(attribution) = feedback_attribution {
+            emit_queued_event!(
+                Id = attribution.id,
+                AccountId = attribution.account_id,
+                Details = attribution.identity,
+            );
+        } else {
+            emit_queued_event!();
+        }
 
         // Queue the message
         let queues = server
@@ -1314,6 +1343,7 @@ impl<'x, 'y> QueueParams<'x, 'y> {
             exploded: false,
             dkim1_only: false,
             metadata: Vec::new(),
+            feedback_account_id: None,
             encrypted_recipients: Vec::new(),
             dkim2_signed: false,
             quotas: Vec::new(),
@@ -1378,6 +1408,11 @@ impl<'x, 'y> QueueParams<'x, 'y> {
 
     pub fn with_quotas(mut self, quotas: Vec<QuotaReservation>) -> Self {
         self.quotas = quotas;
+        self
+    }
+
+    pub fn with_feedback_account_id(mut self, account_id: Option<u32>) -> Self {
+        self.feedback_account_id = account_id;
         self
     }
 

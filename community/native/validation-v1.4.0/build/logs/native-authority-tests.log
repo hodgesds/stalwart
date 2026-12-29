@@ -1,0 +1,113 @@
+   Compiling hybrid-array v0.4.16
+   Compiling aws-lc-rs v1.20.0
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.3
+   Compiling digest v0.11.3
+   Compiling hmac v0.13.0
+   Compiling sha2 v0.11.3
+   Compiling rustls-webpki v0.103.17
+   Compiling der v0.8.3
+   Compiling rustls v0.23.49
+   Compiling crypto-bigint v0.7.12
+   Compiling simd-adler32 v0.3.10
+   Compiling miniz_oxide v0.9.1
+   Compiling tokio-rustls v0.26.6
+   Compiling spki v0.8.1
+   Compiling flate2 v1.1.11
+   Compiling pkcs8 v0.11.0
+   Compiling signature v3.0.0
+   Compiling rustls-platform-verifier v0.7.1
+   Compiling inout v0.2.6
+   Compiling rkyv v0.8.18
+   Compiling hickory-proto v0.26.4 (https://github.com/stalwartlabs/hickory-dns?branch=stalwart%2F0.26#f365a858)
+   Compiling compression-codecs v0.4.50
+   Compiling hickory-net v0.26.4 (https://github.com/stalwartlabs/hickory-dns?branch=stalwart%2F0.26#f365a858)
+   Compiling ahash v0.8.17
+   Compiling cipher v0.5.3
+   Compiling async-compression v0.4.55
+   Compiling pkcs1 v0.8.0
+   Compiling crypto-primes v0.7.2
+   Compiling hickory-resolver v0.26.4 (https://github.com/stalwartlabs/hickory-dns?branch=stalwart%2F0.26#f365a858)
+   Compiling rsa v0.10.0
+   Compiling tower-http v0.6.11
+   Compiling hyper-rustls v0.27.11
+   Compiling regex-automata v0.4.19
+   Compiling mail-auth v0.17.5
+   Compiling reqwest v0.13.5
+   Compiling sha1 v0.11.0
+   Compiling compact_str v0.10.0
+   Compiling aes v0.9.4
+   Compiling trc v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/trc)
+   Compiling pbkdf2 v0.13.0
+   Compiling jmap-tools v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/jmap-tools)
+   Compiling zopfli v0.8.4
+   Compiling regex v1.13.2
+   Compiling lzma-rust2 v0.26.1
+   Compiling md-5 v0.11.0
+   Compiling postgres-protocol v0.6.13
+   Compiling utils v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/utils)
+   Compiling zip v9.10.1
+   Compiling darling_core v0.20.11
+   Compiling sec1 v0.8.1
+   Compiling smtp-report v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/smtp-report)
+   Compiling darling_macro v0.20.11
+   Compiling types v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/types)
+   Compiling postgres-types v0.2.15
+   Compiling hkdf v0.13.0
+   Compiling mysql_common v0.37.3
+   Compiling tokio-postgres v0.7.19
+   Compiling elliptic-curve v0.14.3
+   Compiling registry v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/registry)
+   Compiling darling v0.20.11
+   Compiling primefield v0.14.0
+   Compiling redis v1.8.6
+   Compiling nlp v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/nlp)
+   Compiling mysql_async v0.37.1
+   Compiling wnaf v0.14.1
+   Compiling derive_builder_core v0.20.2
+   Compiling deadpool-postgres v0.15.0
+   Compiling rfc6979 v0.6.0
+   Compiling calcard v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/calcard)
+   Compiling store v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/store)
+   Compiling ecdsa v0.17.1
+   Compiling derive_builder_macro v0.20.2
+   Compiling primeorder v0.14.0
+   Compiling fancy-regex v0.20.2
+   Compiling salsa20 v0.11.0
+   Compiling blake2 v0.11.0
+   Compiling universal-hash v0.6.1
+   Compiling totp-rs v6.0.0
+   Compiling shake v0.1.0
+   Compiling sonic-rs v0.5.12
+   Compiling ldap3 v0.12.1
+   Compiling polyval v0.7.3
+   Compiling argon2 v0.6.0
+   Compiling scrypt v0.12.0
+   Compiling jsonwebtoken v12.0.0
+   Compiling derive_builder v0.20.2
+   Compiling ctr v0.10.1
+   Compiling aead v0.6.1
+   Compiling directory v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/directory)
+   Compiling dns-update v0.6.6
+   Compiling rcgen v0.14.12
+   Compiling zxcvbn v3.1.2
+   Compiling aes-gcm-siv v0.12.1
+   Compiling coordinator v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/coordinator)
+   Compiling jmap_proto v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/jmap-proto)
+   Compiling crypto v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/crypto)
+   Compiling decancer v4.0.0
+   Compiling sieve-rs v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/sieve)
+   Compiling p384 v0.14.0
+   Compiling p256 v0.14.0
+   Compiling telemetry v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/telemetry)
+   Compiling smtp-proto v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/smtp-proto)
+   Compiling rustls-pemfile v2.2.0
+   Compiling common v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/common)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2m 35s
+     Running unittests src/lib.rs (/home/daniel/git/stalwart-mail-operations-20261222/target/native-v1.4.0-20261228/debug/build/common/faf9c89bf216185f/out/common-faf9c89bf216185f)
+
+running 1 test
+test auth::authentication::native_directory_auth_tests::native_directory_authority_hints_require_consistent_explicit_domains ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

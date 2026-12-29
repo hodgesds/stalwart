@@ -32,6 +32,7 @@ pub struct Storage {
     pub coordinator: Coordinator,
     pub directory: Option<Arc<Directory>>,
     pub directories: IdMap<Directory>,
+    pub directory_policy: Arc<directory::native_policy::NativeDirectoryPolicy>,
 }
 
 impl Storage {
@@ -64,6 +65,7 @@ impl Storage {
             // SPDX-SnippetEnd
             directory: directory.default_directory,
             directories: directory.directories,
+            directory_policy: directory.policy,
         }
     }
 }

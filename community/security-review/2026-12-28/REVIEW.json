@@ -1,0 +1,437 @@
+{
+  "version": 1,
+  "generated_at": "2026-12-29T02:28:32.556888+00:00",
+  "scope": "Internal local defensive review; exact source digests identify this slice, no whole-worktree/release attestation",
+  "affected_files_sha256": {
+    "community/mail-history/Cargo.toml": "b2719b350f1bc309042773133f46831f4cfc9cb844fad5a766d35af059cc454d",
+    "community/mail-history/Cargo.lock": "86802ab8b863de25040fc89fdb494af99c33af43968884d9db8a50b965131b5d",
+    "community/mail-history/src/lib.rs": "e8cc1abca6a2df4ff1dfe2ad62f8ee109013817fecc46f0489f2971aa9d951bd",
+    "community/mail-history/src/main.rs": "fae84d5ef811658fa958cd8b8e25050e116a63b1f3f1583580ddecc2060b4ca8",
+    "community/mail-history/src/store.rs": "ba18e25d856605bd00c0e320e836703d07bb17c671125a4a8e3d82d5d57a6e08",
+    "community/mail-history/src/private_fs.rs": "54e8b2ace6d906622cff37f0a7520d922cd313afde7ab04b740a2bda595831a7",
+    "community/mail-history/src/private_fs_tests.rs": "4e17dcb90ca20c73ba3f3973721bd1a933daaec4424c835c8402985b6bf5ee68",
+    "community/mail-history/deploy/create-config.py": "da93328ac83ab07d225adc3c0fac7fa241517a8bd651299d061f4164b431bbcf",
+    "community/mail-history/deploy/private_files.py": "92fa7af7159ea5936d04720957f850423fc85551dcc0bb45e20da905e169b3ce",
+    "community/mail-history/PRIVATE_FILES.md": "654e5c12c86dfe6828e0ec2e81fc4ca1818d77f58bf574b981085fa62f772dca",
+    "community/mail-history/README.md": "81d305e6dfc1cd8c21e9bf1c3f0bc7e43026e311b0930c77fea70f069ded6c6e",
+    "community/mail-history/VALIDATION.md": "1c44610813e69e4aa7ae69528a059b283a3cb45fa96a684e3d257b1ba58b43dd",
+    "community/provisioning/Cargo.toml": "0f8d13fb3cecca57641b8cd78f2bac701150afee719b8f06789d65ee17e9af58",
+    "community/provisioning/Cargo.lock": "758c0e72a65be6677c0417ee3eaea3a9b4f6c7e9f3d7e6712688c9dc638dd71a",
+    "community/provisioning/src/lib.rs": "3f31c93543a9730aa7958e94d4d62caa9fc65a2a7d7b19051ad28b265cd4353a",
+    "community/provisioning/src/main.rs": "101b5a13ad5d71a6364c15093b8508872dd8bd3a3bbdfd732399331108d463c7",
+    "community/provisioning/src/store.rs": "de3a1245e582f8e209a178ff4b6968f0fd8e8aeac97937e0c897ec32b26448e7",
+    "community/provisioning/src/private_fs.rs": "54e8b2ace6d906622cff37f0a7520d922cd313afde7ab04b740a2bda595831a7",
+    "community/provisioning/src/private_fs_tests.rs": "1ae014a1869050fe09d43338e37dccb31efa1ac6d628f80ec8d1008412a96e79",
+    "community/provisioning/deploy/create-config.py": "993de49daed717138ecb68e9e061b954dad7ea1fb4fe2100a6a46ed23921f176",
+    "community/provisioning/deploy/private_files.py": "92fa7af7159ea5936d04720957f850423fc85551dcc0bb45e20da905e169b3ce",
+    "community/provisioning/PRIVATE_FILES.md": "654e5c12c86dfe6828e0ec2e81fc4ca1818d77f58bf574b981085fa62f772dca",
+    "community/provisioning/README.md": "a8a225259c9aba1f66ff0ffe1b3455e0f6c723267cd3b87264007ae04c5db794",
+    "community/provisioning/VALIDATION.md": "2c683f00fc22b444674a3c81f0665caa1e17eebe2083bf97f37a8afede4fac69",
+    "community/mail-history/src/notifications.rs": "89c80c13652ba03d8c13278d89f920e97aea1d6b34cf781721418a4269edf431",
+    "community/mail-history/src/notifications/tests.rs": "a45c29fa6a63eee8457e3e0d6a018614586f6a21c086c7b1b3c952d9d62c991d",
+    "community/mail-history/tests/history.rs": "81cd462bd4f27dde6560107ef1c8472393100145460b6c94d8e9336d26e0c11c",
+    "community/mail-history/deploy/create-notification-token.py": "1e2c9b5a62c11b06979661d1f11502d217b7785658b96252034520a08ef397e5",
+    "community/provisioning/tests/test_private_files.py": "8df9d7e1d907ea5e606efbcf11bf9c838d8731ba1c66c540974a4b34d29c0a5d",
+    "community/operations/deploy/stalwart-operations-backup.service": "ccc0f07fb455e6a1d62dee4a4f37d7963989a2a61a14c1c948c68d5d5a2fe8b3",
+    "community/operations/deploy/stalwart-operations-check.service": "bb3416162ecd76ba92c104c4fc7f899386f4f3323b7e21f9836407632bc103e6",
+    "community/operations/deploy/stalwart-operations-monitor.service": "a858a488f02db7c82a7152faa9a4a797a8bc611f7f12449dd6848cf4ed7fdca9"
+  },
+  "reviewed_boundary_sources_sha256": {
+    "community/operations/src/backup.rs": "24a93ae5587163195736d45dd54a0ac16f5a5512e8901e6831dbbb1926a09bf1",
+    "community/operations/src/config.rs": "b58b798d89b00b99073cc746e2a563d1c3f381c363ae027cc4c14d13935701ed",
+    "community/operations/src/fsutil.rs": "fb7d818836780e7ac9bd6abed1e90ecc0deb9f6455ee43a1062b06ba33ce8e4a",
+    "community/operations/src/process.rs": "b3a8ab080bc03e95bb0cbd6963b4860bad281886417771ddcf5dacd6f78ff19b",
+    "community/operations/src/secondary.rs": "0f977433c06e655b09604ec81d20df0eff2fd28743d4ce4a69ab7da8e3dcfbca",
+    "community/operations/src/drive.rs": "7c369b0ddd7c202761dc6918ffa659fe33ef5eddee67a79fa0c5e850b428da56",
+    "community/operations/src/source.rs": "ae6045bdf7b6939325ea456c208c6ce0e2b60adfc1df1ca1f59ca282620e8e8c",
+    "community/operations/src/client.rs": "145d5bcc9c6d875291ef2e2cba542d0c0ecd7aa0791d4fbd07c06d42a83610ac",
+    "community/operations/src/monitor.rs": "c452cff96c40fa026293199416f2eb84af5d7ee342498b5275835cf1c89cddae",
+    "community/operations/src/health.rs": "338197777288c3fdb315857397b5a015f738164e2be8f8b9369239e1cae50abf",
+    "community/operations/src/certificates.rs": "ea784902ba2e52d0c8cd5b3c6604788c3cd9e96c4a0c60cf70aed23f6f29dbe6",
+    "community/operations/src/main.rs": "51029cef3f44aed7ca04d9cd085e89a52055434026f3a2eb94e7b910c8ff4dd4",
+    "community/runtime-secrets/src/lib.rs": "747221fd53a1033a078c92c57d90efa55d271da826e5233d36164cfc35eac74c",
+    "community/runtime-secrets/src/main.rs": "173024533a4af8143628df62cc5df6761a67ca89fe29c54ccbd8e4a3ecb05102"
+  },
+  "lockfiles_sha256": {
+    "Cargo.lock": "20f479703aa945359c17620e8ddc0ed4fa93fc7a9a0a936ec4d0e5360bbade91",
+    "community/delivery-feedback/Cargo.lock": "5ee6cfc41ed4c5b059d74b284c4862e37544901b3230cd8408a2366c903317fb",
+    "community/mail-history/Cargo.lock": "86802ab8b863de25040fc89fdb494af99c33af43968884d9db8a50b965131b5d",
+    "community/operations/Cargo.lock": "1048e4dc1521b4a906df68506d523916d605d92f638cde85276ea0de1c1da0d6",
+    "community/provisioning/Cargo.lock": "758c0e72a65be6677c0417ee3eaea3a9b4f6c7e9f3d7e6712688c9dc638dd71a",
+    "community/runtime-secrets/Cargo.lock": "2203502be6834fbe4e1656f937102da0d6c2126183cefee3aeed8e8fc15cf9f1"
+  },
+  "findings": [
+    {
+      "id": "COMPANION-PRIVATE-FILES",
+      "severity": "medium, conditional on local path/ownership trust",
+      "status": "corrected and functionally checked",
+      "paths": [
+        "community/mail-history/src/private_fs.rs",
+        "community/provisioning/src/private_fs.rs",
+        "community/mail-history/deploy/private_files.py",
+        "community/provisioning/deploy/private_files.py"
+      ],
+      "boundary": "eUID private single-link regular files; trusted descriptor-relative ancestry; pinned DB parent/main, sidecar identity and cooperating writer lock; configured-root replacement fails closed"
+    },
+    {
+      "id": "OPERATIONS-CORE",
+      "severity": "low",
+      "status": "corrected in three service templates",
+      "paths": [
+        "community/operations/deploy/stalwart-operations-backup.service",
+        "community/operations/deploy/stalwart-operations-check.service",
+        "community/operations/deploy/stalwart-operations-monitor.service"
+      ],
+      "change": "LimitCORE=0; host dump/swap policy remains deployment-specific"
+    }
+  ],
+  "validation": {
+    "history_tests": {
+      "unit_passed": 29,
+      "integration_passed": 19
+    },
+    "provisioning_tests": {
+      "passed": 22
+    },
+    "new_private_state_tests_per_companion": 7,
+    "generator_functional_tests": 5,
+    "operations_unit_tests": 45,
+    "runtime_secrets_unit_tests": 5,
+    "runtime_cli_network_groups": 5,
+    "history_and_provisioning": {
+      "all_target_strict_clippy": true,
+      "fmt_check": true,
+      "build": true,
+      "real_binary_loopback_restart_smoke": true
+    },
+    "commands": [
+      [
+        "cargo",
+        "+1.98.0",
+        "test",
+        "--manifest-path",
+        "community/mail-history/Cargo.toml",
+        "--offline",
+        "--locked",
+        "--all-targets"
+      ],
+      [
+        "cargo",
+        "+1.98.0",
+        "clippy",
+        "--manifest-path",
+        "community/mail-history/Cargo.toml",
+        "--offline",
+        "--locked",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      [
+        "cargo",
+        "+1.98.0",
+        "fmt",
+        "--manifest-path",
+        "community/mail-history/Cargo.toml",
+        "--",
+        "--check"
+      ],
+      [
+        "cargo",
+        "+1.98.0",
+        "build",
+        "--manifest-path",
+        "community/mail-history/Cargo.toml",
+        "--offline",
+        "--locked"
+      ],
+      [
+        "env",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "python3",
+        "community/mail-history/tests/smoke.py"
+      ],
+      [
+        "cargo",
+        "+1.98.0",
+        "test",
+        "--manifest-path",
+        "community/provisioning/Cargo.toml",
+        "--offline",
+        "--locked",
+        "--all-targets"
+      ],
+      [
+        "cargo",
+        "+1.98.0",
+        "clippy",
+        "--manifest-path",
+        "community/provisioning/Cargo.toml",
+        "--offline",
+        "--locked",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      [
+        "cargo",
+        "+1.98.0",
+        "fmt",
+        "--manifest-path",
+        "community/provisioning/Cargo.toml",
+        "--",
+        "--check"
+      ],
+      [
+        "cargo",
+        "+1.98.0",
+        "build",
+        "--manifest-path",
+        "community/provisioning/Cargo.toml",
+        "--offline",
+        "--locked"
+      ],
+      [
+        "env",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "python3",
+        "community/provisioning/tests/smoke.py"
+      ],
+      [
+        "env",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "community/provisioning/tests",
+        "-p",
+        "test_private_files.py",
+        "-v"
+      ]
+    ],
+    "deployment_renderer": "Reviewed and moved to consuming application; no cloud deployment/provider receipt in this artifact"
+  },
+  "native_slice": {
+    "status": "native source, 26 targeted tests, strict selected Clippy, formatting and development build passed per separate native reviewer; fresh native startup/API/restart acceptance NOTRUN due requested 1.4.0 rebase",
+    "reported_by": "separate native reviewer, not independently rerun by companion reviewer",
+    "reported_findings": [
+      "PostgreSQL configured TLS now requires TLS",
+      "cleartext loopback policy uses parsed literal loopback only",
+      "shared native private filesystem descriptor helper"
+    ],
+    "reported_passed": {
+      "private_helper": 5,
+      "replica_policy": 4,
+      "postgres_policy": 1,
+      "recovery": 10,
+      "http_operations": 6
+    },
+    "artifact": "community/native/SECURITY_REVIEW_20261228.json",
+    "release_status": "No newly corrected 1.3 optimized artifact or native startup claim; requested 1.4 rebase takes priority and requires its own proofs",
+    "artifact_sha256": "bd0bd01cf9962fd7612f6da7c026d4ae10818bdbb3798072694f9435c5570dfd"
+  },
+  "dependency_audit": {
+    "database": {
+      "advisory-count": 1698,
+      "last-commit": null,
+      "last-updated": null
+    },
+    "ignores_added": false,
+    "reports": [
+      {
+        "graph": "native",
+        "command": [
+          "cargo",
+          "audit",
+          "--db",
+          "FRESH_OFFICIAL_RUSTSEC_DATABASE",
+          "--no-fetch",
+          "--file",
+          "Cargo.lock",
+          "--json"
+        ],
+        "exit": 1,
+        "advisories": [
+          {
+            "id": "RUSTSEC-2026-0716",
+            "package": "ammonia",
+            "version": "4.2.6",
+            "patched": [
+              ">=4.2.7",
+              ">=4.1.11, <4.2.0"
+            ]
+          },
+          {
+            "id": "RUSTSEC-2026-0041",
+            "package": "lz4_flex",
+            "version": "0.10.0",
+            "patched": [
+              ">=0.11.6, <0.12.0",
+              ">=0.12.1"
+            ]
+          },
+          {
+            "id": "RUSTSEC-2023-0071",
+            "package": "rsa",
+            "version": "0.9.10",
+            "patched": [
+              ">=0.10.0"
+            ]
+          }
+        ],
+        "warnings": {
+          "unmaintained": 6,
+          "yanked": 1
+        }
+      },
+      {
+        "graph": "operations",
+        "command": [
+          "cargo",
+          "audit",
+          "--db",
+          "FRESH_OFFICIAL_RUSTSEC_DATABASE",
+          "--no-fetch",
+          "--file",
+          "community/operations/Cargo.lock",
+          "--json"
+        ],
+        "exit": 1,
+        "advisories": [
+          {
+            "id": "RUSTSEC-2026-0459",
+            "package": "libsqlite3-sys",
+            "version": "0.30.1",
+            "patched": [
+              ">=0.39.0"
+            ]
+          }
+        ],
+        "warnings": {}
+      },
+      {
+        "graph": "runtime-secrets",
+        "command": [
+          "cargo",
+          "audit",
+          "--db",
+          "FRESH_OFFICIAL_RUSTSEC_DATABASE",
+          "--no-fetch",
+          "--file",
+          "community/runtime-secrets/Cargo.lock",
+          "--json"
+        ],
+        "exit": 1,
+        "advisories": [
+          {
+            "id": "RUSTSEC-2026-0459",
+            "package": "libsqlite3-sys",
+            "version": "0.30.1",
+            "patched": [
+              ">=0.39.0"
+            ]
+          }
+        ],
+        "warnings": {}
+      },
+      {
+        "graph": "mail-history",
+        "command": [
+          "cargo",
+          "audit",
+          "--db",
+          "FRESH_OFFICIAL_RUSTSEC_DATABASE",
+          "--no-fetch",
+          "--file",
+          "community/mail-history/Cargo.lock",
+          "--json"
+        ],
+        "exit": 1,
+        "advisories": [
+          {
+            "id": "RUSTSEC-2026-0459",
+            "package": "libsqlite3-sys",
+            "version": "0.30.1",
+            "patched": [
+              ">=0.39.0"
+            ]
+          }
+        ],
+        "warnings": {}
+      },
+      {
+        "graph": "provisioning",
+        "command": [
+          "cargo",
+          "audit",
+          "--db",
+          "FRESH_OFFICIAL_RUSTSEC_DATABASE",
+          "--no-fetch",
+          "--file",
+          "community/provisioning/Cargo.lock",
+          "--json"
+        ],
+        "exit": 1,
+        "advisories": [
+          {
+            "id": "RUSTSEC-2026-0459",
+            "package": "libsqlite3-sys",
+            "version": "0.30.1",
+            "patched": [
+              ">=0.39.0"
+            ]
+          }
+        ],
+        "warnings": {}
+      },
+      {
+        "graph": "delivery-feedback",
+        "command": [
+          "cargo",
+          "audit",
+          "--db",
+          "FRESH_OFFICIAL_RUSTSEC_DATABASE",
+          "--no-fetch",
+          "--file",
+          "community/delivery-feedback/Cargo.lock",
+          "--json"
+        ],
+        "exit": 1,
+        "advisories": [
+          {
+            "id": "RUSTSEC-2026-0459",
+            "package": "libsqlite3-sys",
+            "version": "0.30.1",
+            "patched": [
+              ">=0.39.0"
+            ]
+          }
+        ],
+        "warnings": {}
+      }
+    ],
+    "exact_release_features": [
+      "-p",
+      "stalwart",
+      "--no-default-features",
+      "--features",
+      "sqlite"
+    ],
+    "flagged_old_native_versions_absent_from_exact_release": true,
+    "ammonia_optional_exchange": "inactive/unpatched; no protected-feature testing",
+    "sqlx_qualification": "All five companion feature graphs sqlite-unbundled/no bundled; host SQLite3.54.0 and pre-open in-memory version fences; package reports remain non-clean",
+    "runtime_secrets_binary_sqlite_linkage": false
+  },
+  "limitations": [
+    "Root/effective-UID processes and configured source owners remain trusted",
+    "Linux /proc/self/fd and existing private state roots required",
+    "Independent external binaries/OS/CA/root and live manager/provider IAM need separate maintenance/validation",
+    "No production/cloud/mail/DNS/ACME/upstream contact, exploit reproduction, cryptanalysis or remote writes",
+    "No whole-repository certification, production load/HA, served TLS chain or live cloud restore proof"
+  ],
+  "version_scope": "Local Stalwart 1.3.2 snapshot before requested 1.4.0 rebase; rebase requires fresh source/dependency and functional validation"
+}

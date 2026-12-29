@@ -14,6 +14,57 @@ impl MysqlStore {
         key: &[u8],
         range: Range<usize>,
     ) -> trc::Result<Option<Vec<u8>>> {
+        #[cfg(not(feature = "enterprise"))]
+        if let Some(replicas) = &self.community_reads {
+            let identity = async {
+                let mut conn = self.conn_pool.get_conn().await.map_err(into_error)?;
+                conn.exec_first::<(Vec<u8>, u64), _, _>(
+                    "SELECT UNHEX(SHA2(v,256)), OCTET_LENGTH(v) FROM t WHERE k=?",
+                    (key,),
+                )
+                .await
+                .map_err(into_error)
+            }
+            .await;
+            match identity {
+                Ok(None) => return Ok(None),
+                Ok(Some((digest, length))) if length <= replicas.max_blob_bytes as u64 => {
+                    if let Some((index, pool)) = replicas.select() {
+                        let read = async {
+                            let mut conn = pool.get_conn().await.map_err(into_error)?;
+                            conn.exec_first::<Vec<u8>, _, _>(
+                                "SELECT v FROM t WHERE k=? AND OCTET_LENGTH(v)<=?",
+                                (key, replicas.max_blob_bytes as u64),
+                            )
+                            .await
+                            .map_err(into_error)
+                        };
+                        if let Ok(Ok(Some(bytes))) =
+                            tokio::time::timeout(replicas.timeout, read).await
+                            && crate::community_replica::matches_primary(
+                                &bytes,
+                                &digest,
+                                length as usize,
+                            )
+                        {
+                            replicas.hit();
+                            return Ok(Some(slice_blob(bytes, range)));
+                        }
+                        replicas.failed(index);
+                    }
+                }
+                _ => (),
+            }
+            replicas.fallback();
+        }
+        self.get_blob_primary(key, range).await
+    }
+
+    async fn get_blob_primary(
+        &self,
+        key: &[u8],
+        range: Range<usize>,
+    ) -> trc::Result<Option<Vec<u8>>> {
         let mut conn = self.conn_pool.get_conn().await.map_err(into_error)?;
         let s = conn
             .prep("SELECT v FROM t WHERE k = ?")
@@ -58,5 +109,17 @@ impl MysqlStore {
             .await
             .map_err(into_error)
             .map(|hits| hits.affected_rows() > 0)
+    }
+}
+
+#[cfg(not(feature = "enterprise"))]
+fn slice_blob(bytes: Vec<u8>, range: Range<usize>) -> Vec<u8> {
+    if range.start == 0 && range.end == usize::MAX {
+        bytes
+    } else {
+        bytes
+            .get(range.start..range.end.min(bytes.len()))
+            .unwrap_or_default()
+            .to_vec()
     }
 }

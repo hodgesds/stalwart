@@ -1,0 +1,68 @@
+   Compiling displaydoc v0.2.7
+   Compiling serde_core v1.0.230
+   Compiling zeroize v1.9.2
+   Compiling tinystr v0.8.5
+   Compiling icu_locale_core v2.4.0
+   Compiling zerotrie v0.2.5
+   Compiling icu_collections v2.4.0
+   Compiling icu_provider v2.4.0
+   Compiling serde v1.0.230
+   Compiling rustls-pki-types v1.16.0
+   Compiling aws-lc-rs v1.20.0
+   Compiling futures-util v0.3.34
+   Compiling icu_properties v2.4.0
+   Compiling tracing v0.1.45
+   Compiling icu_normalizer v2.4.0
+   Compiling rustls-webpki v0.103.17
+   Compiling idna_adapter v1.2.2
+   Compiling ipnet v2.12.3
+   Compiling hashbrown v0.17.2
+   Compiling num-traits v0.2.19
+   Compiling rustls v0.23.49
+   Compiling idna v1.1.0
+   Compiling url v2.5.9
+   Compiling thiserror v2.0.24
+   Compiling rustls-native-certs v0.8.5
+   Compiling indexmap v2.15.0
+   Compiling time v0.3.55
+   Compiling tokio-rustls v0.26.6
+   Compiling rustls-platform-verifier v0.7.1
+   Compiling prefix-trie v0.10.2
+   Compiling h2 v0.4.21
+   Compiling rand v0.10.5
+   Compiling data-encoding v2.11.1
+   Compiling hickory-proto v0.26.4 (https://github.com/stalwartlabs/hickory-dns?branch=stalwart%2F0.26#f365a858)
+   Compiling hyper v1.13.1
+   Compiling syn v2.0.119
+   Compiling hyper-util v0.1.22
+   Compiling tower v0.5.3
+   Compiling hickory-net v0.26.4 (https://github.com/stalwartlabs/hickory-dns?branch=stalwart%2F0.26#f365a858)
+   Compiling munge_macro v0.4.7
+   Compiling munge v0.4.7
+   Compiling tower-http v0.6.11
+   Compiling hyper-rustls v0.27.11
+   Compiling serde_json v1.0.157
+   Compiling hickory-resolver v0.26.4 (https://github.com/stalwartlabs/hickory-dns?branch=stalwart%2F0.26#f365a858)
+   Compiling compact_str v0.10.0
+   Compiling rkyv v0.8.18
+   Compiling mail-auth v0.17.5
+   Compiling reqwest v0.13.5
+   Compiling ahash v0.8.17
+   Compiling futures-executor v0.3.34
+   Compiling quick_cache v1.0.0
+   Compiling trc v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/trc)
+   Compiling futures v0.3.34
+   Compiling icu_casemap v2.4.0
+   Compiling utils v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/utils)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 19.04s
+     Running unittests src/lib.rs (/home/daniel/git/stalwart-mail-operations-20261222/target/native-v1.4.0-20261228/debug/build/utils/eef079accecbbd64/out/utils-eef079accecbbd64)
+
+running 5 tests
+test private_fs::platform::tests::supported_paths_require_trusted_ancestors_and_single_private_file_identity ... ok
+test private_fs::platform::tests::effective_uid_owns_private_directory_and_new_entries ... ok
+test private_fs::platform::tests::atomic_state_transitions_preserve_no_replace_and_interruption_contracts ... ok
+test private_fs::platform::tests::owned_bounded_private_files_and_read_only_policy ... ok
+test private_fs::platform::tests::lock_is_the_opened_descriptor_and_reconfiguration_invalidates_prior_identity ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

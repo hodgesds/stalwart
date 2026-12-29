@@ -39,6 +39,8 @@ pub mod tls;
 pub mod write;
 
 pub struct PostgresStore {
+    #[cfg(not(feature = "enterprise"))]
+    pub(crate) community_reads: Option<Arc<crate::community_replica::ReadReplicas<PgPool>>>,
     pub(crate) conn_pool: PgPool,
     pub(crate) ts_configs: AHashSet<&'static str>,
     pub(crate) sql: Arc<SqlStatements>,

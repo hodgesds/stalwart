@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "checks": [
+    "native-recovery-authentication-and-operator-allowlist",
+    "native-delete-capture-inbox-restore-and-exact-receipt-replay",
+    "native-recovery-restart-and-retained-copy-only-erasure",
+    "normal-native-mode-http-and-maintenance-only-role",
+    "native-account-destroy-capture-and-explicit-identity-bound-replacement"
+  ],
+  "scope": "Disposable loopback Community server and synthetic mail; no SMTP sends or live accounts."
+}

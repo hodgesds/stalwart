@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "groups": [
+    "plan-without-network",
+    "private-tmpfs-generation-and-no-overwrite",
+    "pinned-version-refusal",
+    "redirect-and-proxy-refusal",
+    "cas-enrollment-without-implicit-retry",
+    "insecure-credential-refused-before-network"
+  ],
+  "passed": 6,
+  "binary_sha256": "c76ee106e7074a2befffd0bcc8a0b720c992e39d5356cc37cb7393d5064f686b",
+  "scope": "synthetic loopback API and real CLI, no live secret-manager account, systemd delivery or credential rotation"
+}

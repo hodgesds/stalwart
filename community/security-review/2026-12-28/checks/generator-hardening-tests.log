@@ -1,0 +1,10 @@
+test_ancestors_are_anchored_and_outputs_need_a_private_parent (test_private_files.PrivateFilesTests.test_ancestors_are_anchored_and_outputs_need_a_private_parent) ... ok
+test_bounded_private_read_and_nonblocking_special_file_rejection (test_private_files.PrivateFilesTests.test_bounded_private_read_and_nonblocking_special_file_rejection) ... ok
+test_exclusive_output_cannot_replace_an_existing_file_or_link (test_private_files.PrivateFilesTests.test_exclusive_output_cannot_replace_an_existing_file_or_link) ... ok
+test_link_alias_and_nonprivate_modes_are_refused (test_private_files.PrivateFilesTests.test_link_alias_and_nonprivate_modes_are_refused) ... ok
+test_real_generators_preserve_output_contract_and_never_print_credentials (test_private_files.PrivateFilesTests.test_real_generators_preserve_output_contract_and_never_print_credentials) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.221s
+
+OK

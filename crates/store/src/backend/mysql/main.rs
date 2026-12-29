@@ -29,6 +29,27 @@ const SESSION_SETUP: &str =
 
 impl MysqlStore {
     pub async fn open(config: structs::MySqlStore) -> Result<Store, String> {
+        #[cfg(feature = "enterprise")]
+        if std::env::var_os("STALWART_COMMUNITY_SQL_REPLICAS_FILE").is_some() {
+            return Err(
+                "Community SQL replica configuration cannot be used in an Enterprise build".into(),
+            );
+        }
+
+        #[cfg(not(feature = "enterprise"))]
+        let community_profile =
+            crate::community_replica::Profile::for_primary(crate::community_replica::Primary {
+                kind: crate::community_replica::Kind::Mysql,
+                host: config.host.clone(),
+                port: config.port as u16,
+                database: config.database.clone(),
+                username: config.auth_username.clone(),
+            })?;
+        #[cfg(not(feature = "enterprise"))]
+        if let Some(profile) = &community_profile {
+            profile.validate_tls(config.use_tls, config.allow_invalid_certs)?;
+        }
+
         let mut opts = OptsBuilder::default()
             .ip_or_hostname(config.host)
             .user(config.auth_username)
@@ -106,7 +127,31 @@ impl MysqlStore {
         }
         // SPDX-SnippetEnd
 
+        #[cfg(not(feature = "enterprise"))]
+        let community_reads = community_profile
+            .map(|profile| {
+                profile.build(|endpoint, _timeout| {
+                    Ok(Pool::new(
+                        opts.clone()
+                            .ip_or_hostname(endpoint.host.clone())
+                            .tcp_port(endpoint.port)
+                            .db_name(Some(endpoint.database.clone()))
+                            .user(Some(endpoint.username.clone()))
+                            .pass(Some(endpoint.password()?))
+                            .pool_opts(
+                                PoolOpts::default()
+                                    .with_constraints(PoolConstraints::new(0, 2).unwrap())
+                                    .with_reset_connection(false),
+                            )
+                            .setup(vec![SESSION_SETUP, "SET SESSION TRANSACTION READ ONLY"]),
+                    ))
+                })
+            })
+            .transpose()?;
+
         let primary = Store::MySQL(Arc::new(MysqlStore {
+            #[cfg(not(feature = "enterprise"))]
+            community_reads,
             conn_pool: Pool::new(opts),
             sql,
         }));

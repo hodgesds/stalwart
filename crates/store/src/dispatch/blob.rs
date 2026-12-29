@@ -54,7 +54,7 @@ impl BlobStore {
             }
         } else {
             Ok(Some(
-                data.get(range.start..range.end)
+                data.get(range.start..range.end.min(data.len()))
                     .unwrap_or_default()
                     .to_vec(),
             ))
@@ -66,6 +66,7 @@ impl BlobStore {
             BlobStore::Store(store) => {
                 dispatch!(store, store => store.get_blob(key, 0..usize::MAX).await)
             }
+            BlobStore::CommunityShards(store) => store.get_blob(key).await,
             BlobStore::Fs(store) => store.get_blob(key, 0..usize::MAX).await,
             #[cfg(feature = "s3")]
             BlobStore::S3(store) => store.get_blob(key, 0..usize::MAX).await,
@@ -170,6 +171,7 @@ impl BlobStore {
                 // SPDX-SnippetEnd
                 Store::None => Err(trc::StoreEvent::NotConfigured.into()),
             },
+            BlobStore::CommunityShards(store) => store.put_blob(key, &data).await,
             BlobStore::Fs(store) => store.put_blob(key, data).await,
             #[cfg(feature = "s3")]
             BlobStore::S3(store) => store.put_blob(key, data).await,
@@ -205,6 +207,7 @@ impl BlobStore {
     pub(crate) async fn delete_raw_blob(&self, key: &[u8]) -> trc::Result<bool> {
         match self.shard_for(key) {
             BlobStore::Store(store) => dispatch!(store, store => store.delete_blob(key).await),
+            BlobStore::CommunityShards(store) => store.delete_blob(key).await,
             BlobStore::Fs(store) => store.delete_blob(key).await,
             #[cfg(feature = "s3")]
             BlobStore::S3(store) => store.delete_blob(key).await,
@@ -222,6 +225,11 @@ impl BlobStore {
     }
 
     pub async fn delete_blobs(&self, keys: &[&[u8]]) -> trc::Result<()> {
+        if matches!(self, BlobStore::CommunityShards(_)) && keys.len() > 4096 {
+            return Err(trc::StoreEvent::NotSupported
+                .into_err()
+                .details("Community blob delete batch exceeds 4096 keys"));
+        }
         match self {
             #[cfg(feature = "rocks")]
             BlobStore::Store(Store::RocksDb(store)) => {

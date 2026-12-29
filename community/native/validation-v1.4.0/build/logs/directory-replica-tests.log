@@ -1,0 +1,16 @@
+    Blocking waiting for file lock on build directory
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 23.13s
+     Running unittests src/lib.rs (/home/daniel/git/stalwart-mail-operations-20261222/target/native-v1.4.0-20261228/debug/build/directory/30ea4a44435289cd/out/directory-30ea4a44435289cd)
+
+running 8 tests
+test backend::ldap::replicas::tests::native_ldap_error_classification_is_transport_only ... ok
+test backend::ldap::replicas::tests::native_ldap_rejects_unverified_or_cleartext_endpoint_policy ... ok
+test backend::ldap::replicas::tests::native_ldap_certificate_authority_errors_never_fail_over ... ok
+test backend::ldap::replicas::tests::native_ldap_transport_failover_reaches_tls_replica ... ok
+test backend::ldap::replicas::tests::native_ldap_invalid_credentials_do_not_reach_fallback ... ok
+test backend::ldap::replicas::tests::native_ldap_total_deadline_does_not_restart_the_budget_on_a_replica ... ok
+test backend::ldap::replicas::tests::native_ldap_missing_accounts_and_authority_denials_are_terminal ... ok
+test backend::ldap::replicas::tests::native_ldap_health_cooldown_and_primary_recovery_are_deterministic ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.46s
+

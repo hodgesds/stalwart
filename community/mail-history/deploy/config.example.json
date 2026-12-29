@@ -1,0 +1,35 @@
+{
+  "listen": "127.0.0.1:4319",
+  "database": "/var/lib/stalwart-mail-history/events.sqlite",
+  "retention_days": 30,
+  "max_rows": 1000000,
+  "max_database_mib": 512,
+  "alerts": {
+    "enabled": false,
+    "window_minutes": 15,
+    "unattributed_threshold": 1,
+    "failure_threshold": 10,
+    "capacity_percent": 90,
+    "ingest_gap_seconds": null,
+    "resolved_retention_days": 30,
+    "max_history_per_source": 1000
+  },
+  "hmac_key_hex": "REPLACE_WITH_64_RANDOM_HEX_CHARACTERS",
+  "sources": [
+    {
+      "id": "mail-node-1",
+      "ingest_token": "REPLACE_WITH_64_RANDOM_HEX_CHARACTERS",
+      "read_token": "REPLACE_WITH_64_DIFFERENT_RANDOM_HEX_CHARACTERS",
+      "acknowledgement_token": "REPLACE_WITH_64_SEPARATE_RANDOM_HEX_CHARACTERS_OR_NULL",
+      "operations_token": null,
+      "operations": {
+        "expected_checks": [],
+        "stale_after_seconds": 300
+      }
+    }
+  ],
+  "notifications": {
+    "enabled": false,
+    "destinations": []
+  }
+}

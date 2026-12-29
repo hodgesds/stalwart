@@ -1,0 +1,28 @@
+libsqlite3-sys v0.30.1
+├── libsqlite3-sys feature "bindgen"
+│   └── libsqlite3-sys feature "buildtime_bindgen"
+│       └── sqlx-sqlite feature "unbundled"
+│           └── sqlx feature "sqlite-unbundled"
+│               └── stalwart-community-provisioning v0.1.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/community/provisioning)
+│                   └── stalwart-community-provisioning feature "default" (command-line)
+├── libsqlite3-sys feature "buildtime_bindgen" (*)
+├── libsqlite3-sys feature "pkg-config"
+│   └── sqlx-sqlite v0.8.6
+│       ├── sqlx-sqlite feature "default"
+│       │   └── sqlx v0.8.6
+│       │       ├── sqlx feature "_rt-tokio"
+│       │       │   └── sqlx feature "runtime-tokio"
+│       │       │       └── stalwart-community-provisioning v0.1.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/community/provisioning) (*)
+│       │       ├── sqlx feature "_sqlite"
+│       │       │   └── sqlx feature "sqlite-unbundled" (*)
+│       │       ├── sqlx feature "runtime-tokio" (*)
+│       │       ├── sqlx feature "sqlite-unbundled" (*)
+│       │       └── sqlx feature "sqlx-sqlite"
+│       │           └── sqlx feature "sqlite-unbundled" (*)
+│       └── sqlx-sqlite feature "unbundled" (*)
+│   └── libsqlite3-sys feature "buildtime_bindgen" (*)
+├── libsqlite3-sys feature "unlock_notify"
+│   └── sqlx-sqlite v0.8.6 (*)
+└── libsqlite3-sys feature "vcpkg"
+    └── sqlx-sqlite v0.8.6 (*)
+    └── libsqlite3-sys feature "buildtime_bindgen" (*)

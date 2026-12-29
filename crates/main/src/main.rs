@@ -60,6 +60,34 @@ async fn async_main() -> ExitCode {
     // Prepare the archive compression dictionaries
     store::write::compress::init();
 
+    if email::community_recovery::initialize().is_err() {
+        eprintln!(
+            "Community mail recovery startup policy rejected; verify the private configuration/key/directory and Community build."
+        );
+        return ExitCode::FAILURE;
+    }
+
+    #[cfg(feature = "enterprise")]
+    if std::env::var_os("STALWART_COMMUNITY_OPERATIONS_FILE").is_some() {
+        eprintln!("Community operations policy requires a Community build.");
+        return ExitCode::FAILURE;
+    }
+
+    #[cfg(not(feature = "enterprise"))]
+    if http::api::community_operations::startup().is_err() {
+        eprintln!(
+            "Community operations startup policy rejected; verify the private configuration and endpoint policy."
+        );
+        return ExitCode::FAILURE;
+    }
+
+    if smtp::community_feedback::initialize().is_err() {
+        eprintln!(
+            "Community delivery-feedback startup policy rejected; verify the private configuration and Community build."
+        );
+        return ExitCode::FAILURE;
+    }
+
     // Load config and apply macros
     let mut init = BootManager::init().await;
 

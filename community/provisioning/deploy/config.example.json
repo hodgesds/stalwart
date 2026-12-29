@@ -1,0 +1,18 @@
+{
+  "listen": "127.0.0.1:8889",
+  "database": "/var/lib/stalwart-provisioning/journal.sqlite3",
+  "allowed_upstream_ips": ["127.0.0.1"],
+  "allow_loopback_http": true,
+  "max_users_per_tenant": 10000,
+  "requests_per_minute": 120,
+  "global_requests_per_minute": 1200,
+  "tenants": [{
+    "id": "isolated-instance-1",
+    "scim_token": "REPLACE_WITH_SERVER_GENERATED_SCIM_CREDENTIAL",
+    "endpoint": "http://127.0.0.1:8080/jmap",
+    "admin_bearer": "REPLACE_WITH_REAL_STALWART_ISSUED_API_KEY",
+    "account_id": "REPLACE_SERVICE_ACCOUNT_ID",
+    "domain_id": "REPLACE_EXISTING_DOMAIN_ID",
+    "email_domain": "example.test"
+  }]
+}

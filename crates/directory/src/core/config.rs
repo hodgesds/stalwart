@@ -21,6 +21,13 @@ use utils::outbound::TrustedDestinations;
 impl Directories {
     pub async fn build(bp: &mut Bootstrap) -> Self {
         let mut directories = HashMap::default();
+        let policy = match crate::native_policy::NativeDirectoryPolicy::startup() {
+            Ok(policy) => policy,
+            Err(error) => {
+                bp.build_error(ObjectType::Authentication.singleton(), error);
+                crate::native_policy::NativeDirectoryPolicy::unavailable()
+            }
+        };
         // SPDX-SnippetBegin
         // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
@@ -41,7 +48,14 @@ impl Directories {
             let id = directory.id;
             let directory_type = directory.object.object_type();
             let result = match directory.object {
-                structs::Directory::Ldap(directory) => LdapDirectory::open(directory).await,
+                structs::Directory::Ldap(directory) => {
+                    if let Some(replicas) = policy.replica(id.id().document_id()) {
+                        crate::backend::ldap::replicas::LdapReplicaGroup::open(directory, replicas)
+                            .await
+                    } else {
+                        LdapDirectory::open(directory).await
+                    }
+                }
                 structs::Directory::Sql(directory) => {
                     SqlDirectory::open(directory, &bp.data_store).await
                 }
@@ -76,9 +90,28 @@ impl Directories {
             None
         };
 
+        for id in policy.referenced_directories() {
+            if !directories.contains_key(&id) {
+                bp.build_error(
+                    ObjectType::Authentication.singleton(),
+                    "Community policy references a missing directory",
+                );
+            } else if policy.replica(id).is_some()
+                && !matches!(
+                    directories.get(&id).map(Arc::as_ref),
+                    Some(Directory::LdapReplicas(_))
+                )
+            {
+                bp.build_error(
+                    ObjectType::Authentication.singleton(),
+                    "Community LDAP replica policy must reference an initialized LDAP directory",
+                );
+            }
+        }
         Directories {
             default_directory,
             directories,
+            policy,
         }
     }
 }

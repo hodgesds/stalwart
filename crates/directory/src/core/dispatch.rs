@@ -20,6 +20,7 @@ impl Directory {
     ) -> trc::Result<Account> {
         match &self {
             Directory::Ldap(store) => store.authenticate(credentials, verifier).await,
+            Directory::LdapReplicas(store) => store.authenticate(credentials, verifier).await,
             Directory::Sql(store) => store.authenticate(credentials, verifier).await,
             Directory::OpenId(store) => store.authenticate(credentials).await,
             Directory::Unavailable(directory) => Err(directory.error()),
@@ -45,6 +46,7 @@ impl Directory {
     pub async fn recipient(&self, address: &str) -> trc::Result<Recipient> {
         match &self {
             Directory::Ldap(store) => store.recipient(address).await,
+            Directory::LdapReplicas(store) => store.recipient(address).await,
             Directory::Sql(store) => store.recipient(address).await,
             Directory::OpenId(_) => Ok(Recipient::Invalid), // OIDC directories do not support recipient lookups
             Directory::Unavailable(directory) => Err(directory.error()),

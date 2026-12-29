@@ -1,0 +1,54 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.22s
+     Running unittests src/lib.rs (community/operations/target/debug/deps/stalwart_community_operations-c8b52c9569c7d57f)
+
+running 45 tests
+test certificates::tests::expiry_boundaries_include_expired_future_and_warning ... ok
+test certificates::tests::policy_rejects_unknown_fields_duplicate_ids_and_unbounded_values ... ok
+test certificates::tests::missing_expected_and_empty_inventory_never_report_healthy ... ok
+test certificates::tests::ambiguous_renewal_and_native_denial_are_not_retried ... ok
+test certificates::tests::newly_discovered_certificates_do_not_create_unconfigured_alert_ids ... ok
+test certificates::tests::renewal_requires_opt_in_and_existing_automatic_domain ... ok
+test certificates::tests::renewal_schedules_native_task_without_claiming_issuance ... ok
+test backup::tests::writable_source_ancestry_is_rejected ... ok
+test certificates::tests::metadata_projection_and_expiry_are_bounded_and_redacted ... ok
+test client::tests::endpoint_policy_excludes_remote_cleartext_credentials_and_untrusted_urls ... ok
+test certificates::tests::pagination_is_complete_and_detects_changed_or_missing_snapshots ... ok
+test fsutil::tests::interrupted_cleanup_never_unlinks_a_replaced_temporary_entry ... ok
+test drive::tests::only_typed_google_credentials_and_fixed_remote_are_accepted ... ok
+test drive::tests::remote_paths_tokens_and_provider_identity_cannot_inject_options ... ok
+test backup::tests::failed_run_and_stale_integrity_are_never_healthy ... ok
+test fsutil::tests::lock_fences_one_open_fd_and_detects_replaced_entry ... ok
+test health::tests::disk_and_inode_pressure_boundaries_and_unknown_capacity ... ok
+test fsutil::tests::private_directory_owner_is_current_effective_uid ... ok
+test fsutil::tests::owned_private_files_are_bounded_and_symlinks_or_unsafe_ancestors_rejected ... ok
+test health::tests::invalid_scope_and_resource_bounds_are_rejected ... ok
+test health::tests::local_statvfs_and_missing_path_are_redacted ... ok
+test backup::tests::restore_policy_does_not_require_lost_source_to_exist ... ok
+test fsutil::tests::interrupted_atomic_write_preserves_previous_state_and_stale_temps_do_not_block ... ok
+test backup::tests::dangling_sqlite_sidecars_fail_before_opening_the_source_engine ... ok
+test health::tests::loopback_listener_acceptance_and_rejection_send_no_application_data ... ok
+test fsutil::tests::concurrent_atomic_writers_produce_whole_records_without_temp_collisions ... ok
+test backup::tests::capture_has_byte_and_node_budgets_and_no_symlink_sources ... ok
+test process::tests::writable_setid_and_symlink_executables_fail_closed ... ok
+test backup::tests::policy_guards_overlapping_secrets_and_incomplete_recovery ... ok
+test secondary::tests::only_fixed_instance_snapshot_metadata_can_be_copied ... ok
+test secondary::tests::cloud_credentials_are_scoped_to_one_side_of_each_encrypted_relay_phase ... ok
+test secondary::tests::pending_relay_binds_policy_and_errors_or_clock_reversal_never_claim_health ... ok
+test backup::tests::captures_empty_directories_and_refuses_manifest_changes_or_links ... ok
+test secondary::tests::secondary_requires_distinct_repo_password_and_protected_paths ... ok
+test drive::tests::rclone_version_floor_is_checked_without_provider_access ... ok
+test process::tests::normal_completion_cleans_hidden_descendants_and_output_is_bounded ... ok
+test monitor::tests::failed_network_is_not_replayed_and_disabled_publisher_creates_no_sequence ... ok
+test client::tests::authenticated_client_binds_account_and_rejects_mismatched_native_reply ... ok
+test process::tests::fixed_executable_env_and_nonzero_exit_remain_functional ... ok
+test monitor::tests::published_report_is_durable_and_mismatched_ack_burns_sequence ... ok
+test process::tests::pinned_rclone_program_is_inherited_with_only_explicit_environment ... ok
+test client::tests::optional_renewal_credentials_always_validate_and_remain_distinct ... ok
+test backup::tests::recovery_attempts_every_unit_even_with_journal_or_unit_failures ... ok
+test client::tests::redirects_and_streamed_oversized_responses_fail_closed ... ok
+test process::tests::timeout_and_future_cancellation_kill_owned_process_groups ... ok
+
+test result: ok. 45 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+

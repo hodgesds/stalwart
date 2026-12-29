@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "passed": 5,
+  "groups": [
+    "hostname-resolver-pinned-and-environment-proxy-bypassed",
+    "unencrypted-http-default-denied-before-network",
+    "actual-self-signed-tls-rejected-before-secret-header",
+    "declared-and-streamed-response-cap-without-output-generation",
+    "total-request-deadline-includes-slow-response-body-without-retry"
+  ],
+  "binary_sha256": "c76ee106e7074a2befffd0bcc8a0b720c992e39d5356cc37cb7393d5064f686b",
+  "scope": "actual CLI, synthetic local TLS/HTTP/proxy peers, no live manager, no production credentials",
+  "untrusted_tls_http_requests": 0,
+  "proxy_requests": 0,
+  "body_deadline_seconds_observed": 10.02,
+  "cloud_access": false,
+  "harness": "community/runtime-secrets/tests/network_smoke.py",
+  "harness_sha256": "6db85b2d625cbf1010cef8aeca5f3b86b9f24ffcb27f3ea9096aefe9a2ede117",
+  "independent_checks": {
+    "unit_tests_passed": 5,
+    "unit_tests_failed": 0,
+    "all_target_strict_clippy": true,
+    "rustfmt_check": true,
+    "dynamic_sqlite_dependency": false,
+    "dynamic_libraries": [
+      "libgcc_s.so.1",
+      "libm.so.6",
+      "libc.so.6",
+      "ld-linux-x86-64.so.2"
+    ],
+    "runtime_opens_database": false,
+    "raw_dependency_audit_exit": 1,
+    "raw_dependency_audit_qualification": "Existing inactive operations SQLx/libsqlite3-sys0.30.1 package advisory; runtime helper does not open a database or dynamically link SQLite. No advisory suppression."
+  }
+}

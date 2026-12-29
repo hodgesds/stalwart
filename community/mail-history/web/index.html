@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Community mail operations</title><link rel="stylesheet" href="/dashboard.css"><script src="/dashboard.js" defer></script></head>
+<body>
+<main>
+<header><p class="eyebrow">Independent Community companion</p><h1>Mail operations</h1><p>Source-scoped observations from Stalwart telemetry. Server acceptance does not prove inbox placement, reading or delivery of a required notice.</p></header>
+<section aria-labelledby="access-title"><h2 id="access-title">Operator access</h2><form id="connect" autocomplete="off"><div class="inline"><label for="token">Source read token</label><input type="password" id="token" autocomplete="off" spellcheck="false" maxlength="64" required><label for="acknowledgement-token">Acknowledgement token (optional)</label><input type="password" id="acknowledgement-token" autocomplete="off" spellcheck="false" maxlength="64"><button id="connect-button">Open dashboard</button><button id="clear" type="button">Clear access</button></div></form><p class="muted">Credentials stay in this page's memory. Reloading or clearing access removes both. Read tokens cannot acknowledge alerts; add the matching source's separate acknowledgement token to enable that action.</p><p id="message" role="status" aria-live="polite"></p></section>
+<div id="private" hidden>
+<section><div class="inline"><h2 id="source">Source</h2><label for="window">Observation window</label><select id="window"><option value="15">15 minutes</option><option value="60" selected>1 hour</option><option value="1440">24 hours</option></select><button id="refresh" type="button">Refresh</button></div><p id="sample-note" class="muted"></p><div id="metrics" class="metrics"></div><h3>Event observations</h3><div id="observations"></div></section>
+<section><h2>Local operational alerts</h2><p id="policy" class="muted"></p><p>Acknowledgement records operator attention. It does not recover a condition, change mail status or notify a recipient. A critical capacity escalation requires fresh acknowledgement.</p><div id="active-alerts"></div><h3>Resolved history</h3><div id="resolved-alerts"></div><button id="older" type="button" hidden>Older resolved alerts</button><pre id="alert-detail" hidden></pre></section>
+</div>
+</main>
+</body></html>

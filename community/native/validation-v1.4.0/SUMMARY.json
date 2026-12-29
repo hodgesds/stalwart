@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "status": "local_rebase_review_ready",
+  "upstream_version": "1.4.0",
+  "upstream_commit": "8bfeff87acb50e58a4a101fc65802dee424736d6",
+  "local_branch": "community/mail-operations-v1.4.0",
+  "native_unit_tests_passed": 66,
+  "native_api_acceptance_groups_passed": 31,
+  "external_consumer_api_groups_passed": 4,
+  "history_feedback_companion_tests_passed": 57,
+  "strict_selected_clippy_passed": true,
+  "protected_byte_check_passed": true,
+  "native_inputs_match_tested_inputs": true,
+  "companion_manifest": "../../security-review/v1.4.0-20261228/MANIFEST.json",
+  "companion_manifest_sha256": "fd76aa8b6999d193957f6e9eee597d0afa61d2e4cd0c49b7e46f189e2a7e2111",
+  "publication": "Local branch only; no push or upstream contribution.",
+  "release_gates": [
+    "Optimized release and performance/capacity validation",
+    "Production staging and operational drills",
+    "In-place upgrade of existing v1.3.2 stores/recovery capsules"
+  ]
+}

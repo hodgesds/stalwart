@@ -1,0 +1,49 @@
+   Compiling subtle v2.6.1
+   Compiling phc v0.6.1
+   Compiling rustls v0.23.49
+   Compiling getrandom v0.2.17
+   Compiling rand_core v0.6.4
+   Compiling password-hash v0.6.1
+   Compiling inout v0.2.6
+   Compiling cipher v0.5.3
+   Compiling rand_chacha v0.3.1
+   Compiling crypto-mac v0.10.0
+   Compiling hmac v0.10.1
+   Compiling rand v0.8.8
+   Compiling salsa20 v0.11.0
+   Compiling pbkdf2 v0.13.0
+   Compiling blake2 v0.11.0
+   Compiling sha1 v0.11.0
+   Compiling tokio-stream v0.1.19
+   Compiling signature v3.0.0
+   Compiling totp-rs v6.0.0
+   Compiling tokio-rustls v0.26.6
+   Compiling rustls-platform-verifier v0.7.1
+   Compiling hickory-net v0.26.4 (https://github.com/stalwartlabs/hickory-dns?branch=stalwart%2F0.26#f365a858)
+   Compiling hickory-resolver v0.26.4 (https://github.com/stalwartlabs/hickory-dns?branch=stalwart%2F0.26#f365a858)
+   Compiling hyper-rustls v0.27.11
+   Compiling reqwest v0.13.5
+   Compiling mail-auth v0.17.5
+   Compiling redis v1.8.6
+   Compiling trc v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/trc)
+   Compiling utils v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/utils)
+   Compiling types v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/types)
+   Compiling smtp-report v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/smtp-report)
+   Compiling mysql_async v0.37.1
+   Compiling registry v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/registry)
+   Compiling ldap3 v0.12.1
+   Compiling jsonwebtoken v12.0.0
+   Compiling argon2 v0.6.0
+   Compiling pwhash v1.0.0
+   Compiling scrypt v0.12.0
+   Compiling store v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/store)
+   Compiling directory v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/directory)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 45.77s
+     Running unittests src/lib.rs (/home/daniel/git/stalwart-mail-operations-20261222/target/native-v1.4.0-20261228/debug/build/directory/30ea4a44435289cd/out/directory-30ea4a44435289cd)
+
+running 2 tests
+test native_policy::tests::explicit_authorities_are_normalized_and_fail_closed ... ok
+test native_policy::tests::policy_bounds_duplicates_and_unknown_fields_are_rejected ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+

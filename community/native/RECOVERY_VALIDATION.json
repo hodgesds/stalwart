@@ -1,0 +1,145 @@
+{
+  "date": "2026-12-22",
+  "scope": "independent native Community encrypted mail retention and recovery",
+  "rust": "1.98.0 stable",
+  "enterprise": false,
+  "dependency_versions_or_sources_changed": false,
+  "dependency_links_added": [
+    "email -> already-pinned serde; serde_json moved from dev to production"
+  ],
+  "checks": {
+    "native_community_build": "passed; sqlite,postgres,mysql,redis with --no-default-features; root integrated validation",
+    "retention_unit_tests": {
+      "passed": 9,
+      "failed": 0,
+      "ignored": 0,
+      "runtime_seconds": 0.01,
+      "command": "cargo +1.98.0 test --offline --locked -p email --no-default-features --features store/sqlite,store/postgres,store/mysql,store/redis community_recovery -- --test-threads=2",
+      "cases": [
+        "encrypted payload/state and plaintext rejection",
+        "dedup verifies payload/envelope, missing-payload interrupted erase fails closed",
+        "durable Pending/needs_attention and exact completed-receipt replay",
+        "12 concurrent callers, one successful claim",
+        "record/byte/orphan/state-reservation bounds",
+        "expiry across Ready/Pending/Restored and identity bindings",
+        "wrong key/instance and public policy rejection",
+        "explicit bootstrap and missing established root/leaf rejection",
+        "near-limit envelope/target grows through claim and receipt within reserved bound"
+      ]
+    },
+    "origin_unit_tests": {
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "runtime_seconds": 0,
+      "command": "cargo +1.98.0 test --offline --locked -p http@1.3.2 --no-default-features --features store/sqlite,store/postgres,store/mysql,store/redis community_recovery::tests::explicit_origin_is_checked_without_fetch_metadata -- --test-threads=1",
+      "cases": [
+        "foreign explicit Origin without Sec-Fetch-Site",
+        "scheme/host/port binding",
+        "duplicate and malformed origins",
+        "credentials/path/query/fragment rejection",
+        "same-origin/default-port normalization"
+      ]
+    },
+    "strict_owned_component_clippy": {
+      "result": "passed",
+      "command": "cargo +1.98.0 clippy --offline --locked --no-deps -p email -p http@1.3.2 -p jmap --no-default-features --features store/sqlite,store/postgres,store/mysql,store/redis --lib --tests -- -D warnings"
+    },
+    "native_http_acceptance": {
+      "passed": true,
+      "checks": [
+        "native-recovery-authentication-and-operator-allowlist",
+        "native-delete-capture-inbox-restore-and-exact-receipt-replay",
+        "native-recovery-restart-and-retained-copy-only-erasure",
+        "normal-native-mode-http-and-maintenance-only-role",
+        "native-account-destroy-capture-and-explicit-identity-bound-replacement"
+      ],
+      "scope": "Disposable loopback Community server and synthetic mail; no SMTP sends or live accounts."
+    },
+    "wider_strict_clippy": {
+      "result": "not passed: unchanged scheduling/services large_futures diagnostics",
+      "scheduling_baseline": {
+        "baseline": "afc56f6ed00d7cf58a03fff6d44afeff26f24ce4",
+        "baseline_checkout": "/home/daniel/git/stalwart",
+        "baseline_clean_before_and_after": true,
+        "rustc": "1.98.0",
+        "baseline_command": "CARGO_TARGET_DIR=/home/daniel/git/stalwart-mail-operations-20261222/target/native-community-20261222 CARGO_BUILD_JOBS=2 cargo +1.98.0 clippy --offline --locked -p scheduling --no-default-features --features store/sqlite,store/postgres,store/mysql,store/redis --lib -- -D warnings",
+        "exit_code": 101,
+        "diagnostics_identical": true,
+        "diagnostics": [
+          {
+            "bytes": 18944,
+            "path": "crates/scheduling/src/api/mod.rs",
+            "line": 288,
+            "column": 49
+          },
+          {
+            "bytes": 16864,
+            "path": "crates/scheduling/src/api/mod.rs",
+            "line": 296,
+            "column": 51
+          },
+          {
+            "bytes": 18248,
+            "path": "crates/scheduling/src/booking/host.rs",
+            "line": 109,
+            "column": 27
+          },
+          {
+            "bytes": 18592,
+            "path": "crates/scheduling/src/booking/mod.rs",
+            "line": 93,
+            "column": 9
+          },
+          {
+            "bytes": 17200,
+            "path": "crates/scheduling/src/tasks.rs",
+            "line": 52,
+            "column": 9
+          }
+        ],
+        "baseline_log": "/tmp/stalwart-baseline-scheduling-clippy.log",
+        "feature_log": "/tmp/stalwart-community-recovery-clippy.log",
+        "source_changes": false,
+        "lint_allowances_added": false
+      },
+      "services_worker": {
+        "baseline": "afc56f6ed00d7cf58a03fff6d44afeff26f24ce4",
+        "baseline_checkout": "/home/daniel/git/stalwart",
+        "baseline_clean_before_and_after": true,
+        "command": "CARGO_TARGET_DIR=/home/daniel/git/stalwart-mail-operations-20261222/target/native-community-20261222 CARGO_BUILD_JOBS=2 cargo +1.98.0 clippy --offline --locked -p services --no-default-features --features store/sqlite,store/postgres,store/mysql,store/redis --lib --no-deps -- -D warnings",
+        "exit_code": 101,
+        "diagnostics_identical": true,
+        "diagnostics": [
+          {
+            "bytes": 17248,
+            "path": "crates/services/src/task_manager/worker.rs",
+            "line": 386,
+            "column": 32
+          }
+        ],
+        "baseline_log": "/tmp/stalwart-baseline-services-clippy.log",
+        "feature_log": "/tmp/stalwart-community-recovery-clippy-owned.log",
+        "source_changes": false,
+        "lint_allowances_added": false,
+        "tests_run": false,
+        "versions_changed": false
+      }
+    }
+  },
+  "boundaries": [
+    "single-process local filesystem with private directories/files, lifetime OS lock and file/directory fsyncs",
+    "explicit one-shot initialize; missing established storage fails closed",
+    "at most1000 retained records; scan-based per-message capture can be quadratic, no large-mailbox readiness claim",
+    "32KiB envelope/serialized target bounds and128KiB state reservation plus codec overhead",
+    "dedicated server-held per-instance key; existing native AES256GCM BlobOpts, plaintext rejected",
+    "restore uses native account/permission/header/Inbox/ingest/quota checks and primary document-existence fences",
+    "post-claim error/interruption requires review, no automatic reset or duplicate retry",
+    "finite expiry applies to all statuses and identity bindings; running process required for cleanup",
+    "normal-mode account-maintenance worker completes source purge before deleted-account replacement restore",
+    "mail-only recovery; no complete account/calendar/contact/file/identity resurrection",
+    "backup/rollback consistency and offline key-rotation migration are documented; no migration tool supplied",
+    "existing Enterprise snippets/gates unchanged; explicit Community config rejected in Enterprise build, Enterprise runtime not tested",
+    "no production data, external email, deploy, upstream contact, push or PR by this agent"
+  ]
+}

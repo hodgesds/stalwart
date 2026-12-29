@@ -45,6 +45,17 @@ impl Server {
     }
 
     async fn sync_account(&self, account: directory::Account) -> trc::Result<AccountWithId> {
+        if self.core.storage.directory_policy.has_explicit_routes() {
+            self.core
+                .storage
+                .directory_policy
+                .assert_account(&account)
+                .map_err(|_| {
+                    trc::AuthEvent::Failed
+                        .into_err()
+                        .reason("Directory identity crosses an explicit authority boundary")
+                })?;
+        }
         let (local, domain) = self.validate_address(&account.email).await?;
 
         match self
@@ -306,6 +317,17 @@ impl Server {
     }
 
     async fn sync_group(&self, group: directory::Group) -> trc::Result<u32> {
+        if self.core.storage.directory_policy.has_explicit_routes() {
+            self.core
+                .storage
+                .directory_policy
+                .assert_group(&group)
+                .map_err(|_| {
+                    trc::AuthEvent::Failed
+                        .into_err()
+                        .reason("Directory group crosses an explicit authority boundary")
+                })?;
+        }
         let (local, domain) = self.validate_address(&group.email).await?;
 
         match self

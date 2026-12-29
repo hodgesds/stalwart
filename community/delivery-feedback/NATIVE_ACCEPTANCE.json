@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "passed": 5,
+  "checks": [
+    "normal-native-mode-explicit-loopback-listeners-relay-dns-and-worker-role",
+    "disabled-attribution-control-and-real-native-authenticated-account-identity",
+    "real-durable-queue-authenticated-account-envelope-from-generated-ids-and-identity",
+    "wrong-account-sender-duplicate-body-only-malformed-domain-and-unauthenticated-traffic-unattributed",
+    "actual-loopback-remote250-550-450-and-native-delivery-otlp"
+  ],
+  "server_sha256": "bc2037caed99244adac6cbd976d56f70be059585a9ed7a652fc1d146c1025eb6",
+  "fixture_sha256": "125bf95eb72de2146052cc6b30c2b5484b976b1eaa079a3058a0f1e7b05e392a",
+  "otlp_requests": 12,
+  "otlp_records": 50,
+  "synthetic_remote_messages": 10,
+  "loopback_dns_queries": 0,
+  "source_files_changed": false,
+  "external_network": false,
+  "production_services": false,
+  "scope": "Actual native Community SMTP queue and OTLP; fake loopback MTA250/550/450 only; no live account or external SMTP/DNS/ACME.",
+  "harness_sha256": "680ccaf2503d69ec8ebfd5265f5d9d1b0906f7c85cd186a9bb0d7e1a77087246",
+  "server_profile": "cached debug; Community sqlite,postgres,mysql,redis; --no-default-features",
+  "fixture_profile": "optimized release; Community SQLite-only",
+  "optimized_server_throughput_claim": false
+}

@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "checks": [
+    "community-binary-and-native-authentication",
+    "native-domain-create",
+    "native-least-privilege-service-api-key",
+    "native-service-destroy-denial",
+    "real-native-scim-created-account-quotas",
+    "real-native-quota-policy-reconcile-preserves-unmanaged-key",
+    "real-native-email-import-maxemails-enforcement",
+    "real-native-first-http-auth-denied-after-scim-deactivation",
+    "real-native-scim-create-deactivate-tombstone",
+    "native-account-api-key-restart-durability"
+  ],
+  "scope": "Disposable loopback native Community server; no SMTP delivery, DNS publication or production services.",
+  "date": "2026-12-22",
+  "initial_account_quotas": {
+    "maxEmails": 1,
+    "maxDiskQuota": 1048576,
+    "maxMailboxes": 5
+  },
+  "changed_account_quotas": {
+    "maxEmails": 1,
+    "maxDiskQuota": 1048576,
+    "maxMailboxes": 6
+  },
+  "unmanaged_native_quota_preserved": {
+    "maxContactCards": 17
+  },
+  "native_email_import": {
+    "first": "created",
+    "second_distinct": "overQuota",
+    "confirmed_stored_count": 1
+  },
+  "scim_deactivation": "first target HTTP request denied after warmed Basic master authentication; no polling or retries",
+  "scim_tombstone_lookup_status": 404,
+  "production_data": false,
+  "nativeServerRebuilt": true
+}

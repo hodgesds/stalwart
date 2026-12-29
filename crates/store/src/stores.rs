@@ -45,6 +45,7 @@ pub enum Store {
 
 #[derive(Clone)]
 pub enum BlobStore {
+    CommunityShards(Arc<crate::community_shards::blob::CommunityBlobShards>),
     Store(Store),
     Fs(Arc<FsStore>),
     #[cfg(feature = "s3")]
@@ -80,6 +81,7 @@ pub enum SearchStore {
 
 #[derive(Clone, Debug)]
 pub enum InMemoryStore {
+    CommunityShards(Arc<crate::community_shards::memory::CommunityMemoryShards>),
     Sql(Store),
     Local(Arc<backend::local::LocalStore>),
     #[cfg(feature = "redis")]

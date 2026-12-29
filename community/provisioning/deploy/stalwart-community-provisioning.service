@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+[Unit]
+Description=Independent Community Stalwart isolated-instance provisioning
+After=network.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+LoadCredential=provisioning.json:/etc/stalwart-provisioning/config.json
+ExecStart=/usr/local/bin/stalwart-community-provisioning %d/provisioning.json
+StateDirectory=stalwart-provisioning
+StateDirectoryMode=0700
+UMask=0077
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=25s
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+IPAddressDeny=any
+IPAddressAllow=localhost
+MemoryMax=128M
+TasksMax=32
+LimitNOFILE=256
+
+[Install]
+WantedBy=multi-user.target

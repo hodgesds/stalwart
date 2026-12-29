@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "instance": "mail-node-1",
+  "state_directory": "/var/lib/stalwart-operations",
+  "backup": {
+    "restic_binary": "/usr/local/bin/restic",
+    "systemctl_binary": "/usr/bin/systemctl",
+    "repository": {
+      "type": "local",
+      "path": "/srv/stalwart-backups/mail-node-1"
+    },
+    "password_file": "/etc/stalwart-operations/backup-password",
+    "staging_directory": "/var/lib/stalwart-backup-staging",
+    "units": [
+      "stalwart.service",
+      "stalwart-mail-history.service",
+      "stalwart-provisioning.service"
+    ],
+    "sources": [
+      {
+        "id": "native-store",
+        "kind": "tree",
+        "path": "/var/lib/stalwart/data",
+        "roles": [
+          "registry",
+          "mail_data",
+          "blobs",
+          "identity_keys"
+        ],
+        "trusted_owner_uid": 1001
+      },
+      {
+        "id": "native-config",
+        "kind": "file",
+        "path": "/etc/stalwart/config.json",
+        "roles": [
+          "configuration"
+        ],
+        "trusted_owner_uid": 1001
+      },
+      {
+        "id": "native-environment",
+        "kind": "file",
+        "path": "/etc/stalwart/environment",
+        "roles": [
+          "configuration"
+        ],
+        "trusted_owner_uid": 1001
+      },
+      {
+        "id": "recovery",
+        "kind": "tree",
+        "path": "/var/lib/stalwart/community-recovery",
+        "roles": [
+          "recovery_data"
+        ],
+        "trusted_owner_uid": 1001
+      },
+      {
+        "id": "recovery-key",
+        "kind": "file",
+        "path": "/etc/stalwart/community-recovery.key",
+        "roles": [
+          "recovery_key"
+        ],
+        "trusted_owner_uid": 1001
+      },
+      {
+        "id": "history",
+        "kind": "sqlite",
+        "path": "/var/lib/stalwart-mail-history/events.sqlite",
+        "roles": [
+          "history_journal"
+        ],
+        "trusted_owner_uid": 1001
+      },
+      {
+        "id": "provisioning",
+        "kind": "sqlite",
+        "path": "/var/lib/stalwart-provisioning/journal.sqlite",
+        "roles": [
+          "provisioning_journal"
+        ],
+        "trusted_owner_uid": 1001
+      }
+    ],
+    "max_bytes": 107374182400,
+    "max_files": 100000,
+    "timeout_seconds": 3600,
+    "stale_after_seconds": 172800
+  },
+  "native": null,
+  "certificates": {
+    "expected_certificate_ids": [],
+    "renewal_domain_ids": []
+  },
+  "health": {
+    "listeners": [
+      {
+        "id": "submission",
+        "address": "127.0.0.1:587",
+        "timeout_ms": 500
+      }
+    ],
+    "disks": [
+      {
+        "id": "mail",
+        "path": "/var/lib/stalwart",
+        "warning_percent": 80,
+        "critical_percent": 90
+      }
+    ]
+  },
+  "publisher": null
+}

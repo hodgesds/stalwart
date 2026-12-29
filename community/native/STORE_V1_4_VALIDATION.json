@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "validatedAtUtc": "2026-12-29T02:58:15.531811+00:00",
+  "localValidationDate": "2026-12-28",
+  "localTimezone": "America/New_York",
+  "upstreamBaseCommit": "8bfeff87acb50e58a4a101fc65802dee424736d6",
+  "rebaseCheckpointCommit": "b64b5c27f88972d7aa31a06a78d3d067ff764e20",
+  "headAtRecord": "b64b5c27f88972d7aa31a06a78d3d067ff764e20",
+  "sourceScope": {
+    "paths": [
+      "crates/store/**",
+      "crates/common/src/storage/mod.rs"
+    ],
+    "files": 194,
+    "sha256PathNulContentNul": "e3729fad7c56ec73feb6de1f698d21b33254c507822c3644bae32695a20ff17c",
+    "unchangedBetweenTestsAndRecord": true,
+    "wholeWorkingTreeClaim": false,
+    "uncommittedStorageChange": "one AGPL compressed-blob range/replacement regression test"
+  },
+  "cargoLockSha256": "fb5c93ace4dcb20361603ddf9f018f20ddb449c8481784221977f4e4d8e36d11",
+  "toolchain": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "host": "x86_64-unknown-linux-gnu",
+  "profile": "debug; unoptimized with debuginfo",
+  "defaultFeatures": false,
+  "features": [
+    "sqlite",
+    "postgres",
+    "mysql",
+    "redis"
+  ],
+  "enterpriseFeatureFoundInSelectedGraph": false,
+  "checks": [
+    {
+      "name": "Community storage base tests",
+      "argv": [
+        "cargo",
+        "+1.100.0",
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "store",
+        "--no-default-features",
+        "--features",
+        "sqlite,postgres,mysql,redis",
+        "--lib",
+        "community_",
+        "--",
+        "--test-threads=2"
+      ],
+      "passed": 24,
+      "failed": 0,
+      "ignored": 5,
+      "log": "store-v1.4-validation/store-tests.log"
+    },
+    {
+      "name": "All opt-in disposable Valkey tests",
+      "argv": [
+        "cargo",
+        "+1.100.0",
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "store",
+        "--no-default-features",
+        "--features",
+        "sqlite,postgres,mysql,redis",
+        "--lib",
+        "community_shards::tests::remote",
+        "--",
+        "--include-ignored",
+        "--test-threads=2"
+      ],
+      "environment": {
+        "STALWART_TEST_REDIS_BINARY": "<VERIFIED_TEST_BACKENDS>/usr/bin/valkey-server"
+      },
+      "passed": 5,
+      "failed": 0,
+      "ignored": 0,
+      "log": "store-v1.4-validation/valkey-tests.log"
+    },
+    {
+      "name": "Disposable native PostgreSQL replicas",
+      "argv": [
+        "python3",
+        "community/native/validate-community-replicas.py"
+      ],
+      "environment": {
+        "STALWART_TEST_POSTGRES_ROOT": "<VERIFIED_TEST_BACKENDS>/usr"
+      },
+      "cargoArgv": [
+        "cargo",
+        "+1.100.0",
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "store",
+        "--no-default-features",
+        "--features",
+        "postgres,mysql",
+        "community_replica",
+        "--",
+        "--include-ignored",
+        "--test-threads=1"
+      ],
+      "passed": 5,
+      "failed": 0,
+      "ignored": 0,
+      "log": "store-v1.4-validation/postgres-tests.log"
+    },
+    {
+      "name": "Strict storage library and tests Clippy",
+      "argv": [
+        "cargo",
+        "+1.100.0",
+        "clippy",
+        "--offline",
+        "--locked",
+        "-p",
+        "store",
+        "--no-default-features",
+        "--features",
+        "sqlite,postgres,mysql,redis",
+        "--lib",
+        "--tests",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "passed": true,
+      "log": "store-v1.4-validation/store-clippy.log"
+    },
+    {
+      "name": "Native acceptance fixture build",
+      "argv": [
+        "cargo",
+        "+1.100.0",
+        "build",
+        "--offline",
+        "--locked",
+        "-p",
+        "store",
+        "--example",
+        "community_fixture",
+        "--no-default-features",
+        "--features",
+        "sqlite,postgres,mysql,redis"
+      ],
+      "passed": true,
+      "log": "store-v1.4-validation/fixture-build.log"
+    },
+    {
+      "name": "Fresh private SQLite fixture smoke",
+      "passed": true,
+      "evidence": "store-v1.4-validation/fixture-smoke.json"
+    },
+    {
+      "name": "Owned AGPL modules and fixture rustfmt 1.100",
+      "passed": true
+    },
+    {
+      "name": "Replica harness Python syntax with /tmp bytecode cache",
+      "passed": true
+    },
+    {
+      "name": "Assigned changes git diff --check",
+      "passed": true
+    },
+    {
+      "name": "Protected source byte preservation against upstream",
+      "passed": true,
+      "evidence": "store-v1.4-validation/scope.json"
+    }
+  ],
+  "uniqueTestsExecuted": 29,
+  "testCountExplanation": "24 base tests plus the 4 Redis opt-ins and 1 PostgreSQL opt-in; policy tests also rerun by backend subsets are not counted twice.",
+  "backendVersions": {
+    "postgresql": "18.6",
+    "valkey": "9.1.2"
+  },
+  "backendVerification": "Exact installed Arch extra metadata SHA-256 plus detached package signatures verified against installed distro public keyring; extraction only, no system installation.",
+  "backendProvenance": "store-v1.4-validation/backend-provenance.json",
+  "fixtureArtifact": {
+    "path": "<NATIVE_TARGET>/debug/examples/community_fixture",
+    "sha256": "b950b011e17ede23e2bdda55c984ad131f329e7263592dff7bbe55aea926f804",
+    "bytes": 189036136,
+    "sourceSha256": "a938bf8000758c003c731791f0afc7e713ab697e290b233e2f57e0dea134cb42",
+    "profile": "debug"
+  },
+  "coverage": [
+    "Native Community blob dispatch including decoded plain/LZ4 ranges, replace, reopen, delete, immutable layout, corruption and failure refusal.",
+    "Non-evicting local entry/byte budgets, native value encodings, checked counters, leases, namespaces and TTL bounds.",
+    "Real disposable Valkey atomic counters/leases, noeviction policy, namespace marker loss, missing backend and bounded partial fanout failures.",
+    "Real PostgreSQL primary/copy routing, stale/missing/oversize rejection, timeout fallback/cooldown, primary-only state reads and 50 concurrent acknowledged writes.",
+    "PostgreSQL required-TLS policy, literal-loopback classification and strict bounded private configuration.",
+    "Fresh private SQLite native fixture initializes and refuses an existing nonempty fixture; generated config remains0600."
+  ],
+  "limits": [
+    "This record is storage and fixture proof, not full Stalwart server or live mail acceptance.",
+    "MySQL compiles and is checked by Clippy; no real MySQL server functional test or remote TLS handshake was performed.",
+    "The PostgreSQL fixture uses independently seeded copies, not streaming-replication provisioning.",
+    "Valkey tests disable persistence and use disposable loopback servers; production persistence, remote TLS, clustering and failover are not proven.",
+    "No release performance/capacity, hosting throughput, online resharding, power-loss durability or hostile host-filesystem operator claim.",
+    "Only Linux is validated; non-Linux opt-in private-file functionality remains fail-closed.",
+    "No production state, customer data, external mail, cloud provisioning, upstream contact or remote writes were used."
+  ]
+}

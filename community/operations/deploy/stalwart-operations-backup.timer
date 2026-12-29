@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily Stalwart Community backup
+
+[Timer]
+OnCalendar=*-*-* 02:00:00
+RandomizedDelaySec=15min
+Persistent=yes
+Unit=stalwart-operations-backup.service
+
+[Install]
+WantedBy=timers.target

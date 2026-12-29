@@ -1,0 +1,31 @@
+[Unit]
+Description=Stalwart Community coordinated encrypted backup
+After=local-fs.target network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=stalwart-operations
+Group=stalwart-operations
+UMask=0077
+LimitCORE=0
+ExecStart=/usr/local/bin/stalwart-community-operations backup --config /etc/stalwart-operations/backup.json
+ExecStopPost=/usr/local/bin/stalwart-community-operations resume-services --config /etc/stalwart-operations/backup.json
+TimeoutStartSec=2h
+TimeoutStopSec=40min
+KillMode=control-group
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+ReadWritePaths=/var/lib/stalwart-operations /var/lib/stalwart-backup-staging /srv/stalwart-backups/mail-node-1
+# Add only required SQLite directories if the read-only connection must create
+# shared-memory state; prefer cleanly stopped, accessible sources. Grant exact
+# source read access and narrowly scoped unit start/stop authorization separately.

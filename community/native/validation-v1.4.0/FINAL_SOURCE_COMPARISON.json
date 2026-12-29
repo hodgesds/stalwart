@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "checked_at": "2026-12-29T03:14:18.105795+00:00",
+  "build_checkpoint": "b64b5c27f88972d7aa31a06a78d3d067ff764e20",
+  "native_rust_and_cargo_files": 2940,
+  "native_package_files_including_assets": 2952,
+  "all_current_native_inputs_match_tested_inputs": true,
+  "source_manifest_sha256": "44d5aa613b66e8e3913166ea0b405e92ed7ca268eb5d1d1e0ddabe0a94740914",
+  "package_manifest_sha256": "74aa081ff57a7423983d02c25b7e4ee733c41229348dca8ff2a62ff19166fe00",
+  "qualification": "Evidence updates and commit consolidation follow the build; binary identity is bound to these input hashes, not inferred from a later commit ID."
+}

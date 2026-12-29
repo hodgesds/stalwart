@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-22",
+  "scope": "independent native Community SQL blob replicas",
+  "rust": "1.98.0 stable",
+  "enterprise": false,
+  "checks": {
+    "community_postgres_mysql_offline_locked_check": "passed",
+    "strict_store_lib_clippy_postgres_mysql": "passed, -D warnings",
+    "functional_postgres_and_policy_tests": {
+      "passed": 4,
+      "failed": 0,
+      "ignored": 0,
+      "runtime_seconds": 0.41,
+      "postgres": "18.6",
+      "fixture": "disposable independent primary/copy databases and loopback timeout endpoint; no streaming-replication provisioning",
+      "cases": [
+        "actual native constructor binds exact primary identity",
+        "replica payload is actually served",
+        "timeout falls back primary and opens cooldown",
+        "healthy endpoint selected around failed endpoint",
+        "stale version rejected after acknowledged primary write",
+        "missing primary cannot be resurrected from replica",
+        "oversize payload remains primary",
+        "normal property reads remain primary",
+        "50 concurrent primary writes with at least20 reads; acknowledged writes never regress",
+        "writes never reach replica",
+        "strict bounded configuration, private files, fixed errors and TLS policy"
+      ]
+    }
+  },
+  "limits": [
+    "No live MySQL/MariaDB functional or TLS/load validation",
+    "Primary still reads and hashes payload; no primary disk/CPU reduction claimed",
+    "Existing SQL Enterprise snippets/gates unchanged; new Community environment is rejected there, Enterprise runtime untested",
+    "No production or customer data used",
+    "No upstream contact, commit, push or PR by this agent"
+  ],
+  "lockfile_changed_by_sql_replica_feature": false,
+  "workspace_dependency_versions_or_sources_changed": false,
+  "workspace_dependency_link_changes": "email serde and http reqwest links only, owned by separate native features"
+}

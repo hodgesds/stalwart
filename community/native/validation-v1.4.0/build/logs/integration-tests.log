@@ -1,0 +1,85 @@
+   Compiling common v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/common)
+   Compiling codepage-437 v0.1.0
+   Compiling num-rational v0.4.2
+   Compiling num-iter v0.1.46
+   Compiling miniz_oxide v0.8.9
+   Compiling fdeflate v0.3.7
+   Compiling num-complex v0.4.6
+   Compiling iana-time-zone v0.1.65
+   Compiling byteorder-lite v0.1.0
+   Compiling color_quant v1.1.0
+   Compiling unicode-general-category v1.1.0
+   Compiling pxfm v0.2.4
+   Compiling weezl v0.1.12
+   Compiling zune-core v0.5.6
+   Compiling quick-error v2.0.1
+   Compiling image-webp v0.2.5
+   Compiling zune-jpeg v0.5.19
+   Compiling gif v0.14.2
+   Compiling moxcms v0.8.2
+   Compiling chrono v0.4.46
+   Compiling num v0.4.3
+   Compiling png v0.18.1
+   Compiling unicode-segmentation v1.14.0
+   Compiling rxing v0.9.4 (https://github.com/stalwartlabs/rxing?branch=finder-candidate-cap-0.9.4#5199da7b)
+   Compiling image v0.25.10
+   Compiling ghash v0.6.0
+   Compiling aes-gcm v0.11.1
+   Compiling tungstenite v0.30.0
+   Compiling groupware v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/groupware)
+   Compiling spam-filter v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/spam-filter)
+   Compiling email v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/email)
+   Compiling http_proto v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/http-proto)
+   Compiling memory-stats v1.2.0
+   Compiling async-stream-impl v0.3.6
+   Compiling async-stream v0.3.6
+   Compiling dav-proto v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/dav-proto)
+   Compiling tokio-tungstenite v0.30.0
+   Compiling mime v0.3.18
+   Compiling form-data v0.6.0
+   Compiling dav v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/dav)
+   Compiling smtp v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/smtp)
+   Compiling scheduling v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/scheduling)
+   Compiling services v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/services)
+   Compiling jmap v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/jmap)
+   Compiling http v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/http)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2m 17s
+     Running unittests src/lib.rs (/home/daniel/git/stalwart-mail-operations-20261222/target/native-v1.4.0-20261228/debug/build/email/30924734eac103d0/out/email-30924734eac103d0)
+
+running 10 tests
+test community_recovery::retention::tests::established_missing_directories_require_an_operator_decision ... ok
+test community_recovery::retention::tests::recovery_operations_keep_the_exact_lifetime_lock_identity ... ok
+test community_recovery::retention::tests::capacity_limits_include_orphans_and_restore_state_reservations ... ok
+test community_recovery::retention::tests::encrypted_capture_deduplicates_and_fences_single_process_and_plaintext ... ok
+test community_recovery::retention::tests::startup_rejects_wrong_key_instance_and_public_policy ... ok
+test community_recovery::retention::tests::dedup_does_not_acknowledge_an_interrupted_retained_copy_erase ... ok
+test community_recovery::retention::tests::restore_claim_is_durable_idempotent_and_unknown_requires_review ... ok
+test community_recovery::retention::tests::concurrent_requests_claim_a_capsule_once ... ok
+test community_recovery::retention::tests::expiry_removes_pending_and_restored_mail_and_identity_bindings ... ok
+test community_recovery::retention::tests::near_limit_metadata_has_reserved_space_for_every_restore_state ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (/home/daniel/git/stalwart-mail-operations-20261222/target/native-v1.4.0-20261228/debug/build/http/e6f5f8d159f7db71/out/http-e6f5f8d159f7db71)
+
+running 7 tests
+test api::community_operations::tests::community_operations_routes_reject_write_targets_and_ambiguous_filters ... ok
+test api::community_recovery::tests::explicit_origin_is_checked_without_fetch_metadata ... ok
+test api::community_operations::tests::community_operations_branding_and_response_headers_are_bounded ... ok
+test api::community_operations::tests::community_operations_rejects_wrong_source_redirects_errors_and_oversize ... ok
+test api::community_operations::tests::community_operations_actual_loopback_reads_use_fixed_source_and_protocol ... ok
+test api::community_operations::tests::community_operations_policy_private_files_endpoints_and_authorization ... ok
+test api::community_operations::tests::community_operations_timeouts_concurrency_and_unauthenticated_budget_are_bounded ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.06s
+
+     Running unittests src/lib.rs (/home/daniel/git/stalwart-mail-operations-20261222/target/native-v1.4.0-20261228/debug/build/smtp/19ac1df7fa995600/out/smtp-19ac1df7fa995600)
+
+running 4 tests
+test community_feedback::tests::attribution_requires_bound_authenticated_account_sender_and_generated_id ... ok
+test community_feedback::tests::policy_rejects_duplicates_unknown_fields_and_noncanonical_identity ... ok
+test community_feedback::tests::authenticated_client_account_does_not_require_submission_metadata ... ok
+test community_feedback::tests::ambiguous_malformed_long_and_body_only_headers_are_never_attributed ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

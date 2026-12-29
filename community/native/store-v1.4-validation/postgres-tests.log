@@ -1,0 +1,13 @@
+   Compiling store v1.4.0 (<STALWART_WORKTREE>/crates/store)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.99s
+     Running unittests src/lib.rs (<NATIVE_TARGET>/debug/build/store/8e722a2880d5bead/out/store-8e722a2880d5bead)
+
+running 5 tests
+test community_replica::postgres_tests::native_postgres_replica_delivery_fallback_consistency_and_concurrent_writes ... ok
+test community_replica::tests::plaintext_replica_policy_requires_literal_loopback_addresses ... ok
+test community_replica::tests::private_file_bounds_and_parser_errors_do_not_disclose_credentials ... ok
+test community_replica::tests::profile_bounds_unknown_fields_identity_and_tls_fail_closed ... ok
+test community_replica::tests::round_robin_breaker_and_digest_never_accept_missing_or_stale_data ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.37s
+

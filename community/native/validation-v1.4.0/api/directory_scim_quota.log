@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "checks": [
+    "community-binary-and-native-authentication",
+    "native-domain-create",
+    "native-least-privilege-service-api-key",
+    "native-service-destroy-denial",
+    "real-native-scim-created-account-quotas",
+    "real-native-quota-policy-reconcile-preserves-unmanaged-key",
+    "real-native-email-import-maxemails-enforcement",
+    "real-native-first-http-auth-denied-after-scim-deactivation",
+    "real-native-scim-create-deactivate-tombstone",
+    "native-account-api-key-restart-durability"
+  ],
+  "scope": "Disposable loopback native Community server; no SMTP delivery, DNS publication or production services."
+}

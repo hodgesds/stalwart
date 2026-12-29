@@ -1,0 +1,14 @@
+{
+  "result": "passed",
+  "checks": [
+    "community-recovery-workers-disabled",
+    "native-validated-synthetic-certificate",
+    "native-monitor-and-task-permission-denials",
+    "actual-inventory-policy-redaction-and-explicit-renewal",
+    "native-singleton-task-pending-no-issuance"
+  ],
+  "limitations": [
+    "No live ACME issuance; synthetic provider and Recovery-mode disabled workers",
+    "Inventory is registry metadata, not served TLS/chain/revocation verification"
+  ]
+}

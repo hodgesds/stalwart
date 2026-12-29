@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "passed": 6,
+  "checks": [
+    "independent-encryption-provenance-idempotent-copy-and-read-data-verification",
+    "secondary-recovery-without-primary-repository-or-primary-password",
+    "automatic-copy-failure-preserves-primary-service-and-encrypted-durable-retry",
+    "explicit-relay-discard-never-prunes-destination",
+    "foreign-instance-snapshot-denied-before-copy",
+    "actual-rclone-stdio-pinned-helper-fixed-drive-contract-local-backend-only"
+  ],
+  "operations_binary_sha256": "6c045f3c1e755764eaaea5c011582b5b3195210d6163a587ae5f1fb4fff26163",
+  "restic": {
+    "version": "restic 0.20.0 compiled with go1.27.4 on linux/amd64",
+    "binary_sha256": "c109579d3a1a4d26094bef5400ac5645fceb1043414c05f51b8fb48272001c72",
+    "official_download_verification": {
+      "version": "restic 0.20.0 compiled with go1.27.4 on linux/amd64",
+      "archive_url": "https://github.com/restic/restic/releases/download/v0.20.0/restic_0.20.0_linux_amd64.bz2",
+      "checksums_url": "https://github.com/restic/restic/releases/download/v0.20.0/SHA256SUMS",
+      "archive_sha256": "0ccd9fa7885074a24603b051e01bf9bd8b5e45d6a1791e9d9887e9e9372107f7",
+      "published_sha256_verified": true
+    }
+  },
+  "rclone": {
+    "version": "rclone v1.76.1",
+    "binary_sha256": "61cf690cecc327eb3d9cfa0fcb2555f1a068c580ab59ae2bbd87f15ddd9c2192",
+    "official_download_verification": {
+      "version": "rclone v1.76.1",
+      "archive_url": "https://github.com/rclone/rclone/releases/download/v1.76.1/rclone-v1.76.1-linux-amd64.zip",
+      "checksums_url": "https://github.com/rclone/rclone/releases/download/v1.76.1/SHA256SUMS",
+      "archive_sha256": "76e009a1d5d9325eeec3f9e0f6140c48f7b06a8cc66cec4d8ce8f1024ffa6c31",
+      "published_sha256_verified": true
+    }
+  },
+  "real_cloud_access": false,
+  "production_services": false,
+  "rclone_protocol_invocations": 8,
+  "validated_at_utc": "2026-12-24T02:45:16+00:00",
+  "harness": "community/operations/tests/secondary_smoke.py",
+  "harness_sha256": "5d2020f87bdad82e6e593d4114e154034b6f7caa16f5f4050614e5d130709996",
+  "validation": {
+    "unit_tests_passed": 45,
+    "unit_tests_failed": 0,
+    "native_fixture_gated_tests_ignored": 1,
+    "all_target_strict_clippy": true,
+    "rustfmt_check": true,
+    "offline_locked_build": true,
+    "existing_backup_acceptance_groups": 7,
+    "rust_toolchain": "1.98.0",
+    "cargo_lock_changed": false
+  }
+}

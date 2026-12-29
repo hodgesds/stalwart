@@ -11,7 +11,18 @@ use std::sync::Arc;
 #[allow(unreachable_patterns)]
 impl InMemoryStore {
     pub async fn build(bp: &mut Bootstrap) -> Option<Self> {
-        let result = match bp.setting_infallible::<structs::InMemoryStore>().await {
+        let selected = bp.setting_infallible::<structs::InMemoryStore>().await;
+        if let Some(result) = crate::community_shards::memory_override(&selected, bp).await {
+            return match result {
+                Ok(store) => Some(store),
+                Err(error) => {
+                    bp.build_error(ObjectType::InMemoryStore.singleton(), error);
+                    bp.has_fatal_errors = true;
+                    None
+                }
+            };
+        }
+        let result = match selected {
             structs::InMemoryStore::Default => {
                 if matches!(
                     bp.setting_infallible::<structs::Coordinator>().await,

@@ -148,6 +148,7 @@ impl Server {
                     coordinator: storage.coordinator.clone(),
                     directory: directory.default_directory,
                     directories: directory.directories,
+                    directory_policy: directory.policy,
                 };
 
                 // Parse tracers
@@ -179,6 +180,14 @@ impl Server {
                                 let cache = &self.inner.cache;
                                 cache.access_tokens.clear();
                                 cache.http_auth.retain(|_| false);
+                            }
+
+                            if core.storage.directory_policy.is_enabled()
+                                || previous_core.storage.directory_policy.is_enabled()
+                            {
+                                self.inner.cache.access_tokens.clear();
+                                self.inner.cache.http_auth.retain(|_| false);
+                                self.inner.cache.directory_recipients.clear();
                             }
 
                             // Update tracers

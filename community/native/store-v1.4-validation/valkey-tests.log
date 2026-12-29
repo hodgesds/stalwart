@@ -1,0 +1,12 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.79s
+     Running unittests src/lib.rs (<NATIVE_TARGET>/debug/build/store/e0b4005d9e1dbfee/out/store-e0b4005d9e1dbfee)
+
+running 5 tests
+test community_shards::tests::remote::redis_evicting_policy_is_rejected_before_marker_creation ... ok
+test community_shards::tests::remote::redis_native_atomic_counters_leases_and_fail_closed_reset ... ok
+test community_shards::tests::remote::redis_nonempty_initialization_and_unavailable_shard_are_errors ... ok
+test community_shards::tests::remote::remote_endpoint_policy_requires_verified_tls ... ok
+test community_shards::tests::remote::redis_prefix_partial_failure_returns_error_and_preserves_unaffected_keys ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 24 filtered out; finished in 0.12s
+

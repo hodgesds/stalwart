@@ -108,6 +108,14 @@ async fn destroy_account(server: &Server, task: &TaskDestroyAccount) -> trc::Res
         )]));
     }
 
+    #[cfg(not(feature = "enterprise"))]
+    Box::pin(email::community_recovery::before_account_purge(
+        server,
+        account_id,
+        &task.account_name,
+    ))
+    .await?;
+
     server
         .remove_grantee_references(task)
         .await

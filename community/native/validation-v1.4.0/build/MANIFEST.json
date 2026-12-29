@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "files": {
+    "OWNED_INTEGRATION.json": "df9ad61f8c2e7ff374269db8dba25837da52f52bdeaa674604d080dd17f50d84",
+    "README.md": "3640805b05ad8211076a45d5e9c4c82040c1a70a797f93bc41da6868bd9fcffe",
+    "logs/directory-policy-tests.log": "3ad2e8235edbc598303b596bfd07185ef27a5e704acdcb0ffaabf58436f12f1f",
+    "logs/directory-replica-tests.log": "677a844a44d848e86f8f2810b21f2b3a582cda63975cb470b90601064bb44fe4",
+    "logs/integration-clippy.log": "c40133e7fc8081dbce0c855372ed0a193eaaf585f35b74b1b9bbe2389c2916e9",
+    "logs/integration-tests.log": "cba6043f586dfd971c26da283106503f8d7c2d20a49d49f15a762b2848f3cdf4",
+    "logs/native-authority-tests.log": "63cf06f4db9f2cc99627dd419f96990967738707b0f19d43cd10f4eb04debb23",
+    "logs/private-fs-tests.log": "c465c84185b3d3874853d6bf65606a7578f473b5a9af8ecd66b8f41270f1bd5a",
+    "logs/server-build.log": "d23451da40dfdb3f3540d3517b50d45bc18024a3aec13cf4a638f6e18bd73de0",
+    "package-files-after.json": "74aa081ff57a7423983d02c25b7e4ee733c41229348dca8ff2a62ff19166fe00",
+    "package-files-before.json": "74aa081ff57a7423983d02c25b7e4ee733c41229348dca8ff2a62ff19166fe00",
+    "scope-owned.json": "5d48700d86ea6153db06088e5246ae2f62568bb813bafa4d608b69d17191ce28",
+    "source-comparison.json": "66843b7746026320e18c22e6b22f41866e9e513418928f3328a3aa9ee9ec2b68",
+    "source-inputs-after.json": "44d5aa613b66e8e3913166ea0b405e92ed7ca268eb5d1d1e0ddabe0a94740914",
+    "source-inputs-before.json": "44d5aa613b66e8e3913166ea0b405e92ed7ca268eb5d1d1e0ddabe0a94740914"
+  }
+}

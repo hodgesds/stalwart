@@ -15,6 +15,7 @@ use std::{collections::HashMap, fmt::Debug, sync::Arc};
 
 pub mod backend;
 pub mod core;
+pub mod native_policy;
 
 #[derive(Debug, PartialEq, Eq, Clone, Hash)]
 pub enum Credentials {
@@ -32,6 +33,7 @@ pub enum Credentials {
 #[allow(clippy::large_enum_variant)]
 pub enum Directory {
     Ldap(LdapDirectory),
+    LdapReplicas(backend::ldap::replicas::LdapReplicaGroup),
     Sql(SqlDirectory),
     OpenId(OpenIdDirectory),
     Unavailable(UnavailableDirectory),
@@ -88,6 +90,7 @@ pub struct Group {
 #[derive(Clone, Debug)]
 pub struct Directories {
     pub default_directory: Option<Arc<Directory>>,
+    pub policy: Arc<native_policy::NativeDirectoryPolicy>,
     pub directories: HashMap<u32, Arc<Directory>, nohash_hasher::BuildNoHashHasher<u32>>,
 }
 
@@ -115,12 +118,21 @@ impl IntoError for PoolError<LdapError> {
 
 impl IntoError for LdapError {
     fn into_error(self) -> trc::Error {
-        if let LdapError::LdapResult { result } = &self {
+        let transport_unavailable = backend::ldap::replicas::is_unavailable(&self);
+        let error = if let LdapError::LdapResult { result } = &self {
             trc::StoreEvent::LdapError
                 .ctx(trc::Key::Code, result.rc)
                 .reason(self)
         } else {
             trc::StoreEvent::LdapError.reason(self)
+        };
+        if transport_unavailable {
+            error.ctx(
+                trc::Key::Type,
+                backend::ldap::replicas::TRANSPORT_UNAVAILABLE,
+            )
+        } else {
+            error
         }
     }
 }

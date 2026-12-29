@@ -9,6 +9,12 @@
 pub mod backend;
 pub mod backup;
 pub mod build;
+#[cfg(all(
+    not(feature = "enterprise"),
+    any(feature = "postgres", feature = "mysql")
+))]
+pub(crate) mod community_replica;
+pub mod community_shards;
 pub mod dispatch;
 pub mod query;
 pub mod registry;

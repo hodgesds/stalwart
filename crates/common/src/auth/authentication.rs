@@ -141,6 +141,13 @@ impl Server {
         secret: &str,
         mfa_token: Option<&str>,
     ) -> trc::Result<AccessToken> {
+        if self.core.storage.directory_policy.has_explicit_routes() {
+            self.core
+                .storage
+                .directory_policy
+                .login_domain(username)
+                .map_err(|_| native_authority_error())?;
+        }
         let mut username = UsernameParts::new(username);
 
         // Try to authenticate as fallback admin if configured
@@ -240,7 +247,9 @@ impl Server {
         // Obtain external directory, if any
         let mut is_alias_login = false;
         let token = if let Some(directory) = self.get_directory_for_cached_domain(&domain) {
-            let directory_account = if username.is_master() {
+            let directory_account = if username.is_master()
+                || self.core.storage.directory_policy.has_explicit_routes()
+            {
                 directory
                     .authenticate(
                         &Credentials::Basic {
@@ -261,6 +270,13 @@ impl Server {
                     .ctx_unique(trc::Key::SpanId, req.session_id)
             })?;
 
+            if self.core.storage.directory_policy.has_explicit_routes() {
+                self.core
+                    .storage
+                    .directory_policy
+                    .assert_result(auth_as_domain, &directory_account.email)
+                    .map_err(|_| native_authority_error())?;
+            }
             self.assert_account_directory(&directory_account.email, directory)
                 .await?;
             is_alias_login = directory_account.email != auth_as_address;
@@ -435,6 +451,10 @@ impl Server {
                     Ok((external, token_scope))
                 }) {
                 Ok((external, token_scope)) => {
+                    if self.core.storage.directory_policy.has_explicit_routes() {
+                        let authority = self.native_bearer_authority(username, token)?;
+                        self.core.storage.directory_policy.assert_result(&authority, &external.account.email).map_err(|_| native_authority_error())?;
+                    }
                     self.assert_account_directory(&external.account.email, directory)
                         .await?;
                     let expires_in = external.expires_at.map(|exp| exp.saturating_sub(now()));
@@ -460,6 +480,9 @@ impl Server {
             }
         }
 
+        if self.core.storage.directory_policy.has_explicit_routes() {
+            return Err(external_error.unwrap_or_else(native_authority_error));
+        }
         // Internal OAuth
         match self.authenticate_oauth_token(req, token).await {
             Ok(authenticated) => Ok(authenticated),
@@ -632,6 +655,21 @@ impl Server {
             Ok(external) => external,
             Err(err) => return visitor_failure(err),
         };
+        if self.core.storage.directory_policy.has_explicit_routes() {
+            let authority = match self.native_bearer_authority(None, token) {
+                Ok(authority) => authority,
+                Err(error) => return visitor_failure(error),
+            };
+            if self
+                .core
+                .storage
+                .directory_policy
+                .assert_result(&authority, &external.account.email)
+                .is_err()
+            {
+                return visitor_failure(native_authority_error());
+            }
+        }
         let is_allowed = match external.access {
             TokenAccess::Unrestricted => true,
             TokenAccess::Scoped(scopes) => {
@@ -663,6 +701,16 @@ impl Server {
     }
 
     pub(crate) fn visitor_directory(&self, token: &str) -> Option<&Arc<Directory>> {
+        if self.core.storage.directory_policy.has_explicit_routes() {
+            let domain = self.native_bearer_authority(None, token).ok()?;
+            let id = self.core.storage.directory_policy.route(&domain).ok()?;
+            return self
+                .core
+                .storage
+                .directories
+                .get(&id)
+                .filter(|directory| directory.has_bearer_token_support());
+        }
         let payload = JwtClaims::decode_payload(token)?;
         let issuer = JwtClaims::parse(&payload)?.iss?;
         self.get_directory_for_issuer(&issuer)
@@ -826,6 +874,10 @@ impl Server {
         username: Option<&str>,
         token: &str,
     ) -> trc::Result<Option<&Arc<Directory>>> {
+        if self.core.storage.directory_policy.has_explicit_routes() {
+            let domain = self.native_bearer_authority(username, token)?;
+            return self.get_directory_for_domain(&domain).await;
+        }
         let username = username.map(UsernameParts::new);
         match username
             .as_ref()
@@ -841,6 +893,34 @@ impl Server {
         &self,
         domain_name: &str,
     ) -> trc::Result<Option<&Arc<Directory>>> {
+        if self.core.storage.directory_policy.has_explicit_routes() {
+            let domain_name = directory::native_policy::normalize_domain(domain_name)
+                .ok_or_else(native_authority_error)?;
+            let id = self
+                .core
+                .storage
+                .directory_policy
+                .route(&domain_name)
+                .map_err(|_| native_authority_error())?;
+            let domain = self.resolve_domain(&domain_name).await?;
+            if self
+                .core
+                .storage
+                .directory_policy
+                .cached_route(domain.names.iter().map(|name| name.as_ref()))
+                .map_err(|_| native_authority_error())?
+                != id
+            {
+                return Err(native_authority_error());
+            }
+            return self
+                .core
+                .storage
+                .directories
+                .get(&id)
+                .map(Some)
+                .ok_or_else(native_authority_error);
+        }
         // SPDX-SnippetBegin
         // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
@@ -861,6 +941,9 @@ impl Server {
 
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     pub async fn get_directory_for_host(&self, host: &str) -> trc::Result<Option<&Arc<Directory>>> {
+        if self.core.storage.directory_policy.has_explicit_routes() {
+            return self.get_directory_for_domain(host).await;
+        }
         // SPDX-SnippetBegin
         // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
@@ -889,7 +972,15 @@ impl Server {
         Ok(self.get_default_directory())
     }
 
+    fn native_bearer_authority(&self, username: Option<&str>, token: &str) -> trc::Result<String> {
+        native_bearer_authority(&self.core.storage.directory_policy, username, token)
+    }
+
     async fn get_directory_for_token(&self, token: &str) -> trc::Result<Option<&Arc<Directory>>> {
+        if self.core.storage.directory_policy.has_explicit_routes() {
+            let domain = self.native_bearer_authority(None, token)?;
+            return self.get_directory_for_domain(&domain).await;
+        }
         let Some(payload) = JwtClaims::decode_payload(token) else {
             return Ok(self.get_default_directory());
         };
@@ -913,6 +1004,9 @@ impl Server {
 
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     fn get_directory_for_issuer(&self, issuer: &str) -> Option<&Arc<Directory>> {
+        if self.core.storage.directory_policy.has_explicit_routes() {
+            return None;
+        }
         // SPDX-SnippetBegin
         // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
@@ -937,6 +1031,17 @@ impl Server {
 
     #[cfg_attr(not(feature = "enterprise"), allow(unused_variables))]
     pub fn get_directory_for_cached_domain(&self, domain: &DomainCache) -> Option<&Arc<Directory>> {
+        if self.core.storage.directory_policy.has_explicit_routes() {
+            return Some(
+                self.core
+                    .storage
+                    .directory_policy
+                    .cached_route(domain.names.iter().map(|name| name.as_ref()))
+                    .ok()
+                    .and_then(|id| self.core.storage.directories.get(&id))
+                    .unwrap_or_else(|| self.core.storage.directory_policy.rejected_directory()),
+            );
+        }
         // SPDX-SnippetBegin
         // SPDX-FileCopyrightText: 2020 Stalwart Labs <hello@stalw.art>
         // SPDX-License-Identifier: LicenseRef-SEL
@@ -1095,6 +1200,40 @@ impl AuthRequest {
     }
 }
 
+fn native_bearer_authority(
+    policy: &directory::native_policy::NativeDirectoryPolicy,
+    username: Option<&str>,
+    token: &str,
+) -> trc::Result<String> {
+    if let Some(username) = username {
+        return policy
+            .login_domain(username)
+            .map_err(|_| native_authority_error());
+    }
+    if token.len() > 16384 {
+        return Err(native_authority_error());
+    }
+    let payload = JwtClaims::decode_payload(token).ok_or_else(native_authority_error)?;
+    let claims = JwtClaims::parse(&payload).ok_or_else(native_authority_error)?;
+    policy
+        .claim_domain(
+            [
+                claims.email.as_deref(),
+                claims.preferred_username.as_deref(),
+                claims.upn.as_deref(),
+            ]
+            .into_iter()
+            .flatten(),
+        )
+        .map_err(|_| native_authority_error())
+}
+
+fn native_authority_error() -> trc::Error {
+    trc::AuthEvent::Failed
+        .into_err()
+        .reason("Explicit Community directory authority rejected the request")
+}
+
 fn visitor_failure(err: trc::Error) -> trc::Result<Option<u32>> {
     match err.event_type() {
         trc::EventType::Store(_) | trc::EventType::Auth(trc::AuthEvent::Unavailable) => Err(err),
@@ -1106,3 +1245,45 @@ fn visitor_failure(err: trc::Error) -> trc::Result<Option<u32>> {
 #[rustfmt::skip]
 #[path = "../../../../../stalwart-tests/unit/common/src/auth/authentication/tests.rs"]
 mod tests;
+
+#[cfg(test)]
+mod native_directory_auth_tests {
+    use super::*;
+    use registry::schema::prelude::Id;
+    use serde_json::json;
+    #[test]
+    fn native_directory_authority_hints_require_consistent_explicit_domains() {
+        let policy=directory::native_policy::NativeDirectoryPolicy::parse(json!({"version":1,"routes":[{"domain":"example.test","directory_id":Id::from(7u32).to_string()},{"domain":"second.test","directory_id":Id::from(8u32).to_string()}]}).to_string().as_bytes()).unwrap();
+        assert_eq!(
+            native_bearer_authority(&policy, Some("ada@EXAMPLE.test"), "unused").unwrap(),
+            "example.test"
+        );
+        assert!(native_bearer_authority(&policy, Some("ada"), "unused").is_err());
+        let token = |claims: serde_json::Value| {
+            format!(
+                "header.{}.signature",
+                URL_SAFE_NO_PAD.encode(claims.to_string().as_bytes())
+            )
+        };
+        assert_eq!(
+            native_bearer_authority(
+                &policy,
+                None,
+                &token(json!({"email":"ada@example.test","preferred_username":"ada@EXAMPLE.test"}))
+            )
+            .unwrap(),
+            "example.test"
+        );
+        for claims in [
+            json!({"email":"ada@example.test","upn":"ada@second.test"}),
+            json!({"iss":"https://issuer.example.test"}),
+            json!({"email":"ada@unknown.test"}),
+            json!({"email":"ada@example.test","preferred_username":"ada"}),
+        ] {
+            assert!(native_bearer_authority(&policy, None, &token(claims)).is_err());
+        }
+        assert!(native_bearer_authority(&policy, None, "malformed").is_err());
+        // These values are routing hints only; existing OIDC authentication still
+        // validates issuer, signatures, audience, expiry and access after routing.
+    }
+}

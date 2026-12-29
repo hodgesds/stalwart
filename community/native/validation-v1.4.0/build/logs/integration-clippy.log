@@ -1,0 +1,333 @@
+    Checking libc v0.2.192
+    Checking zeroize v1.9.2
+    Checking subtle v2.6.1
+    Checking hybrid-array v0.4.16
+    Checking ctutils v0.4.9
+    Checking block-buffer v0.12.3
+    Checking serde_core v1.0.230
+    Checking getrandom v0.4.4
+    Checking crypto-common v0.2.2
+    Checking either v1.19.0
+    Checking digest v0.11.3
+    Checking writeable v0.6.4
+    Checking errno v0.3.15
+    Checking signal-hook-registry v1.4.9
+    Checking serde v1.0.230
+    Checking socket2 v0.6.7
+    Checking mio v1.2.6
+    Checking icu_locale_core v2.4.0
+    Checking tokio v1.55.0
+    Checking potential_utf v0.1.6
+    Checking hashbrown v0.17.2
+    Checking icu_provider v2.4.0
+    Checking aws-lc-sys v0.48.0
+    Checking once_cell v1.21.4
+    Checking aws-lc-rs v1.20.0
+    Checking base64ct v1.8.3
+    Checking cpubits v0.1.1
+    Checking rustls-pki-types v1.16.0
+    Checking icu_collections v2.4.0
+    Checking hmac v0.13.0
+    Checking tokio-util v0.7.20
+    Checking simd-adler32 v0.3.10
+    Checking icu_properties v2.4.0
+    Checking rand v0.10.5
+    Checking icu_normalizer v2.4.0
+    Checking sha2 v0.11.3
+    Checking idna_adapter v1.2.2
+    Checking rustls-webpki v0.103.17
+   Compiling rustls v0.23.49
+    Checking idna v1.1.0
+    Checking libz-sys v1.1.33
+    Checking serde_json v1.0.157
+    Checking miniz_oxide v0.9.1
+    Checking pem-rfc7468 v1.0.0
+    Checking indexmap v2.15.0
+    Checking zlib-rs v0.6.10
+    Checking der v0.8.3
+    Checking flate2 v1.1.11
+    Checking url v2.5.9
+    Checking crypto-bigint v0.7.12
+    Checking parking_lot_core v0.9.12
+    Checking tokio-rustls v0.26.6
+    Checking spki v0.8.1
+    Checking ipnet v2.12.3
+    Checking uuid v1.30.0
+    Checking h2 v0.4.21
+    Checking rustls-native-certs v0.8.5
+    Checking parking_lot v0.12.5
+    Checking pkcs8 v0.11.0
+    Checking munge v0.4.7
+    Checking signature v3.0.0
+    Checking inout v0.2.6
+    Checking prefix-trie v0.10.2
+    Checking rkyv v0.8.18
+    Checking mail-parser v1.1.2
+    Checking rustls-platform-verifier v0.7.1
+    Checking hickory-proto v0.26.4 (https://github.com/stalwartlabs/hickory-dns?branch=stalwart%2F0.26#f365a858)
+    Checking cipher v0.5.3
+    Checking compression-core v0.4.34
+    Checking httpdate v1.0.4
+    Checking hyper v1.13.1
+    Checking hickory-net v0.26.4 (https://github.com/stalwartlabs/hickory-dns?branch=stalwart%2F0.26#f365a858)
+    Checking compression-codecs v0.4.50
+    Checking ahash v0.8.17
+    Checking zstd-sys v2.2.1+zstd.1.6.0
+    Checking parking_lot_core v0.10.0
+    Checking tower v0.5.3
+    Checking moka v0.12.16
+    Checking parking_lot v0.13.0
+    Checking zstd-safe v8.5.0
+   Compiling crc32fast v1.5.6
+    Checking async-compression v0.4.55
+    Checking hyper-util v0.1.22
+    Checking pkcs1 v0.8.0
+    Checking crypto-primes v0.7.2
+    Checking sha1 v0.11.0
+    Checking aho-corasick v1.1.5
+    Checking hickory-resolver v0.26.4 (https://github.com/stalwartlabs/hickory-dns?branch=stalwart%2F0.26#f365a858)
+    Checking regex-automata v0.4.19
+    Checking rsa v0.10.0
+    Checking hyper-rustls v0.27.11
+    Checking tower-http v0.6.11
+    Checking zstd v0.14.6
+    Checking phc v0.6.1
+    Checking mail-auth v0.17.5
+    Checking password-hash v0.6.1
+    Checking reqwest v0.13.5
+    Checking aes v0.9.4
+    Checking bumpalo v3.20.4
+    Checking jiff-tzdb v1.0.0
+    Checking jiff v1.1.1
+    Checking compact_str v0.10.0
+   Compiling event_macro v1.0.1 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/trc/event-macro)
+   Compiling libflate v2.3.3
+    Checking trc v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/trc)
+    Checking pbkdf2 v0.13.0
+    Checking regex v1.13.2
+    Checking jmap-tools v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/jmap-tools)
+    Checking ff v0.14.0
+    Checking libbz2-rs-sys v0.2.8
+    Checking asn1-rs v0.7.2
+    Checking bzip2 v0.6.1
+    Checking icu_casemap v2.4.0
+   Compiling include-flate-compress v0.3.5
+    Checking zopfli v0.8.4
+    Checking quick_cache v1.0.0
+    Checking lzma-rust2 v0.26.1
+    Checking md-5 v0.11.0
+    Checking getrandom v0.2.17
+    Checking twox-hash v2.1.5
+    Checking deflate64 v0.1.12
+   Compiling fnv v1.0.7
+    Checking ppmd-rust v1.6.0
+    Checking blake3 v1.8.9
+    Checking zip v9.10.1
+    Checking postgres-protocol v0.6.13
+   Compiling darling_core v0.20.11
+    Checking utils v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/utils)
+    Checking rand_core v0.6.4
+   Compiling include-flate-codegen v0.3.5
+    Checking group v0.14.0
+    Checking digest v0.9.0
+    Checking opaque-debug v0.3.1
+    Checking base16ct v1.0.0
+   Compiling mysql-common-derive v0.32.2
+    Checking include-flate v0.3.5
+    Checking sec1 v0.8.1
+    Checking smtp-report v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/smtp-report)
+   Compiling darling_macro v0.20.11
+    Checking types v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/types)
+    Checking oid-registry v0.8.1
+    Checking getrandom v0.3.4
+    Checking postgres-types v0.2.15
+    Checking lz4_flex v1.0.1
+    Checking der-parser v10.0.0
+    Checking block-buffer v0.9.0
+    Checking hkdf v0.13.0
+    Checking deadpool-runtime v0.3.1
+    Checking whoami v2.1.3
+    Checking bytemuck v1.25.2
+   Compiling nlp v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/nlp)
+    Checking jieba-rs v0.12.1
+    Checking mysql_common v0.37.3
+    Checking tokio-postgres v0.7.19
+    Checking x509-parser v0.18.1
+    Checking deadpool v0.13.1
+    Checking elliptic-curve v0.14.3
+    Checking registry v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/registry)
+   Compiling darling v0.20.11
+    Checking libsqlite3-sys v0.41.0
+    Checking primefield v0.14.0
+    Checking scheduled-thread-pool v0.2.8
+    Checking ppv-lite86 v0.2.21
+    Checking keyed_priority_queue v0.4.2
+    Checking combine v4.6.10
+    Checking webpki-roots v1.0.12
+    Checking lru v0.18.5
+    Checking hashlink v0.12.3
+    Checking rust-stemmers v1.3.0
+    Checking universal-hash v0.6.1
+    Checking seize v0.5.1
+   Compiling adler2 v2.0.1
+    Checking bit-vec v0.8.0
+    Checking bit-set v0.8.0
+    Checking rusqlite v0.44.0
+    Checking redis v1.8.6
+    Checking roaring v0.12.0
+    Checking papaya v0.2.5
+    Checking polyval v0.7.3
+    Checking mysql_async v0.37.1
+    Checking rand_chacha v0.3.1
+    Checking r2d2 v0.8.10
+    Checking wnaf v0.14.1
+   Compiling derive_builder_core v0.20.2
+    Checking rayon v1.12.0
+    Checking deadpool-postgres v0.15.0
+    Checking rfc6979 v0.6.0
+    Checking pem v4.0.1
+    Checking cipher v0.2.5
+    Checking crypto-mac v0.10.0
+    Checking smallvec v2.0.0
+    Checking num_cpus v1.17.0
+   Compiling cpufeatures v0.3.2
+    Checking hex v0.4.3
+   Compiling arrayvec v0.7.9
+    Checking store v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/store)
+    Checking ref-cast v1.0.27
+    Checking calcard v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/calcard)
+    Checking hmac v0.10.1
+    Checking blowfish v0.7.0
+    Checking ecdsa v0.17.1
+   Compiling derive_builder_macro v0.20.2
+    Checking primeorder v0.14.0
+    Checking rand v0.8.8
+    Checking fancy-regex v0.20.2
+    Checking icu_locale_fallback_data v2.4.0
+    Checking sha2 v0.9.9
+    Checking md-5 v0.9.1
+    Checking sha-1 v0.9.8
+    Checking lber v0.5.1
+    Checking simple_asn1 v0.6.4
+    Checking ctr v0.10.1
+    Checking salsa20 v0.11.0
+    Checking aead v0.6.1
+    Checking tokio-stream v0.1.19
+    Checking faststr v0.2.34
+    Checking blake2 v0.11.0
+    Checking keccak v0.2.4
+    Checking sonic-simd v0.1.4
+    Checking sonic-number v0.1.3
+    Checking md5 v0.8.1
+    Checking jiff-core v0.1.8
+    Checking sponge-cursor v0.1.0
+    Checking base32 v0.5.1
+    Checking fiat-crypto v0.1.20
+    Checking constant_time_eq v0.4.2
+    Checking web-time v1.1.0
+    Checking cfb v0.14.0
+    Checking totp-rs v6.0.0
+    Checking jiff v0.2.46
+    Checking shake v0.1.0
+    Checking sonic-rs v0.5.12
+    Checking ed448-goldilocks v0.9.0
+    Checking ldap3 v0.12.1
+    Checking argon2 v0.6.0
+    Checking scrypt v0.12.0
+    Checking jsonwebtoken v12.0.0
+    Checking pwhash v1.0.0
+   Compiling common v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/common)
+    Checking icu_locale_fallback v2.4.0
+    Checking nix v0.30.1
+    Checking derive_builder v0.20.2
+    Checking serde_urlencoded v0.7.1
+    Checking yasna v0.6.0
+    Checking quick-xml v0.42.0
+    Checking itertools v0.15.0
+    Checking unicode-script v0.5.9
+    Checking unty v0.0.4
+    Checking bincode v2.0.1
+    Checking zxcvbn v3.1.2
+    Checking unicode-security v0.1.4
+    Checking dns-update v0.6.6
+    Checking rcgen v0.14.12
+    Checking privdrop v0.5.8
+    Checking directory v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/directory)
+    Checking jmap_proto v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/jmap-proto)
+    Checking crypto v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/crypto)
+    Checking decancer v4.0.0
+    Checking infer v0.22.0
+    Checking aes-gcm-siv v0.12.1
+    Checking sieve-rs v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/sieve)
+    Checking p384 v0.14.0
+    Checking p256 v0.14.0
+    Checking coordinator v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/coordinator)
+    Checking telemetry v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/telemetry)
+    Checking core_maths v0.1.1
+    Checking smtp-proto v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/smtp-proto)
+    Checking proxy-header v0.1.3
+    Checking rustls-pemfile v2.2.0
+    Checking sd-notify v0.5.1
+    Checking imagesize v0.15.0
+    Checking calendrical_calculations v0.2.4
+    Checking icu_calendar_data v2.4.0
+    Checking fixed_decimal v0.7.3
+    Checking ixdtf v0.6.7
+    Checking icu_calendar v2.4.0
+    Checking icu_time_data v2.4.0
+    Checking icu_decimal_data v2.4.0
+    Checking icu_plurals_data v2.4.0
+   Compiling ryu v1.0.23
+   Compiling itoa v1.0.19
+   Compiling csv v1.4.0
+    Checking icu_plurals v2.4.0
+    Checking icu_decimal v2.4.0
+    Checking icu_time v2.4.0
+    Checking icu_datetime_data v2.4.1
+    Checking icu_pattern v0.5.1
+    Checking icu_datetime v2.4.0
+   Compiling codepage-437 v0.1.0
+    Checking text-extract v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/text-extract)
+    Checking num-rational v0.4.2
+    Checking num-iter v0.1.46
+    Checking miniz_oxide v0.8.9
+    Checking fdeflate v0.3.7
+    Checking num-complex v0.4.6
+    Checking pxfm v0.2.4
+    Checking weezl v0.1.12
+    Checking zune-core v0.5.6
+    Checking quick-error v2.0.1
+    Checking iana-time-zone v0.1.65
+    Checking byteorder-lite v0.1.0
+    Checking color_quant v1.1.0
+    Checking gif v0.14.2
+    Checking image-webp v0.2.5
+    Checking chrono v0.4.46
+    Checking zune-jpeg v0.5.19
+    Checking moxcms v0.8.2
+    Checking groupware v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/groupware)
+    Checking num v0.4.3
+    Checking png v0.18.1
+    Checking unicode-segmentation v1.14.0
+    Checking rxing v0.9.4 (https://github.com/stalwartlabs/rxing?branch=finder-candidate-cap-0.9.4#5199da7b)
+    Checking image v0.25.10
+    Checking unicode-general-category v1.1.0
+    Checking spam-filter v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/spam-filter)
+    Checking http_proto v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/http-proto)
+    Checking ghash v0.6.0
+    Checking aes-gcm v0.11.1
+    Checking tungstenite v0.30.0
+    Checking memory-stats v1.2.0
+    Checking async-stream v0.3.6
+    Checking tokio-tungstenite v0.30.0
+    Checking dav-proto v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/dav-proto)
+    Checking mime v0.3.18
+    Checking form-data v0.6.0
+    Checking email v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/email)
+    Checking dav v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/dav)
+    Checking smtp v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/smtp)
+    Checking scheduling v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/scheduling)
+    Checking services v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/services)
+    Checking jmap v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/jmap)
+    Checking http v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/http)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2m 33s

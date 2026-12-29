@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "freshPrivateSQLiteInitialization": true,
+  "existingDatabaseRejected": true,
+  "configMode": "0600",
+  "syntheticOnly": true
+}

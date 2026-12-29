@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "upstream_version": "1.4.0",
+  "upstream_commit": "8bfeff87acb50e58a4a101fc65802dee424736d6",
+  "result": "passed",
+  "generated_at": "2026-12-29T03:10:24.779271+00:00",
+  "native_build": {
+    "profile": "debug",
+    "toolchain": "1.100.0",
+    "no_default_features": true,
+    "features": [
+      "sqlite",
+      "postgres",
+      "mysql",
+      "redis"
+    ],
+    "server_sha256": "0c0904544bd2a99850a93861d22951673ea5e8e1af83188cc61ace2df00acb88",
+    "fixture_sha256": "b950b011e17ede23e2bdda55c984ad131f329e7263592dff7bbe55aea926f804"
+  },
+  "companion_binary_sha256": {
+    "history": "dfa73047f4372f3731c2912932f82bb06e032caa2fb130edb2340aef0377e790",
+    "bridge": "afd550e49d3892f4269db91216a0244369cf4c068381f8d7ccc552780edbf317",
+    "certificate_test": "9371d93adbced219e5698925092c567b85f7772404bb0b48fb19c565a04b461a"
+  },
+  "harness_sha256": {
+    "community/operations/tests/native_certificates.py": "732a24dee29c86ed2a5096151f8be81d1effde552fa05eefa9d05dc6a155320d",
+    "community/delivery-feedback/tests/native_attribution.py": "680ccaf2503d69ec8ebfd5265f5d9d1b0906f7c85cd186a9bb0d7e1a77087246",
+    "community/native/validate-community-server.py": "355af621e1c2893ac25961991b8dcf95b5147b7689932e4c696920bce6e8462a"
+  },
+  "binary_and_harness_unchanged_after_run": true,
+  "suites": [
+    {
+      "name": "native_certificate_operations",
+      "passed": 5,
+      "receipt": "checks/native-certificates-acceptance.json",
+      "harness": "community/operations/tests/native_certificates.py"
+    },
+    {
+      "name": "native_smtp_attribution",
+      "passed": 5,
+      "receipt": "checks/native-smtp-acceptance.json",
+      "harness": "community/delivery-feedback/tests/native_attribution.py"
+    }
+  ],
+  "external_consumer_api_validation": {
+    "passed": 4,
+    "receipt_sha256": "36e5d7b7a0780c3f1e86cba0231cdeb03dc00f51f905771ab6f8aabe1c828071",
+    "receipt_stored_by_consumer_or_private_temporary_evidence": true,
+    "scope": "Fresh synthetic native frames through the current feedback bridge and real consumer API; commit-before-lost-ack/restart/replay and protected account/suppression behavior verified. No external application receipt or fixture secrets copied here."
+  },
+  "synthetic_native_capture_manifest_sha256": "ea2c7d438b89671ba4a26d833d50e8a82e2e2e6802b3314314d70699909d8358",
+  "launch_limits": {
+    "main_stack_soft_target_bytes": 67108864,
+    "worker_min_stack_bytes": 16777216,
+    "tokio_worker_threads": 2,
+    "core_dump_limit_bytes": 0,
+    "qualification": "Existing bounded debug fixture settings also passed1.4; this is not a production resource-sizing result."
+  },
+  "scope": "Disposable loopback-only certificate registry, SMTP MTA250/550/450 and OTLP; no live mail, DNS, ACME, cloud or production files. Recovery-mode certificate workers disabled. SMTP normal-mode relay and exporter target literal loopback; observed DNS queries0.",
+  "limitations": [
+    "Certificate proof covers registry inventory/permissions/explicit pending task scheduling, not live issuance or served TLS/chain/revocation.",
+    "SMTP capture retains only synthetic positive attribution frames privately; negative traffic is explicitly checked as unattributed.",
+    "The tested server is a debug four-feature build. No optimized1.4 release/capacity/production deployment attestation is made.",
+    "General native SCIM/quota, recovery, console and directory/store proofs are coordinated separately by the parent and native reviewers."
+  ]
+}

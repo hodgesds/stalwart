@@ -33,6 +33,27 @@ use tokio_postgres::NoTls;
 
 impl PostgresStore {
     pub async fn open(config: structs::PostgreSqlStore) -> Result<Store, String> {
+        #[cfg(feature = "enterprise")]
+        if std::env::var_os("STALWART_COMMUNITY_SQL_REPLICAS_FILE").is_some() {
+            return Err(
+                "Community SQL replica configuration cannot be used in an Enterprise build".into(),
+            );
+        }
+
+        #[cfg(not(feature = "enterprise"))]
+        let community_profile =
+            crate::community_replica::Profile::for_primary(crate::community_replica::Primary {
+                kind: crate::community_replica::Kind::Postgres,
+                host: config.host.clone(),
+                port: config.port as u16,
+                database: config.database.clone(),
+                username: config.auth_username.clone(),
+            })?;
+        #[cfg(not(feature = "enterprise"))]
+        if let Some(profile) = &community_profile {
+            profile.validate_tls(config.use_tls, config.allow_invalid_certs)?;
+        }
+
         let mut cfg = Config::new();
         cfg.dbname = config.database.into();
         cfg.host = config.host.into();
@@ -59,12 +80,25 @@ impl PostgresStore {
 
         let tls = if config.use_tls {
             Some(
-                config
-                    .tls_settings
-                    .material()
-                    .await?
-                    .client_config(config.allow_invalid_certs)
-                    .map(MakeRustlsConnect::new)?,
+                {
+                    let material = config.tls_settings.material().await?;
+                    #[cfg(not(feature = "enterprise"))]
+                    if community_profile.is_some()
+                        && matches!(
+                            &material.trust,
+                            utils::tls::TlsServerTrust::Custom {
+                                verify_hostname: false,
+                                ..
+                            }
+                        )
+                    {
+                        return Err(
+                            "Community SQL replicas require TLS hostname verification".into()
+                        );
+                    }
+                    material.client_config(config.allow_invalid_certs)
+                }
+                .map(MakeRustlsConnect::new)?,
             )
         } else {
             None
@@ -95,7 +129,36 @@ impl PostgresStore {
         }
         // SPDX-SnippetEnd
 
+        #[cfg(not(feature = "enterprise"))]
+        let community_reads = community_profile
+            .map(|profile| {
+                profile.build(|endpoint, timeout| {
+                    let mut reader = Config::new();
+                    reader.host = Some(endpoint.host.clone());
+                    reader.port = Some(endpoint.port);
+                    reader.dbname = Some(endpoint.database.clone());
+                    reader.user = Some(endpoint.username.clone());
+                    reader.password = Some(endpoint.password()?);
+                    reader.connect_timeout = Some(timeout);
+                    reader.options = Some(format!(
+                        "{} -c default_transaction_read_only=on -c statement_timeout={}",
+                        cfg.options.as_deref().unwrap_or(""),
+                        timeout.as_millis()
+                    ));
+                    reader.manager = cfg.manager.clone();
+                    let mut capacity = PoolConfig::new(2);
+                    capacity.timeouts.wait = Some(timeout);
+                    reader.pool = Some(capacity);
+                    create_pool(&reader, tls.clone(), Some(timeout)).map_err(|_| {
+                        "Community PostgreSQL replica pool could not be created".to_owned()
+                    })
+                })
+            })
+            .transpose()?;
+
         let primary = Store::PostgreSQL(Arc::new(PostgresStore {
+            #[cfg(not(feature = "enterprise"))]
+            community_reads,
             conn_pool: primary_pool,
             ts_configs,
             sql,
@@ -235,14 +298,23 @@ async fn create_search_tables<T: SearchableField + PsqlSearchField + 'static>(
     Ok(())
 }
 
+// Configuring TLS must never silently permit a non-TLS database session.
+fn connection_config(cfg: &Config, tls_enabled: bool) -> Result<tokio_postgres::Config, String> {
+    let mut config = cfg
+        .get_pg_config()
+        .map_err(|_| "Failed to build PostgreSQL connection policy".to_owned())?;
+    if tls_enabled {
+        config.ssl_mode(tokio_postgres::config::SslMode::Require);
+    }
+    Ok(config)
+}
+
 fn create_pool(
     cfg: &Config,
     tls: Option<MakeRustlsConnect>,
     response_timeout: Option<Duration>,
 ) -> Result<PgPool, String> {
-    let pg_config = cfg
-        .get_pg_config()
-        .map_err(|e| format!("Failed to create connection pool: {e}"))?;
+    let pg_config = connection_config(cfg, tls.is_some())?;
     let connect = PgConnect {
         config: pg_config.clone(),
         tls,
@@ -290,4 +362,29 @@ async fn probe_ts_configs(pool: &PgPool) -> trc::Result<Vec<String>> {
         .into_iter()
         .map(|row| row.try_get::<_, String>(0).map_err(into_error))
         .collect()
+}
+
+#[cfg(test)]
+mod community_transport_tests {
+    use super::*;
+    #[test]
+    fn configured_tls_requires_encrypted_postgres_sessions() {
+        let mut config = Config::new();
+        config.host = Some("127.0.0.1".into());
+        config.dbname = Some("synthetic".into());
+        config.user = Some("synthetic".into());
+        assert_eq!(
+            connection_config(&config, true).unwrap().get_ssl_mode(),
+            tokio_postgres::config::SslMode::Require
+        );
+        config.ssl_mode = Some(deadpool_postgres::SslMode::Disable);
+        assert_eq!(
+            connection_config(&config, true).unwrap().get_ssl_mode(),
+            tokio_postgres::config::SslMode::Require
+        );
+        assert_eq!(
+            connection_config(&config, false).unwrap().get_ssl_mode(),
+            tokio_postgres::config::SslMode::Disable
+        );
+    }
 }

@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "checks": [
+    "actual-cli-report-collector-alert-webhook-and-source-scope",
+    "durable-publisher-and-collector-restart-without-duplicate-lifecycle",
+    "healthy-resolution-and-environment-proxy-suppression",
+    "read-role-denial-and-burned-failed-request-sequence",
+    "reviewed-restore-sequence-floor-never-decreases"
+  ],
+  "check_count": 5,
+  "external_endpoints_used": false,
+  "production_services_used": false,
+  "operations_binary_sha256": "eb4931b84bd485aa538142205c80687c73d9159f0a4fad8b98b6e947a5958a26",
+  "history_binary_sha256": "808dd9727557f0d7530f39bff067248f428674ad2b020ded8077ea3f48644668"
+}

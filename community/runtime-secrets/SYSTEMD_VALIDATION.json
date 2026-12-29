@@ -1,0 +1,6 @@
+{
+  "systemd_verify_exit": 0,
+  "scope": "syntax verification with local debug executable substituted; unit not installed, systemd credential activation not exercised",
+  "unit_template_sha256": "dbbca5f38d282f181375f26c090a3390e18a20843be5c5f4b64c2e0b66c0ecb3",
+  "unit_syntax_scope": "local executable path substituted; unit not installed or started"
+}

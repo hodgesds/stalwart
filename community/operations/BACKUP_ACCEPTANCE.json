@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "validated_at_utc": "2026-12-24T02:45:16+00:00",
+  "harness": "community/operations/tests/backup_smoke.py",
+  "harness_sha256": "5f969065a2a9c5a146aa11e28284dbecf489c3adedd85ee2acccdfdeaa67c9e5",
+  "result": {
+    "passed": true,
+    "checks": [
+      "actual-restic-encrypted-backup-with-synthetic-service-order",
+      "repository-check-and-wrong-password-denial",
+      "standalone-sqlite-wal-inclusion-files-and-empty-directories",
+      "existing-destination-and-nonexplicit-snapshot-protection",
+      "durable-restart-failure-explicit-resume-discard-and-recovery",
+      "valid-independent-encrypted-snapshot-restore-control",
+      "mismatched-plaintext-manifest-rejected-before-restore-promotion"
+    ],
+    "check_count": 7,
+    "restic_version": "restic 0.20.0 compiled with go1.27.4 on linux/amd64",
+    "sqlite_fixture_version": "3.54.0",
+    "restic_binary_sha256": "c109579d3a1a4d26094bef5400ac5645fceb1043414c05f51b8fb48272001c72",
+    "operations_binary_sha256": "6c045f3c1e755764eaaea5c011582b5b3195210d6163a587ae5f1fb4fff26163",
+    "restic_restore_size_counts": {
+      "reported_total_file_count": 17,
+      "listed_regular_files": 5,
+      "listed_directories": 12,
+      "listed_nodes": 17
+    },
+    "production_services_used": false,
+    "repository_destroyed_on_exit": true
+  },
+  "restic_release_verification": {
+    "version": "restic 0.20.0 compiled with go1.27.4 on linux/amd64",
+    "archive_url": "https://github.com/restic/restic/releases/download/v0.20.0/restic_0.20.0_linux_amd64.bz2",
+    "checksums_url": "https://github.com/restic/restic/releases/download/v0.20.0/SHA256SUMS",
+    "archive_sha256": "0ccd9fa7885074a24603b051e01bf9bd8b5e45d6a1791e9d9887e9e9372107f7",
+    "published_sha256_verified": true
+  },
+  "scope": {
+    "repository_backend": "local",
+    "service_manager": "private synthetic systemctl fixture",
+    "manifest_mismatch_fixture": "same-length one-byte change after a successful unchanged control restore",
+    "production_services_used": false,
+    "network_used_during_acceptance": false,
+    "temporary_repository_removed": true,
+    "real_systemd_shutdown_completeness_tested": false,
+    "remote_s3_tested": false,
+    "power_loss_tested": false
+  }
+}

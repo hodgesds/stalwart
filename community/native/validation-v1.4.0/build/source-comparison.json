@@ -1,0 +1,10 @@
+{
+  "rust_and_cargo_inputs_equal": true,
+  "all_tracked_crate_inputs_equal": true,
+  "rust_and_cargo_files": 2940,
+  "all_tracked_crate_files": 2952,
+  "head_before": "b64b5c27f88972d7aa31a06a78d3d067ff764e20",
+  "head_after": "b64b5c27f88972d7aa31a06a78d3d067ff764e20",
+  "all_tracked_crate_inputs_still_equal_after_checks": true,
+  "rust_and_cargo_inputs_still_equal_after_checks": true
+}

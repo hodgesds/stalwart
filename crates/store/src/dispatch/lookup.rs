@@ -49,6 +49,7 @@ impl InMemoryStore {
         crate::dispatch::StoreOps::count_in_memory(self).await;
 
         match self {
+            InMemoryStore::CommunityShards(store) => store.key_set(kv).await,
             InMemoryStore::Local(store) => store.key_set(kv.key, kv.value, kv.expires, now()),
             #[cfg(feature = "redis")]
             InMemoryStore::Redis(store) => store.key_set(&kv.key, &kv.value, kv.expires).await,
@@ -76,6 +77,7 @@ impl InMemoryStore {
         crate::dispatch::StoreOps::count_in_memory(self).await;
 
         match self {
+            InMemoryStore::CommunityShards(store) => store.key_incr(kv, now).await,
             InMemoryStore::Local(store) => store.key_incr(kv.key, kv.value, kv.expires, now),
             #[cfg(feature = "redis")]
             InMemoryStore::Redis(store) => store.key_incr(&kv.key, kv.value, kv.expires).await,
@@ -99,6 +101,7 @@ impl InMemoryStore {
         crate::dispatch::StoreOps::count_in_memory(self).await;
 
         match self {
+            InMemoryStore::CommunityShards(store) => store.key_delete(key.into().as_bytes()).await,
             InMemoryStore::Local(store) => Ok(store.key_delete(key.into().as_bytes(), now())),
             #[cfg(feature = "redis")]
             InMemoryStore::Redis(store) => store.key_delete(key.into().as_bytes()).await,
@@ -122,6 +125,9 @@ impl InMemoryStore {
         crate::dispatch::StoreOps::count_in_memory(self).await;
 
         match self {
+            InMemoryStore::CommunityShards(store) => {
+                store.key_delete(key.into().as_bytes()).await.map(|_| ())
+            }
             InMemoryStore::Local(store) => {
                 store.key_delete(key.into().as_bytes(), now());
                 Ok(())
@@ -150,6 +156,7 @@ impl InMemoryStore {
         crate::dispatch::StoreOps::count_in_memory(self).await;
 
         match self {
+            InMemoryStore::CommunityShards(store) => store.key_delete_prefix(prefix).await,
             InMemoryStore::Local(store) => {
                 store.key_delete_prefix(prefix);
                 Ok(())
@@ -179,6 +186,7 @@ impl InMemoryStore {
         crate::dispatch::StoreOps::count_in_memory(self).await;
 
         match self {
+            InMemoryStore::CommunityShards(store) => store.key_get(key.into().as_bytes()).await,
             InMemoryStore::Local(store) => store.key_get(key.into().as_bytes(), now()),
             #[cfg(feature = "redis")]
             InMemoryStore::Redis(store) => store.key_get(key.into().as_bytes()).await,
@@ -215,6 +223,7 @@ impl InMemoryStore {
         crate::dispatch::StoreOps::count_in_memory(self).await;
 
         match self {
+            InMemoryStore::CommunityShards(store) => store.key_exists(key.into().as_bytes()).await,
             InMemoryStore::Local(store) => Ok(store.key_exists(key.into().as_bytes(), now())),
             #[cfg(feature = "redis")]
             InMemoryStore::Redis(store) => store.key_exists(key.into().as_bytes()).await,
@@ -280,6 +289,11 @@ impl InMemoryStore {
         crate::dispatch::StoreOps::count_in_memory(self).await;
 
         match self {
+            InMemoryStore::CommunityShards(store) => {
+                store
+                    .try_lock(&KeyValue::<()>::build_key(prefix, key), duration)
+                    .await
+            }
             InMemoryStore::Local(store) => {
                 store.try_lock(KeyValue::<()>::build_key(prefix, key), duration, now())
             }
@@ -316,6 +330,11 @@ impl InMemoryStore {
         crate::dispatch::StoreOps::count_in_memory(self).await;
 
         match self {
+            InMemoryStore::CommunityShards(store) => {
+                store
+                    .renew_lock(&KeyValue::<()>::build_key(prefix, key), duration)
+                    .await
+            }
             InMemoryStore::Local(store) => {
                 store.renew_lock(KeyValue::<()>::build_key(prefix, key), duration, now())
             }
@@ -359,6 +378,7 @@ impl InMemoryStore {
 
         let key = KeyValue::<()>::build_key(prefix, key);
         match self {
+            InMemoryStore::CommunityShards(store) => store.try_lease(&key, token, duration).await,
             InMemoryStore::Local(store) => store.try_lease(key, token, duration, now()),
             #[cfg(feature = "redis")]
             InMemoryStore::Redis(store) => store.try_lease(&key, token, duration).await,
@@ -388,6 +408,7 @@ impl InMemoryStore {
 
         let key = KeyValue::<()>::build_key(prefix, key);
         match self {
+            InMemoryStore::CommunityShards(store) => store.renew_lease(&key, token, duration).await,
             InMemoryStore::Local(store) => Ok(store.renew_lease(&key, token, duration, now())),
             #[cfg(feature = "redis")]
             InMemoryStore::Redis(store) => store.renew_lease(&key, token, duration).await,
@@ -411,6 +432,7 @@ impl InMemoryStore {
 
         let key = KeyValue::<()>::build_key(prefix, key);
         match self {
+            InMemoryStore::CommunityShards(store) => store.release_lease(&key, token).await,
             InMemoryStore::Local(store) => Ok(store.release_lease(key, token)),
             #[cfg(feature = "redis")]
             InMemoryStore::Redis(store) => store.release_lease(&key, token).await,
@@ -459,6 +481,7 @@ impl InMemoryStore {
 
     pub fn is_remote(&self) -> bool {
         match self {
+            InMemoryStore::CommunityShards(store) => store.is_remote(),
             #[cfg(feature = "redis")]
             InMemoryStore::Redis(_) => true,
             #[cfg(feature = "keep")]

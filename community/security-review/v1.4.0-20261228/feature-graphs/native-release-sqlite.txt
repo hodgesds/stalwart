@@ -1,0 +1,140 @@
+libsqlite3-sys v0.41.0
+├── libsqlite3-sys feature "bundled"
+│   └── rusqlite feature "bundled"
+│       └── store v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/store)
+│           ├── store feature "default"
+│           │   ├── common v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/common)
+│           │   │   └── common feature "default"
+│           │   │       ├── dav v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/dav)
+│           │   │       │   └── dav feature "default"
+│           │   │       │       ├── http v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/http)
+│           │   │       │       │   └── http feature "default"
+│           │   │       │       │       └── stalwart v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/main)
+│           │   │       │       │           └── stalwart feature "sqlite" (command-line)
+│           │   │       │       └── stalwart v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/main) (*)
+│           │   │       ├── email v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/email)
+│           │   │       │   └── email feature "default"
+│           │   │       │       ├── http v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/http) (*)
+│           │   │       │       ├── imap v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/imap)
+│           │   │       │       │   └── imap feature "default"
+│           │   │       │       │       └── stalwart v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/main) (*)
+│           │   │       │       ├── jmap v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/jmap)
+│           │   │       │       │   └── jmap feature "default"
+│           │   │       │       │       ├── http v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/http) (*)
+│           │   │       │       │       └── stalwart v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/main) (*)
+│           │   │       │       ├── managesieve v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/managesieve)
+│           │   │       │       │   └── managesieve feature "default"
+│           │   │       │       │       └── stalwart v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/main) (*)
+│           │   │       │       ├── pop3 v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/pop3)
+│           │   │       │       │   └── pop3 feature "default"
+│           │   │       │       │       └── stalwart v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/main) (*)
+│           │   │       │       ├── services v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/services)
+│           │   │       │       │   └── services feature "default"
+│           │   │       │       │       ├── http v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/http) (*)
+│           │   │       │       │       ├── jmap v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/jmap) (*)
+│           │   │       │       │       └── stalwart v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/main) (*)
+│           │   │       │       ├── smtp v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/smtp)
+│           │   │       │       │   └── smtp feature "default"
+│           │   │       │       │       ├── http v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/http) (*)
+│           │   │       │       │       ├── jmap v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/jmap) (*)
+│           │   │       │       │       ├── scheduling v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/scheduling)
+│           │   │       │       │       │   └── scheduling feature "default"
+│           │   │       │       │       │       ├── http v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/http) (*)
+│           │   │       │       │       │       ├── jmap v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/jmap) (*)
+│           │   │       │       │       │       └── services v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/services) (*)
+│           │   │       │       │       ├── services v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/services) (*)
+│           │   │       │       │       └── stalwart v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/main) (*)
+│           │   │       │       └── stalwart v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/main) (*)
+│           │   │       ├── groupware v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/groupware)
+│           │   │       │   └── groupware feature "default"
+│           │   │       │       ├── dav v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/dav) (*)
+│           │   │       │       ├── email v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/email) (*)
+│           │   │       │       ├── http v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/http) (*)
+│           │   │       │       ├── jmap v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/jmap) (*)
+│           │   │       │       ├── scheduling v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/scheduling) (*)
+│           │   │       │       ├── services v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/services) (*)
+│           │   │       │       └── stalwart v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/main) (*)
+│           │   │       ├── http v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/http) (*)
+│           │   │       ├── http_proto v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/http-proto)
+│           │   │       │   └── http_proto feature "default"
+│           │   │       │       ├── dav v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/dav) (*)
+│           │   │       │       ├── dav-proto v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/dav-proto)
+│           │   │       │       │   └── dav-proto feature "default"
+│           │   │       │       │       └── dav v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/dav) (*)
+│           │   │       │       ├── http v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/http) (*)
+│           │   │       │       ├── jmap v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/jmap) (*)
+│           │   │       │       └── stalwart v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/main) (*)
+│           │   │       ├── imap v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/imap) (*)
+│           │   │       ├── jmap v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/jmap) (*)
+│           │   │       ├── managesieve v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/managesieve) (*)
+│           │   │       ├── pop3 v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/pop3) (*)
+│           │   │       ├── scheduling v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/scheduling) (*)
+│           │   │       ├── services v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/services) (*)
+│           │   │       ├── smtp v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/smtp) (*)
+│           │   │       ├── spam-filter v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/spam-filter)
+│           │   │       │   └── spam-filter feature "default"
+│           │   │       │       ├── jmap v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/jmap) (*)
+│           │   │       │       ├── services v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/services) (*)
+│           │   │       │       ├── smtp v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/smtp) (*)
+│           │   │       │       └── stalwart v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/main) (*)
+│           │   │       └── stalwart v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/main) (*)
+│           │   ├── coordinator v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/coordinator)
+│           │   │   └── coordinator feature "default"
+│           │   │       ├── common v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/common) (*)
+│           │   │       ├── services v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/services) (*)
+│           │   │       └── stalwart v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/main) (*)
+│           │   ├── dav v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/dav) (*)
+│           │   ├── directory v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/directory)
+│           │   │   ├── directory feature "default"
+│           │   │   │   ├── common v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/common) (*)
+│           │   │   │   ├── dav v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/dav) (*)
+│           │   │   │   ├── http v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/http) (*)
+│           │   │   │   ├── imap v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/imap) (*)
+│           │   │   │   ├── jmap v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/jmap) (*)
+│           │   │   │   ├── managesieve v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/managesieve) (*)
+│           │   │   │   ├── pop3 v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/pop3) (*)
+│           │   │   │   ├── smtp v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/smtp) (*)
+│           │   │   │   └── stalwart v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/main) (*)
+│           │   │   └── directory feature "sqlite"
+│           │   │       └── stalwart feature "sqlite" (command-line)
+│           │   ├── email v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/email) (*)
+│           │   ├── groupware v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/groupware) (*)
+│           │   ├── http v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/http) (*)
+│           │   ├── imap v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/imap) (*)
+│           │   ├── jmap v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/jmap) (*)
+│           │   ├── managesieve v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/managesieve) (*)
+│           │   ├── pop3 v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/pop3) (*)
+│           │   ├── scheduling v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/scheduling) (*)
+│           │   ├── services v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/services) (*)
+│           │   ├── smtp v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/smtp) (*)
+│           │   ├── spam-filter v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/spam-filter) (*)
+│           │   └── stalwart v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/main) (*)
+│           └── store feature "sqlite"
+│               ├── stalwart feature "sqlite" (command-line)
+│               └── directory feature "sqlite" (*)
+├── libsqlite3-sys feature "bundled-wasm"
+│   └── rusqlite feature "ffi-sqlite-wasm-rs"
+│       └── rusqlite feature "default"
+│           └── store v1.4.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/store) (*)
+├── libsqlite3-sys feature "bundled_bindings"
+│   ├── rusqlite feature "modern_sqlite"
+│   │   └── rusqlite feature "bundled" (*)
+│   └── libsqlite3-sys feature "bundled" (*)
+├── libsqlite3-sys feature "cc"
+│   └── libsqlite3-sys feature "bundled" (*)
+├── libsqlite3-sys feature "default"
+│   └── rusqlite v0.44.0
+│       ├── rusqlite feature "bundled" (*)
+│       ├── rusqlite feature "cache"
+│       │   └── rusqlite feature "default" (*)
+│       ├── rusqlite feature "default" (*)
+│       ├── rusqlite feature "ffi-sqlite-wasm-rs" (*)
+│       ├── rusqlite feature "hashlink"
+│       │   └── rusqlite feature "cache" (*)
+│       └── rusqlite feature "modern_sqlite" (*)
+├── libsqlite3-sys feature "min_sqlite_version_3_45_3"
+│   └── libsqlite3-sys feature "default" (*)
+├── libsqlite3-sys feature "pkg-config"
+│   └── libsqlite3-sys feature "min_sqlite_version_3_45_3" (*)
+└── libsqlite3-sys feature "vcpkg"
+    └── libsqlite3-sys feature "min_sqlite_version_3_45_3" (*)

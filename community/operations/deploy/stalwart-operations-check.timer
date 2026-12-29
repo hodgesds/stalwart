@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily Stalwart Community backup integrity verification
+
+[Timer]
+OnCalendar=*-*-* 06:00:00
+RandomizedDelaySec=15min
+Persistent=yes
+Unit=stalwart-operations-check.service
+
+[Install]
+WantedBy=timers.target

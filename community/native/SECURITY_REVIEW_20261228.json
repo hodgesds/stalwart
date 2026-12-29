@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-28",
+  "kind": "local defensive implementation review",
+  "reviewed_head": "d5dd44d1e646e2fc5cc2c4378d2325d35dad06b4",
+  "scope": "Independent native Community replica, recovery, operations and source-correlation boundaries; supporting local companion review is tracked separately. Not a complete external Stalwart audit or upstream submission.",
+  "provenance": "New AGPL-3.0-only utils private-file helper independently adapted from the AGPL Community operations helper. No protected SPDX snippets used as design source or changed. No dependencies or Cargo.lock changed by this slice.",
+  "findings": [
+    {
+      "id": "native-postgres-required-tls",
+      "severity": "high",
+      "location": "crates/store/src/backend/postgres/main.rs:299",
+      "status": "fixed",
+      "finding": "Configuring a TLS connector previously retained tokio-postgres Prefer semantics.",
+      "correction": "Force SslMode::Require for both Community replica and primary PostgreSQL create_pool calls whenever TLS is configured. Certificate and hostname verification policy remains enforced by the existing connector.",
+      "validation": "Static driver configuration assertions, including default and explicit Disable with TLS; no live downgrade exercise or protocol reproduction."
+    },
+    {
+      "id": "native-replica-literal-loopback",
+      "severity": "medium",
+      "location": "crates/store/src/community_replica.rs:108",
+      "status": "fixed",
+      "finding": "The hostname localhost was accepted as proof of plaintext loopback despite later hostname resolution.",
+      "correction": "Only parsed literal loopback IPs permit the no-TLS local replica exception. Hostnames require verified TLS.",
+      "validation": "Configuration policy tests for literal loopback, hostname, remote address and TLS requirements."
+    },
+    {
+      "id": "native-private-storage-identity",
+      "severity": "medium",
+      "location": "crates/utils/src/private_fs_unix.rs:54",
+      "status": "fixed",
+      "finding": "Native configuration/key/retention readers and lock setup did not consistently anchor ancestry, verify effective ownership and single-link file identity, or retain the exact validated lock identity. Local filesystem trust is a precondition.",
+      "correction": "Centralize descriptor-relative Linux operations; enforce trusted ancestry, effective UID private leaves, nlink1, bounds and fixed errors; use durable atomic writes and exact held lock revalidation throughout retention.",
+      "validation": "Five private-file functional groups, ten recovery tests and six native operations tests. Tests exercise ordinary local filesystem and lifecycle correctness, not vulnerability reproduction."
+    }
+  ],
+  "additional_review": "No additional cross-account/source attribution or authorization bypass found in the inspected Community source. Recovery retains explicit operator/native permission and original/target identity checks; authentication-state reads remain primary; feedback correlation uses trusted authenticated account/from plus immutable configured source binding. This is a qualified scoped result, not a proof of absence.",
+  "compatibility": [
+    "Linux is the validated descriptor implementation. Native opt-in replica/operations/recovery private storage fails closed on every non-Linux target pending a validated implementation; the unconditional utils module still compiles via platform stubs.",
+    "Plaintext local SQL replica hostnames such as localhost must become literal loopback IPs, or use verified TLS.",
+    "Private files must belong to the effective service UID, be single-link regular files, and deny group/other permissions; ancestry must be nonsymlink, root/effective-UID owned and not group/other writable, except root-owned sticky directories.",
+    "No automatic chown, chmod, symlink resolution or lock replacement repair is performed. Existing deployments using weaker ownership or path layouts must be reviewed and prepared explicitly.",
+    "The native operations read token remains read-only by mode; runtime config/key rotation must preserve private ownership and restart semantics."
+  ],
+  "trust_and_limits": [
+    "Root and the effective service UID remain trusted; these checks do not isolate malicious code sharing the service UID or a compromised database server.",
+    "The exact retention lock File is retained for the Retention/Arc lifetime and revalidated before purge, state reads, atomic updates and removal; no filesystem mutex is held across native asynchronous store operations.",
+    "TLS policy tests inspect established driver configuration. Fresh real PostgreSQL/MySQL TLS interoperability and non-Linux builds were not performed.",
+    "Telemetry is not a transactionally durable native outcome log; bridge durability starts after authenticated ingest commits. Missing native observations are not inferred or resent.",
+    "This slice does not establish a new optimized binary, release readiness, throughput or capacity result; those are separate release gates.",
+    "No production services, live credentials, third-party scans, external sends, cryptanalysis, exploit construction or upstream contact were used."
+  ],
+  "validation_environment": {
+    "rust": "1.98.0",
+    "platform": "Linux",
+    "offline": true,
+    "locked": true,
+    "target_directory": "target/native-community-20261222",
+    "CARGO_BUILD_JOBS": 2
+  },
+  "checks": [
+    {
+      "id": "private-files",
+      "argv": [
+        "cargo",
+        "+1.98.0",
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "utils",
+        "--lib",
+        "private_fs"
+      ],
+      "exit_code": 0,
+      "passed_tests": 5
+    },
+    {
+      "id": "replica-policy",
+      "argv": [
+        "cargo",
+        "+1.98.0",
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "store",
+        "--no-default-features",
+        "--features",
+        "sqlite,postgres,mysql,redis",
+        "--lib",
+        "community_replica::tests"
+      ],
+      "exit_code": 0,
+      "passed_tests": 4
+    },
+    {
+      "id": "postgres-tls-policy",
+      "argv": [
+        "cargo",
+        "+1.98.0",
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "store",
+        "--no-default-features",
+        "--features",
+        "sqlite,postgres,mysql,redis",
+        "--lib",
+        "configured_tls_requires_encrypted_postgres_sessions"
+      ],
+      "exit_code": 0,
+      "passed_tests": 1
+    },
+    {
+      "id": "recovery",
+      "argv": [
+        "cargo",
+        "+1.98.0",
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "email",
+        "--no-default-features",
+        "--features",
+        "store/sqlite,store/postgres,store/mysql,store/redis",
+        "--lib",
+        "community_recovery"
+      ],
+      "exit_code": 0,
+      "passed_tests": 10
+    },
+    {
+      "id": "operations",
+      "argv": [
+        "cargo",
+        "+1.98.0",
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "http@1.3.2",
+        "--no-default-features",
+        "--features",
+        "store/sqlite,store/postgres,store/mysql,store/redis",
+        "--lib",
+        "community_operations"
+      ],
+      "exit_code": 0,
+      "passed_tests": 6
+    },
+    {
+      "id": "clippy",
+      "argv": [
+        "cargo",
+        "+1.98.0",
+        "clippy",
+        "--offline",
+        "--locked",
+        "-p",
+        "utils",
+        "-p",
+        "store",
+        "-p",
+        "email",
+        "-p",
+        "http@1.3.2",
+        "--no-default-features",
+        "--features",
+        "store/sqlite,store/postgres,store/mysql,store/redis",
+        "--lib",
+        "--tests",
+        "--no-deps",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "scope_verifier": {
+    "baseCommit": "2fd37488a309e6327ee45d801c714c78c652be89",
+    "rustFilesChecked": 2533,
+    "protectedFilesChecked": 185,
+    "protectedSnippetsChecked": 2511,
+    "changedTrackedFiles": 206,
+    "untrackedFiles": 44,
+    "failures": [],
+    "passed": true,
+    "scope": "Local byte-preservation check; not a license opinion or provenance proof."
+  },
+  "format": {
+    "status": "passed",
+    "command": "rustfmt +1.98.0 --edition 2024 --check <changed native source files>"
+  },
+  "source_files": [
+    {
+      "path": "crates/utils/src/lib.rs",
+      "sha256": "fac5daa86b939099945b113ef9adff91865be7a742bb7b85bedf5f1a5161c2de"
+    },
+    {
+      "path": "crates/utils/src/private_fs.rs",
+      "sha256": "bb0cb6a5dca8732932348fd31cede5486e0460b1801834b8390e944175dd5b18"
+    },
+    {
+      "path": "crates/utils/src/private_fs_unix.rs",
+      "sha256": "a6afb81fc6dedf69afc351813f8696f1e31b10615d162f75f43a021727c06658"
+    },
+    {
+      "path": "crates/utils/src/private_fs_tests.rs",
+      "sha256": "d9d5e8ab601bf9c4e72934c402b161f1d52e44d1069fdf1c4f671d47c151235e"
+    },
+    {
+      "path": "crates/store/src/community_replica.rs",
+      "sha256": "c8f32213f9e4024f34960754bb9175359a2ec1d8d9272b51361271cf0c6819ac"
+    },
+    {
+      "path": "crates/store/src/backend/postgres/main.rs",
+      "sha256": "2d9a67500c449cd14948edb8266ebf8ca3ad885bbca608a88671f396c6c8ec34"
+    },
+    {
+      "path": "crates/http/src/api/community_operations.rs",
+      "sha256": "b48b2ff6d3770376eaa8a48f863a9f7bcd4e48af2a4324523b672f7f8ce9f53f"
+    },
+    {
+      "path": "crates/email/src/community_recovery/retention.rs",
+      "sha256": "c05bddce02ba854c3063fc5a33e6fcacdb3a1c5157b0b16b5b07ce74a63a2e65"
+    },
+    {
+      "path": "crates/email/src/community_recovery/tests.rs",
+      "sha256": "246d26f7cffaaa802870a033dc3c07269bebce89aa8867ca72f4bdaf2e7610a3"
+    }
+  ],
+  "debug_build": {
+    "status": "passed",
+    "argv": [
+      "cargo",
+      "+1.98.0",
+      "build",
+      "--offline",
+      "--locked",
+      "-p",
+      "stalwart",
+      "--no-default-features",
+      "--features",
+      "sqlite,postgres,mysql,redis"
+    ],
+    "exit_code": 0,
+    "profile": "dev, unoptimized + debuginfo",
+    "duration": "1m 51s",
+    "qualification": "Compilation completed just before the integrator requested stopping for the explicit v1.4.0 rebase. No fresh native startup/API/restart acceptance was run and no optimized artifact or release claim is made."
+  },
+  "native_acceptance": {
+    "status": "not_run",
+    "reason": "User explicitly prioritized rebasing onto v1.4.0. Native sources frozen for the integrator; validation receipts apply to this v1.3.2 baseline only and must be rerun after integration."
+  },
+  "source_freeze": {
+    "status": "released_to_integrator",
+    "native_source_changes_planned": false,
+    "active_cargo_process": false,
+    "next_work": "Adapt owned native recovery/email/http/smtp/main integration in the new v1.4.0 publication worktree after parent coordination."
+  }
+}

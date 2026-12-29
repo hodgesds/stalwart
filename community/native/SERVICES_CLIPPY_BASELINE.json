@@ -1,0 +1,22 @@
+{
+  "baseline": "afc56f6ed00d7cf58a03fff6d44afeff26f24ce4",
+  "baseline_checkout": "/home/daniel/git/stalwart",
+  "baseline_clean_before_and_after": true,
+  "command": "CARGO_TARGET_DIR=/home/daniel/git/stalwart-mail-operations-20261222/target/native-community-20261222 CARGO_BUILD_JOBS=2 cargo +1.98.0 clippy --offline --locked -p services --no-default-features --features store/sqlite,store/postgres,store/mysql,store/redis --lib --no-deps -- -D warnings",
+  "exit_code": 101,
+  "diagnostics_identical": true,
+  "diagnostics": [
+    {
+      "bytes": 17248,
+      "path": "crates/services/src/task_manager/worker.rs",
+      "line": 386,
+      "column": 32
+    }
+  ],
+  "baseline_log": "/tmp/stalwart-baseline-services-clippy.log",
+  "feature_log": "/tmp/stalwart-community-recovery-clippy-owned.log",
+  "source_changes": false,
+  "lint_allowances_added": false,
+  "tests_run": false,
+  "versions_changed": false
+}

@@ -15,6 +15,7 @@ use queue::manager::{QUEUE_DRAIN_TIMEOUT, SpawnQueue};
 use reporting::scheduler::SpawnReport;
 use std::{sync::Arc, time::Duration};
 
+pub mod community_feedback;
 pub mod core;
 pub mod inbound;
 pub mod outbound;

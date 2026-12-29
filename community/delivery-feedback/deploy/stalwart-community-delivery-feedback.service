@@ -1,0 +1,35 @@
+[Unit]
+Description=Community SMTP delivery-feedback bridge
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=stalwart-feedback
+Group=stalwart-feedback
+UMask=0077
+ExecStart=/usr/local/bin/stalwart-community-delivery-feedback serve /etc/stalwart-feedback/config.json
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=20
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectProc=invisible
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+AmbientCapabilities=
+LimitCORE=0
+ReadWritePaths=/var/lib/stalwart-feedback
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

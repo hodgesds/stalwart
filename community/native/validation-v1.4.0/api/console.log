@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "checks": [
+    "native-static-console-private-branding-and-csp",
+    "actual-native-api-key-permission-and-id-allowlist",
+    "actual-history-companion-history-metrics-alerts-fixed-source",
+    "external-get-only-fixed-input-and-origin-boundaries",
+    "immutable-policy-source-mismatch-and-unsafe-startup-fail-closed",
+    "credential-free-process-logs"
+  ],
+  "mail_sent": false,
+  "external_services": false,
+  "production_data": false
+}

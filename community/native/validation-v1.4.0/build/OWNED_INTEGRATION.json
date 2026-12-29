@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-28",
+  "status": "passed",
+  "upstream_base": "8bfeff87acb50e58a4a101fc65802dee424736d6",
+  "checkpoint": "b64b5c27f88972d7aa31a06a78d3d067ff764e20",
+  "dirty_native_overlay_at_build": [
+    {
+      "path": "crates/common/src/auth/authentication.rs",
+      "sha256": "cef84bf7bfeba5b3e34cc57b682a48f3806efb4e72bb8e1704cb53a37ec59910"
+    },
+    {
+      "path": "crates/smtp/src/community_feedback.rs",
+      "sha256": "3ee14a223cfebcb691ab06318fc8357b03d325d11d7899d6ae98ab0acb4dab82"
+    },
+    {
+      "path": "crates/store/src/community_shards/tests.rs",
+      "sha256": "4dc7e4cdfa519a15f7c36b321cde67a10547245b9b75f9f3ab2f608dd5b044e2"
+    }
+  ],
+  "qualification": "These exact working-tree bytes, rather than the checkpoint alone, produced the artifacts. No native Rust/Cargo/embedded crate inputs changed during build or later checks. No optimized release/capacity claim.",
+  "toolchain": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "build_environment": {
+    "CARGO_TARGET_DIR": "/home/daniel/git/stalwart-mail-operations-20261222/target/native-v1.4.0-20261228",
+    "CARGO_BUILD_JOBS": "2",
+    "profile": "dev, unoptimized + debuginfo",
+    "enterprise": "not selected",
+    "locked_dependency_downloads": "allowed only for missing pinned task dependencies"
+  },
+  "checks": [
+    {
+      "id": "integration-tests",
+      "argv": [
+        "cargo",
+        "+1.100.0",
+        "test",
+        "--locked",
+        "-p",
+        "email",
+        "-p",
+        "http@1.4.0",
+        "-p",
+        "smtp",
+        "--no-default-features",
+        "--features",
+        "store/sqlite,store/postgres,store/mysql,store/redis",
+        "--lib",
+        "community_"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "log": "logs/integration-tests.log",
+      "passed_tests": 21
+    },
+    {
+      "id": "native-authority-tests",
+      "argv": [
+        "cargo",
+        "+1.100.0",
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "common",
+        "--no-default-features",
+        "--features",
+        "store/sqlite,store/postgres,store/mysql,store/redis",
+        "--lib",
+        "native_directory"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "log": "logs/native-authority-tests.log",
+      "passed_tests": 1
+    },
+    {
+      "id": "private-fs-tests",
+      "argv": [
+        "cargo",
+        "+1.100.0",
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "utils",
+        "--lib",
+        "private_fs"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "log": "logs/private-fs-tests.log",
+      "passed_tests": 5
+    },
+    {
+      "id": "server-build",
+      "argv": [
+        "cargo",
+        "+1.100.0",
+        "build",
+        "--locked",
+        "-p",
+        "stalwart",
+        "--no-default-features",
+        "--features",
+        "sqlite,postgres,mysql,redis"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "log": "logs/server-build.log"
+    },
+    {
+      "id": "directory-policy-tests",
+      "argv": [
+        "cargo",
+        "+1.100.0",
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "directory",
+        "--no-default-features",
+        "--features",
+        "sqlite,postgres,mysql,store/redis",
+        "--lib",
+        "native_policy"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "log": "logs/directory-policy-tests.log",
+      "passed_tests": 2
+    },
+    {
+      "id": "directory-replica-tests",
+      "argv": [
+        "cargo",
+        "+1.100.0",
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "directory",
+        "--no-default-features",
+        "--features",
+        "sqlite,postgres,mysql,store/redis",
+        "--lib",
+        "native_ldap_"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "log": "logs/directory-replica-tests.log",
+      "passed_tests": 8
+    },
+    {
+      "id": "integration-clippy",
+      "argv": [
+        "cargo",
+        "+1.100.0",
+        "clippy",
+        "--offline",
+        "--locked",
+        "-p",
+        "email",
+        "-p",
+        "http@1.4.0",
+        "-p",
+        "smtp",
+        "-p",
+        "jmap",
+        "--no-default-features",
+        "--features",
+        "store/sqlite,store/postgres,store/mysql,store/redis",
+        "--lib",
+        "--tests",
+        "--no-deps",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "log": "logs/integration-clippy.log"
+    }
+  ],
+  "passed_tests_total": 37,
+  "integration_breakdown": {
+    "email_recovery": 10,
+    "http_operations_and_origin": 7,
+    "smtp_attribution": 4,
+    "common_authority": 1,
+    "private_files": 5,
+    "directory_policy": 2,
+    "ldap_replicas": 8
+  },
+  "ldap_filter_note": "An initial replica_tests filename filter matched zero tests and supplied no coverage; the final native_ldap_ function filter ran all eight tests. Only the final run is counted and packaged.",
+  "server": {
+    "path_relative_to_target": "debug/stalwart",
+    "sha256": "0c0904544bd2a99850a93861d22951673ea5e8e1af83188cc61ace2df00acb88",
+    "bytes": 910304056
+  },
+  "fixture": {
+    "path_relative_to_target": "debug/examples/community_fixture",
+    "sha256": "b950b011e17ede23e2bdda55c984ad131f329e7263592dff7bbe55aea926f804",
+    "bytes": 189036136,
+    "builder": "storage agent",
+    "argv": [
+      "cargo",
+      "+1.100.0",
+      "build",
+      "--offline",
+      "--locked",
+      "-p",
+      "store",
+      "--example",
+      "community_fixture",
+      "--no-default-features",
+      "--features",
+      "sqlite,postgres,mysql,redis"
+    ]
+  },
+  "source_comparison": {
+    "rust_and_cargo_inputs_equal": true,
+    "all_tracked_crate_inputs_equal": true,
+    "rust_and_cargo_files": 2940,
+    "all_tracked_crate_files": 2952,
+    "head_before": "b64b5c27f88972d7aa31a06a78d3d067ff764e20",
+    "head_after": "b64b5c27f88972d7aa31a06a78d3d067ff764e20",
+    "all_tracked_crate_inputs_still_equal_after_checks": true,
+    "rust_and_cargo_inputs_still_equal_after_checks": true
+  },
+  "scope_verifier": {
+    "argv": [
+      "python3",
+      "community/native/verify-native-scope.py"
+    ],
+    "exit_code": 0,
+    "receipt": "scope-owned.json"
+  },
+  "format": {
+    "argv": [
+      "rustfmt",
+      "+1.100.0",
+      "--edition",
+      "2024",
+      "--check",
+      "crates/smtp/src/community_feedback.rs",
+      "crates/email/src/community_recovery/mod.rs",
+      "crates/email/src/community_recovery/retention.rs",
+      "crates/email/src/community_recovery/tests.rs",
+      "crates/http/src/api/community_operations.rs",
+      "crates/http/src/api/community_recovery.rs",
+      "crates/email/src/message/delete.rs",
+      "crates/jmap/src/registry/mapping/principal/mod.rs"
+    ],
+    "exit_code": 0
+  },
+  "diff_check": {
+    "argv": [
+      "git",
+      "diff",
+      "--check",
+      "--",
+      "crates/email",
+      "crates/http",
+      "crates/smtp",
+      "crates/main",
+      "crates/services",
+      "crates/jmap"
+    ],
+    "exit_code": 0
+  },
+  "scope_and_limits": [
+    "Strict Clippy covers the selected email/http/smtp/jmap library and test targets with --no-deps; it does not claim a complete upstream workspace Clippy result.",
+    "Actual disposable native API/restart and companion coupling receipts are owned by the integrator under ../api/.",
+    "Linux is validated. Native private-file operations deliberately fail closed outside Linux; no non-Linux build or runtime test was performed.",
+    "No production connections, live credentials, live certificate issuance, external mail delivery, cryptanalysis, exploit reproduction or upstream contact occurred.",
+    "The global toolchain default was not changed. No dependency downgrade or MSRV override was used."
+  ],
+  "native_source_released_to_integrator": true,
+  "owned_active_cargo_processes": false
+}

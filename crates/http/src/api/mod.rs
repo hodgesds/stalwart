@@ -10,6 +10,10 @@
 #[cfg(feature = "enterprise")]
 pub mod telemetry;
 // SPDX-SnippetEnd
+#[cfg(not(feature = "enterprise"))]
+pub mod community_operations;
+#[cfg(not(feature = "enterprise"))]
+mod community_recovery;
 pub mod diagnose;
 
 use crate::{
@@ -159,6 +163,14 @@ impl ManagementApi for Server {
                 } else {
                     Err(trc::ResourceEvent::NotFound.into_err())
                 }
+            }
+            #[cfg(not(feature = "enterprise"))]
+            "community" if path.get(1).copied() == Some("recovery") => {
+                Box::pin(community_recovery::handle(self, req, session)).await
+            }
+            #[cfg(not(feature = "enterprise"))]
+            "community" if path.get(1).copied() == Some("operations") => {
+                community_operations::handle(self, req, session).await
             }
             "account" => {
                 // Authenticate request

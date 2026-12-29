@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "upstream_version": "1.4.0",
+  "upstream_commit": "8bfeff87acb50e58a4a101fc65802dee424736d6",
+  "generated_at": "2026-12-29T03:07:54.437955+00:00",
+  "binary_sha256": {
+    "server": "0c0904544bd2a99850a93861d22951673ea5e8e1af83188cc61ace2df00acb88",
+    "fixture": "b950b011e17ede23e2bdda55c984ad131f329e7263592dff7bbe55aea926f804",
+    "provisioning": "d78c6396d2eb242456f382d1f55dfad705e20d5f6aa0cb57d9f84cd7905197aa",
+    "history": "dfa73047f4372f3731c2912932f82bb06e032caa2fb130edb2340aef0377e790"
+  },
+  "harness_sha256": {
+    "directory_scim_quota": "355af621e1c2893ac25961991b8dcf95b5147b7689932e4c696920bce6e8462a",
+    "recovery": "046821b266f4233198fc1bf55e51f10d582f98b15577d6ffd8081fac5b225350",
+    "console": "44b3ef2a1d6a37fd9d96bb7ac70b1c83e0c866e23213d45e0e66f8f23ccc7fdc"
+  },
+  "identities_unchanged_after": true,
+  "results": [
+    {
+      "suite": "directory_scim_quota",
+      "exit": 0,
+      "command": [
+        "/usr/bin/python3",
+        "/home/daniel/git/stalwart-mail-operations-v1.4.0/community/native/validate-community-server.py",
+        "--server",
+        "/home/daniel/git/stalwart-mail-operations-20261222/target/native-v1.4.0-20261228/debug/stalwart",
+        "--fixture",
+        "/home/daniel/git/stalwart-mail-operations-20261222/target/native-v1.4.0-20261228/debug/examples/community_fixture",
+        "--provisioning",
+        "/home/daniel/git/stalwart-mail-operations-20261222/community/provisioning/target/debug/stalwart-community-provisioning"
+      ],
+      "receipt": {
+        "passed": true,
+        "checks": [
+          "community-binary-and-native-authentication",
+          "native-domain-create",
+          "native-least-privilege-service-api-key",
+          "native-service-destroy-denial",
+          "real-native-scim-created-account-quotas",
+          "real-native-quota-policy-reconcile-preserves-unmanaged-key",
+          "real-native-email-import-maxemails-enforcement",
+          "real-native-first-http-auth-denied-after-scim-deactivation",
+          "real-native-scim-create-deactivate-tombstone",
+          "native-account-api-key-restart-durability"
+        ],
+        "scope": "Disposable loopback native Community server; no SMTP delivery, DNS publication or production services."
+      }
+    },
+    {
+      "suite": "recovery",
+      "exit": 0,
+      "command": [
+        "/usr/bin/python3",
+        "/home/daniel/git/stalwart-mail-operations-v1.4.0/community/native/validate-community-recovery.py",
+        "--server",
+        "/home/daniel/git/stalwart-mail-operations-20261222/target/native-v1.4.0-20261228/debug/stalwart",
+        "--fixture",
+        "/home/daniel/git/stalwart-mail-operations-20261222/target/native-v1.4.0-20261228/debug/examples/community_fixture"
+      ],
+      "receipt": {
+        "passed": true,
+        "checks": [
+          "native-recovery-authentication-and-operator-allowlist",
+          "native-delete-capture-inbox-restore-and-exact-receipt-replay",
+          "native-recovery-restart-and-retained-copy-only-erasure",
+          "normal-native-mode-http-and-maintenance-only-role",
+          "native-account-destroy-capture-and-explicit-identity-bound-replacement"
+        ],
+        "scope": "Disposable loopback Community server and synthetic mail; no SMTP sends or live accounts."
+      }
+    },
+    {
+      "suite": "console",
+      "exit": 0,
+      "command": [
+        "/usr/bin/python3",
+        "/home/daniel/git/stalwart-mail-operations-v1.4.0/crates/http/src/api/community_operations/validate_native.py",
+        "--server",
+        "/home/daniel/git/stalwart-mail-operations-20261222/target/native-v1.4.0-20261228/debug/stalwart",
+        "--fixture",
+        "/home/daniel/git/stalwart-mail-operations-20261222/target/native-v1.4.0-20261228/debug/examples/community_fixture",
+        "--history",
+        "/home/daniel/git/stalwart-mail-operations-20261222/community/mail-history/target/debug/stalwart-community-mail-history"
+      ],
+      "receipt": {
+        "passed": true,
+        "checks": [
+          "native-static-console-private-branding-and-csp",
+          "actual-native-api-key-permission-and-id-allowlist",
+          "actual-history-companion-history-metrics-alerts-fixed-source",
+          "external-get-only-fixed-input-and-origin-boundaries",
+          "immutable-policy-source-mismatch-and-unsafe-startup-fail-closed",
+          "credential-free-process-logs"
+        ],
+        "mail_sent": false,
+        "external_services": false,
+        "production_data": false
+      }
+    }
+  ],
+  "passed": true,
+  "scope": "Fresh disposable Linux loopback native debug server and SQLite stores; no production state or live external service."
+}

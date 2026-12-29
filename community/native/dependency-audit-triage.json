@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-22",
+  "command": "cargo audit --no-fetch --no-yanked --json",
+  "auditExitCode": 1,
+  "yankedPackagesChecked": false,
+  "advisoryCount": 1683,
+  "communityFeatures": [
+    "sqlite",
+    "postgres",
+    "mysql",
+    "redis"
+  ],
+  "defaultFeatures": false,
+  "activeGraphPackages": 556,
+  "findings": [
+    {
+      "kind": "vulnerability",
+      "package": "lz4_flex",
+      "version": "0.10.0",
+      "advisory": "RUSTSEC-2026-0041",
+      "selectedByCommunityBuild": false
+    },
+    {
+      "kind": "vulnerability",
+      "package": "rsa",
+      "version": "0.9.10",
+      "advisory": "RUSTSEC-2023-0071",
+      "selectedByCommunityBuild": false
+    },
+    {
+      "kind": "unmaintained",
+      "package": "bincode",
+      "version": "2.0.1",
+      "advisory": "RUSTSEC-2025-0141",
+      "selectedByCommunityBuild": true
+    },
+    {
+      "kind": "unmaintained",
+      "package": "chrono",
+      "version": "0.4.46",
+      "advisory": "RUSTSEC-2026-0543",
+      "selectedByCommunityBuild": true
+    },
+    {
+      "kind": "unmaintained",
+      "package": "humantime",
+      "version": "2.4.0",
+      "advisory": "RUSTSEC-2026-0542",
+      "selectedByCommunityBuild": false
+    },
+    {
+      "kind": "unmaintained",
+      "package": "paste",
+      "version": "1.0.15",
+      "advisory": "RUSTSEC-2024-0436",
+      "selectedByCommunityBuild": false
+    },
+    {
+      "kind": "unmaintained",
+      "package": "rustls-pemfile",
+      "version": "2.2.0",
+      "advisory": "RUSTSEC-2025-0134",
+      "selectedByCommunityBuild": true
+    },
+    {
+      "kind": "unmaintained",
+      "package": "unsafe-libyaml",
+      "version": "0.2.11",
+      "advisory": "RUSTSEC-2024-0449",
+      "selectedByCommunityBuild": false
+    }
+  ],
+  "note": "Lockfile audit findings remain; active graph triage is specific to the listed Community feature set. Unmaintained dependencies require maintenance planning. No blanket advisory ignores.",
+  "advisoryDatabaseCommit": "29d9e4e844651b31bd6068413007e75158cdb6e4",
+  "unmaintainedActivePaths": {
+    "chrono": "rxing -> spam-filter",
+    "bincode": "common",
+    "rustls-pemfile": "common"
+  }
+}

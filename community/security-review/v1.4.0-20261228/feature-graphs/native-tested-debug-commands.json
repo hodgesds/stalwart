@@ -1,0 +1,146 @@
+[
+  {
+    "name": "native-tested-debug-packages",
+    "command": [
+      "cargo",
+      "+1.100.0",
+      "tree",
+      "--offline",
+      "--locked",
+      "-p",
+      "stalwart",
+      "--no-default-features",
+      "--features",
+      "sqlite,postgres,mysql,redis",
+      "--prefix",
+      "none",
+      "--format",
+      "{p}"
+    ],
+    "exit": 0,
+    "stdout_bytes": 56959,
+    "stderr": ""
+  },
+  {
+    "name": "native-tested-debug-ammonia",
+    "command": [
+      "cargo",
+      "+1.100.0",
+      "tree",
+      "--offline",
+      "--locked",
+      "-p",
+      "stalwart",
+      "--no-default-features",
+      "--features",
+      "sqlite,postgres,mysql,redis",
+      "-i",
+      "ammonia@4.2.7"
+    ],
+    "exit": 101,
+    "stdout_bytes": 0,
+    "stderr": "error: package ID specification `ammonia@4.2.7` did not match any packages\n"
+  },
+  {
+    "name": "native-tested-debug-lz4-old",
+    "command": [
+      "cargo",
+      "+1.100.0",
+      "tree",
+      "--offline",
+      "--locked",
+      "-p",
+      "stalwart",
+      "--no-default-features",
+      "--features",
+      "sqlite,postgres,mysql,redis",
+      "-i",
+      "lz4_flex@0.10.0"
+    ],
+    "exit": 101,
+    "stdout_bytes": 0,
+    "stderr": "error: package ID specification `lz4_flex@0.10.0` did not match any packages\nhelp: there are similar package ID specifications:\n\n  lz4_flex@1.0.1\n"
+  },
+  {
+    "name": "native-tested-debug-lz4-current",
+    "command": [
+      "cargo",
+      "+1.100.0",
+      "tree",
+      "--offline",
+      "--locked",
+      "-p",
+      "stalwart",
+      "--no-default-features",
+      "--features",
+      "sqlite,postgres,mysql,redis",
+      "-i",
+      "lz4_flex@1.0.1"
+    ],
+    "exit": 0,
+    "stdout_bytes": 10660,
+    "stderr": ""
+  },
+  {
+    "name": "native-tested-debug-rsa-old",
+    "command": [
+      "cargo",
+      "+1.100.0",
+      "tree",
+      "--offline",
+      "--locked",
+      "-p",
+      "stalwart",
+      "--no-default-features",
+      "--features",
+      "sqlite,postgres,mysql,redis",
+      "-i",
+      "rsa@0.9.10"
+    ],
+    "exit": 101,
+    "stdout_bytes": 0,
+    "stderr": "error: package ID specification `rsa@0.9.10` did not match any packages\nhelp: there are similar package ID specifications:\n\n  rsa@0.10.0\n"
+  },
+  {
+    "name": "native-tested-debug-rsa-current",
+    "command": [
+      "cargo",
+      "+1.100.0",
+      "tree",
+      "--offline",
+      "--locked",
+      "-p",
+      "stalwart",
+      "--no-default-features",
+      "--features",
+      "sqlite,postgres,mysql,redis",
+      "-i",
+      "rsa@0.10.0"
+    ],
+    "exit": 0,
+    "stdout_bytes": 18437,
+    "stderr": ""
+  },
+  {
+    "name": "native-tested-debug-sqlite",
+    "command": [
+      "cargo",
+      "+1.100.0",
+      "tree",
+      "--offline",
+      "--locked",
+      "-p",
+      "stalwart",
+      "--no-default-features",
+      "--features",
+      "sqlite,postgres,mysql,redis",
+      "-i",
+      "libsqlite3-sys@0.41.0",
+      "-e",
+      "features"
+    ],
+    "exit": 0,
+    "stdout_bytes": 14025,
+    "stderr": ""
+  }
+]

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "listen": "127.0.0.1:8091",
+  "state_dir": "/var/lib/stalwart-feedback",
+  "initialize": false,
+  "source_id": "stalwart-retail",
+  "ingest_token_file": "/etc/stalwart-feedback/ingest-token",
+  "recipient_key_file": "/etc/stalwart-feedback/recipient-key",
+  "api_origin": "https://192.0.2.10:8443",
+  "allowed_ips": [
+    "192.0.2.10"
+  ],
+  "allow_loopback_http": false,
+  "api_token_file": "/etc/stalwart-feedback/api-token",
+  "bindings": [
+    {
+      "account_id": 42,
+      "envelope_from": "accounts@example.com",
+      "sender_identity": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ],
+  "max_mappings": 10000,
+  "max_observations": 10000,
+  "max_orphans": 1000,
+  "max_database_mib": 64,
+  "retention_hours": 48,
+  "orphan_seconds": 300,
+  "max_attempts": 16
+}

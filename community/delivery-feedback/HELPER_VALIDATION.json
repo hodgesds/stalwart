@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "synthetic_only": true,
+  "unit_syntax_exit": 0,
+  "unit_installed": false,
+  "unit_started": false,
+  "audit_exit": 1,
+  "audit_database": {
+    "advisory-count": 1689,
+    "last-commit": null,
+    "last-updated": null
+  },
+  "system_sqlite": "3.54.0",
+  "advisory_database_commit_verified_separately": "6c06395c4661f1b5e775137d274fe4a5b7bab578",
+  "binary_sha256": "7abf30615f81e7a349cd199581d151fba48832ee09b90c8e91c00c3499f082e8",
+  "rust_version": "1.98.0",
+  "companion_unit_tests": 9,
+  "existing_mail_history_unit_tests": 22,
+  "existing_mail_history_integration_tests": 19,
+  "native_attribution_unit_tests": 4,
+  "companion_strict_all_targets_clippy": "passed",
+  "mail_history_strict_all_targets_clippy": "passed",
+  "format_check": "passed",
+  "cli_build": "passed",
+  "actual_native_new_hook_acceptance": "passed5 groups; NATIVE_ACCEPTANCE.json; corrected debug server and optimized release fixture",
+  "enterprise_features_enabled": false,
+  "native_smtp_strict_lib_tests_clippy": "passed (--no-deps; no lint allowances)",
+  "native_attribution_corrected_files_sha256": {
+    "crates/smtp/src/community_feedback.rs": "863c03e5eb6fde8c2d2cd72322ccac7eefba9116bfbcceb4ea14ee79c81c9f53",
+    "crates/smtp/src/inbound/data.rs": "809e9b917fce71aca1d9c70afcac43277a46b57dd260f80947ed010d4f025326",
+    "crates/smtp/src/queue/spool.rs": "96e850bb13aff1e41934a28778b178810a2d25e4149fd32a3ee311af86b4771c"
+  },
+  "unit_template_sha256": "96fa329bd8504022779cb3975d827fd44c0e4228fd0de3fa910a75e0e10be01f",
+  "unit_syntax_scope": "local executable path substituted; unit not installed or started",
+  "application_acceptance_location": "Maintained with the receiving application; excluded from shared component evidence."
+}

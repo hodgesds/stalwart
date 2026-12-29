@@ -1,0 +1,20 @@
+{
+  "source": "installed Arch extra sync metadata; detached signatures verified with installed distro keyring",
+  "packages": {
+    "postgresql": {
+      "filename": "postgresql-18.6-4-x86_64.pkg.tar.zst",
+      "sha256": "005afa838b458df780a9df689d10674decb6e03aa8005af7b703299a50d17f8e",
+      "url": "https://archive.archlinux.org/packages/p/postgresql/postgresql-18.6-4-x86_64.pkg.tar.zst"
+    },
+    "postgresql-libs": {
+      "filename": "postgresql-libs-18.6-4-x86_64.pkg.tar.zst",
+      "sha256": "6042ae7de8767112f039eeeb8a44bfc738a2d5a9387b811949a69d45a6f7c7b9",
+      "url": "https://archive.archlinux.org/packages/p/postgresql-libs/postgresql-libs-18.6-4-x86_64.pkg.tar.zst"
+    },
+    "valkey": {
+      "filename": "valkey-9.1.2-1-x86_64.pkg.tar.zst",
+      "sha256": "ad8b98764f9fd7b9241f029128548efa270e331c238da2715b57ad8b2f337de5",
+      "url": "https://archive.archlinux.org/packages/v/valkey/valkey-9.1.2-1-x86_64.pkg.tar.zst"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+   Compiling clang-sys v1.8.1
+    Checking parking_lot_core v0.9.12
+    Checking hyper v1.13.1
+    Checking parking_lot v0.12.5
+    Checking tokio-util v0.7.19
+    Checking hyper-util v0.1.22
+   Compiling bindgen v0.69.5
+    Checking tower v0.5.3
+    Checking futures-intrusive v0.5.0
+    Checking sqlx-core v0.8.6
+    Checking tower-http v0.6.11
+    Checking hyper-rustls v0.27.11
+    Checking axum v0.8.9
+   Compiling libsqlite3-sys v0.30.1
+    Checking reqwest v0.13.5
+    Checking sqlx-sqlite v0.8.6
+    Checking sqlx v0.8.6
+    Checking stalwart-community-mail-history v0.1.0 (/home/daniel/git/stalwart-mail-operations-v1.4.0/community/mail-history)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 7.72s

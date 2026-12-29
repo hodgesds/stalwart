@@ -1,0 +1,124 @@
+[
+  {
+    "component": "mail-history",
+    "check": "test",
+    "command": [
+      "cargo",
+      "+1.98.0",
+      "test",
+      "--manifest-path",
+      "community/mail-history/Cargo.toml",
+      "--offline",
+      "--locked",
+      "--all-targets"
+    ],
+    "exit": 0
+  },
+  {
+    "component": "mail-history",
+    "check": "clippy",
+    "command": [
+      "cargo",
+      "+1.98.0",
+      "clippy",
+      "--manifest-path",
+      "community/mail-history/Cargo.toml",
+      "--offline",
+      "--locked",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit": 0
+  },
+  {
+    "component": "mail-history",
+    "check": "build",
+    "command": [
+      "cargo",
+      "+1.98.0",
+      "build",
+      "--manifest-path",
+      "community/mail-history/Cargo.toml",
+      "--offline",
+      "--locked"
+    ],
+    "exit": 0
+  },
+  {
+    "component": "mail-history",
+    "check": "fmt",
+    "command": [
+      "cargo",
+      "+1.98.0",
+      "fmt",
+      "--manifest-path",
+      "community/mail-history/Cargo.toml",
+      "--",
+      "--check"
+    ],
+    "exit": 0
+  },
+  {
+    "component": "delivery-feedback",
+    "check": "test",
+    "command": [
+      "cargo",
+      "+1.98.0",
+      "test",
+      "--manifest-path",
+      "community/delivery-feedback/Cargo.toml",
+      "--offline",
+      "--locked",
+      "--all-targets"
+    ],
+    "exit": 0
+  },
+  {
+    "component": "delivery-feedback",
+    "check": "clippy",
+    "command": [
+      "cargo",
+      "+1.98.0",
+      "clippy",
+      "--manifest-path",
+      "community/delivery-feedback/Cargo.toml",
+      "--offline",
+      "--locked",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit": 0
+  },
+  {
+    "component": "delivery-feedback",
+    "check": "build",
+    "command": [
+      "cargo",
+      "+1.98.0",
+      "build",
+      "--manifest-path",
+      "community/delivery-feedback/Cargo.toml",
+      "--offline",
+      "--locked"
+    ],
+    "exit": 0
+  },
+  {
+    "component": "delivery-feedback",
+    "check": "fmt",
+    "command": [
+      "cargo",
+      "+1.98.0",
+      "fmt",
+      "--manifest-path",
+      "community/delivery-feedback/Cargo.toml",
+      "--",
+      "--check"
+    ],
+    "exit": 0
+  }
+]

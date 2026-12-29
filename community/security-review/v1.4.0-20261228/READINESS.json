@@ -1,0 +1,317 @@
+{
+  "version": 1,
+  "generated_at": "2026-12-29T03:10:24.779726+00:00",
+  "status": "companion_slice_passed",
+  "upstream_version": "1.4.0",
+  "upstream_commit": "8bfeff87acb50e58a4a101fc65802dee424736d6",
+  "publication_checkpoint": "b64b5c27f88972d7aa31a06a78d3d067ff764e20",
+  "scope": "Fresh lock scans, exact SQLite-only and tested four-feature graphs, source comparison and actual1.4 companion interoperability; no whole-server or optimized-release attestation",
+  "historical_evidence": "../2026-12-28/REVIEW.json remains v1.3.2 evidence",
+  "companion_files": {
+    "tracked_count": 137,
+    "changed_from_frozen_v1_3_2": [
+      "community/delivery-feedback/Cargo.lock",
+      "community/mail-history/Cargo.lock",
+      "community/mail-history/Cargo.toml",
+      "community/mail-history/FEATURE_PLAN.md"
+    ],
+    "code_or_lock_changes_from_frozen_v1_3_2": [
+      "community/mail-history/Cargo.toml",
+      "community/mail-history/Cargo.lock",
+      "community/delivery-feedback/Cargo.lock"
+    ],
+    "other_changed_documentation": [
+      "community/mail-history/FEATURE_PLAN.md"
+    ]
+  },
+  "corrected_inherited_integration_gap": {
+    "files": [
+      "community/mail-history/Cargo.toml",
+      "community/mail-history/Cargo.lock",
+      "community/delivery-feedback/Cargo.lock"
+    ],
+    "change": "Align mail-history exact libc pin to existing operations/feedback0.2.192 and regenerate companion lock metadata; provisioning stays0.2.191",
+    "validation": {
+      "history_tests": 48,
+      "feedback_tests": 9,
+      "strict_all_target_clippy": true,
+      "build": true,
+      "fmt_check": true
+    }
+  },
+  "lockfiles_sha256": {
+    "Cargo.lock": "fb5c93ace4dcb20361603ddf9f018f20ddb449c8481784221977f4e4d8e36d11",
+    "community/mail-history/Cargo.lock": "2dc36da9a9a7d5b819dcb6cf07b1e854802bb716dd5bba9330712af46a098222",
+    "community/provisioning/Cargo.lock": "758c0e72a65be6677c0417ee3eaea3a9b4f6c7e9f3d7e6712688c9dc638dd71a",
+    "community/operations/Cargo.lock": "1048e4dc1521b4a906df68506d523916d605d92f638cde85276ea0de1c1da0d6",
+    "community/runtime-secrets/Cargo.lock": "2203502be6834fbe4e1656f937102da0d6c2126183cefee3aeed8e8fc15cf9f1",
+    "community/delivery-feedback/Cargo.lock": "cacfdb77b87a4e40d02ae425915fa6bb8bf184f6fde15a477aa5361379209d83"
+  },
+  "dependency_audit": {
+    "database_commit": "488409539a41dad06af92ce9b896740d80d25e19",
+    "database_commit_time": "2026-12-28T23:38:23+01:00",
+    "advisory_count": 1698,
+    "database_refreshed_on": "2026-12-28",
+    "raw_no_fetch_reports_omit_database_commit": true,
+    "ignored_advisories": [],
+    "reports": [
+      {
+        "component": "native",
+        "exit": 1,
+        "advisories": [
+          {
+            "id": "RUSTSEC-2026-0041",
+            "package": "lz4_flex",
+            "version": "0.10.0",
+            "patched": [
+              ">=0.11.6, <0.12.0",
+              ">=0.12.1"
+            ]
+          },
+          {
+            "id": "RUSTSEC-2023-0071",
+            "package": "rsa",
+            "version": "0.9.10",
+            "patched": [
+              ">=0.10.0"
+            ]
+          }
+        ],
+        "warnings": {
+          "unmaintained": 6
+        }
+      },
+      {
+        "component": "mail-history",
+        "exit": 1,
+        "advisories": [
+          {
+            "id": "RUSTSEC-2026-0459",
+            "package": "libsqlite3-sys",
+            "version": "0.30.1",
+            "patched": [
+              ">=0.39.0"
+            ]
+          }
+        ],
+        "warnings": {}
+      },
+      {
+        "component": "provisioning",
+        "exit": 1,
+        "advisories": [
+          {
+            "id": "RUSTSEC-2026-0459",
+            "package": "libsqlite3-sys",
+            "version": "0.30.1",
+            "patched": [
+              ">=0.39.0"
+            ]
+          }
+        ],
+        "warnings": {}
+      },
+      {
+        "component": "operations",
+        "exit": 1,
+        "advisories": [
+          {
+            "id": "RUSTSEC-2026-0459",
+            "package": "libsqlite3-sys",
+            "version": "0.30.1",
+            "patched": [
+              ">=0.39.0"
+            ]
+          }
+        ],
+        "warnings": {}
+      },
+      {
+        "component": "runtime-secrets",
+        "exit": 1,
+        "advisories": [
+          {
+            "id": "RUSTSEC-2026-0459",
+            "package": "libsqlite3-sys",
+            "version": "0.30.1",
+            "patched": [
+              ">=0.39.0"
+            ]
+          }
+        ],
+        "warnings": {}
+      },
+      {
+        "component": "delivery-feedback",
+        "exit": 1,
+        "advisories": [
+          {
+            "id": "RUSTSEC-2026-0459",
+            "package": "libsqlite3-sys",
+            "version": "0.30.1",
+            "patched": [
+              ">=0.39.0"
+            ]
+          }
+        ],
+        "warnings": {}
+      }
+    ],
+    "command": [
+      "cargo",
+      "audit",
+      "--db",
+      "OFFICIAL_RUSTSEC_DATABASE_AT_RECORDED_COMMIT",
+      "--no-fetch",
+      "--file",
+      "LOCKFILE",
+      "--json"
+    ],
+    "native_warning_graph_disposition": [
+      {
+        "kind": "unmaintained",
+        "package": "bincode",
+        "version": "2.0.1",
+        "in_selected_graph": true
+      },
+      {
+        "kind": "unmaintained",
+        "package": "chrono",
+        "version": "0.4.46",
+        "in_selected_graph": true
+      },
+      {
+        "kind": "unmaintained",
+        "package": "humantime",
+        "version": "2.4.0",
+        "in_selected_graph": false
+      },
+      {
+        "kind": "unmaintained",
+        "package": "paste",
+        "version": "1.0.15",
+        "in_selected_graph": false
+      },
+      {
+        "kind": "unmaintained",
+        "package": "rustls-pemfile",
+        "version": "2.2.0",
+        "in_selected_graph": true
+      },
+      {
+        "kind": "unmaintained",
+        "package": "unsafe-libyaml",
+        "version": "0.2.11",
+        "in_selected_graph": false
+      }
+    ]
+  },
+  "native_graph": {
+    "status": "completed_exact_selected_community_sqlite_graph",
+    "cargo_toolchain": "1.100.0",
+    "feature_selection": [
+      "-p",
+      "stalwart",
+      "--no-default-features",
+      "--features",
+      "sqlite"
+    ],
+    "commands": "feature-graphs/native-commands.json",
+    "package_tree": "feature-graphs/native-release-packages.txt",
+    "unique_package_versions": 506,
+    "lockfile_unchanged": true,
+    "active_relevant_versions": {
+      "lz4_flex": "1.0.1",
+      "rsa": "0.10.0",
+      "libsqlite3-sys": "0.41.0"
+    },
+    "native_sqlite_linkage": "bundled, via rusqlite0.44.0; distinct from companion unbundled systemSQLite",
+    "ammonia": {
+      "locked": "4.2.7",
+      "in_selected_graph": false,
+      "raw_advisory_reported": false
+    },
+    "raw_advisories_in_selected_graph": [],
+    "inactive_flagged_versions": [
+      {
+        "package": "lz4_flex",
+        "version": "0.10.0",
+        "advisory": "RUSTSEC-2026-0041"
+      },
+      {
+        "package": "rsa",
+        "version": "0.9.10",
+        "advisory": "RUSTSEC-2023-0071"
+      }
+    ],
+    "interpretation": "The complete selected tree and successful current-version reverse trees establish selected-package presence. Cargo1.100 absent-version reverse queries exit101 with package-ID-not-found diagnostics preserved; they are negative graph observations, not failed builds. Raw lock audit exit1 remains unsuppressed. This does not assess or enable protected optional features."
+  },
+  "companion_sqlite": {
+    "feature_graphs": "feature-graphs/*-sqlite-features.txt",
+    "bundled_sqlite": false,
+    "system_engine_minimum": "3.54.0",
+    "qualification": "Raw libsqlite3-sys0.30.1 advisory is retained; engine/runtime fence is a deployment qualification, not an ignored advisory or claim the lockfile is clean. Runtime-secrets does not open SQLite in its CLI path."
+  },
+  "native_api_acceptance": {
+    "status": "passed_for_owned_companion_suites",
+    "receipt": "NATIVE_COMPANION_ACCEPTANCE.json",
+    "certificates_groups_passed": 5,
+    "native_smtp_groups_passed": 5,
+    "external_consumer_api_groups_passed": 4,
+    "native_server_sha256": "0c0904544bd2a99850a93861d22951673ea5e8e1af83188cc61ace2df00acb88",
+    "fixture_sha256": "b950b011e17ede23e2bdda55c984ad131f329e7263592dff7bbe55aea926f804",
+    "companion_binary_sha256": {
+      "history": "dfa73047f4372f3731c2912932f82bb06e032caa2fb130edb2340aef0377e790",
+      "bridge": "afd550e49d3892f4269db91216a0244369cf4c068381f8d7ccc552780edbf317",
+      "certificate_test": "9371d93adbced219e5698925092c567b85f7772404bb0b48fb19c565a04b461a"
+    },
+    "external_receipt_sha256": "36e5d7b7a0780c3f1e86cba0231cdeb03dc00f51f905771ab6f8aabe1c828071",
+    "external_receipt_location": "Consuming application or private temporary evidence; not copied into this Stalwart artifact",
+    "native_capture_manifest_sha256": "ea2c7d438b89671ba4a26d833d50e8a82e2e2e6802b3314314d70699909d8358",
+    "parent_owned_native_suites": "Parent reports21 SCIM/quota, recovery and console groups passed using the same native/fixture/history binaries; companion reviewer did not rerun these suites. Their receipts remain separately owned."
+  },
+  "limitations": [
+    "No live cloud, Google, mail, DNS or ACME services used.",
+    "No protected SEL implementation inspected or tested.",
+    "No rebase/index/commit/native Cargo.lock edits by companion reviewer.",
+    "Historical component tests apply only to byte-identical source/lock configurations. Fresh owned native interoperability passed; optimized-release, capacity and production validation remain pending."
+  ],
+  "native_tested_debug_graph": {
+    "status": "completed",
+    "profile": "debug",
+    "cargo_toolchain": "1.100.0",
+    "feature_selection": [
+      "-p",
+      "stalwart",
+      "--no-default-features",
+      "--features",
+      "sqlite,postgres,mysql,redis"
+    ],
+    "commands": "feature-graphs/native-tested-debug-commands.json",
+    "package_tree": "feature-graphs/native-tested-debug-packages.txt",
+    "unique_package_versions": 557,
+    "server_sha256": "0c0904544bd2a99850a93861d22951673ea5e8e1af83188cc61ace2df00acb88",
+    "lockfile_unchanged": true,
+    "active_relevant_versions": {
+      "lz4_flex": "1.0.1",
+      "rsa": "0.10.0",
+      "libsqlite3-sys": "0.41.0"
+    },
+    "raw_flagged_older_versions_in_selected_graph": false,
+    "ammonia4_2_7_in_selected_graph": false,
+    "qualification": "Separate exact feature graph for the tested debug binary, preserving SQLite-only graph. Absent reverse-query diagnostics are retained alongside the complete successful tree."
+  },
+  "remaining_gates": [
+    "No optimized1.4 binary acceptance or capacity benchmark run in this slice.",
+    "No live ACME, served TLS/chain/revocation, cloud Drive/S3 or remote storage credential integration tested.",
+    "Host deployment ownership, systemSQLite>=3.54 for companions, Linux/proc availability and service credential enrollment remain operator prerequisites.",
+    "Raw native optional-version advisories and active maintenance warnings remain visible; companion SQLite-binding advisories retain their unbundled-engine qualifications."
+  ],
+  "other_native_checks_reported": {
+    "reported_by": "parent and native reviewer, not independently rerun by companion reviewer",
+    "parent_native_api_groups_passed": 21,
+    "native_ldap_tls_groups_passed": 8,
+    "native_strict_clippy": "passed per parent",
+    "scope_qualification": "These reported statuses supplement separate native evidence and are not included in the owned14 actual companion/consumer acceptance groups."
+  }
+}

@@ -10,7 +10,18 @@ use registry::schema::{prelude::ObjectType, structs};
 #[allow(unreachable_patterns)]
 impl BlobStore {
     pub async fn build(bp: &mut Bootstrap) -> Option<Self> {
-        let result = match bp.setting_infallible::<structs::BlobStore>().await {
+        let selected = bp.setting_infallible::<structs::BlobStore>().await;
+        if let Some(result) = crate::community_shards::blob_override(&selected).await {
+            return match result {
+                Ok(store) => Some(store),
+                Err(error) => {
+                    bp.build_error(ObjectType::BlobStore.singleton(), error);
+                    bp.has_fatal_errors = true;
+                    None
+                }
+            };
+        }
+        let result = match selected {
             structs::BlobStore::Default => return Some(BlobStore::Store(bp.data_store.clone())),
             #[cfg(feature = "foundationdb")]
             structs::BlobStore::FoundationDb(foundation_db_store) => {

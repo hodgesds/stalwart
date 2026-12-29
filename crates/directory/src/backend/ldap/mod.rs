@@ -13,6 +13,7 @@ pub mod config;
 pub mod failover;
 pub mod lookup;
 pub mod pool;
+pub mod replicas;
 
 pub struct LdapDirectory {
     pool: Pool<LdapConnectionManager>,

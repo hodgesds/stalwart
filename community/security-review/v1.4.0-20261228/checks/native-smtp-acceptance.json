@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "passed": 5,
+  "checks": [
+    "normal-native-mode-explicit-loopback-listeners-relay-dns-and-worker-role",
+    "disabled-attribution-control-and-real-native-authenticated-account-identity",
+    "real-durable-queue-authenticated-account-envelope-from-generated-ids-and-identity",
+    "wrong-account-sender-duplicate-body-only-malformed-domain-and-unauthenticated-traffic-unattributed",
+    "actual-loopback-remote250-550-450-and-native-delivery-otlp"
+  ],
+  "server_sha256": "0c0904544bd2a99850a93861d22951673ea5e8e1af83188cc61ace2df00acb88",
+  "fixture_sha256": "b950b011e17ede23e2bdda55c984ad131f329e7263592dff7bbe55aea926f804",
+  "otlp_requests": 13,
+  "otlp_records": 50,
+  "synthetic_remote_messages": 10,
+  "loopback_dns_queries": 0,
+  "source_files_changed": false,
+  "external_network": false,
+  "production_services": false,
+  "scope": "Actual native Community SMTP queue and OTLP; fake loopback MTA250/550/450 only; no live account or external SMTP/DNS/ACME.",
+  "harness_sha256": "680ccaf2503d69ec8ebfd5265f5d9d1b0906f7c85cd186a9bb0d7e1a77087246"
+}

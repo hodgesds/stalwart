@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-29",
+  "branch": "community/mail-operations-v1.4.0",
+  "base_head": "7e03d758a6712e9d8cd50bc693d721ca7e3497f5",
+  "uncommitted_changes_tested": true,
+  "artifact": {
+    "build": "debug Community --no-default-features --features sqlite",
+    "server_sha256": "2358bc3303deafd357b5a7ecdbc7ad988d05bc0f5df9d03a4c05abd8564a88ee",
+    "fixture_sha256": "b950b011e17ede23e2bdda55c984ad131f329e7263592dff7bbe55aea926f804",
+    "webui_sha256": "8b0151ec68e382c97be9f51d5ea7d6839f0ff3dea15d5763236cc8d9fbcba1dd"
+  },
+  "rust_tests": {
+    "http_management_passed": 11,
+    "native_client_passed": 1,
+    "failures": 0
+  },
+  "strict_clippy": {
+    "http_all_targets": true,
+    "common_all_targets": true
+  },
+  "format_check": true,
+  "diff_whitespace_check": true,
+  "policy_generator": "private/read-only output, ID decoding, no-overwrite and unsafe-origin denial checked",
+  "native_acceptance": {
+    "passed": true,
+    "checks": [
+      "native-api-key-account-allowlist-and-native-permission",
+      "native-feature-and-write-grants",
+      "pinned-origin-json-and-custom-header",
+      "private-scalar-redaction-and-edit-denial",
+      "atomic-native-edit-replay-and-stale-revision",
+      "operator-scoped-journal-and-unconfigured-feature",
+      "stock-webui-served-navigation-with-unchanged-source-bundle",
+      "real-native-OAuth-PKCE-login-and-authorized-session",
+      "native-OAuth-token-not-persisted-by-management",
+      "native-OAuth-authorized-redacted-settings-read",
+      "native-OAuth-certificate-query-with-bound-account-ID",
+      "native-OAuth-management-logout",
+      "stock-WebUI-navigation-to-community-management",
+      "native-key-revocation-enforced-on-next-request",
+      "unsafe-private-policy-fails-startup",
+      "credential-free-native-logs"
+    ],
+    "database": "disposable SQLite",
+    "mail_sent": false,
+    "production_data": false,
+    "systemd_jobs_executed": false
+  },
+  "browser_regression": {
+    "scope": "Client DOM, OAuth PKCE wiring and CSP against a synthetic loopback stub; native authorization is tested separately",
+    "checks": [
+      "private screens hidden before sign-in",
+      "same-origin OAuth popup completes S256 PKCE",
+      "no tokens in browser storage or URLs",
+      "screen opens: history",
+      "screen opens: recovery",
+      "screen opens: replicas",
+      "screen opens: shards",
+      "screen opens: directories",
+      "screen opens: provisioning",
+      "screen opens: backups",
+      "screen opens: certificates",
+      "screen opens: feedback",
+      "screen opens: secrets",
+      "screen opens: branding",
+      "mutation requires explicit confirmation",
+      "save sends JSON, pinned browser Origin and CSRF header",
+      "editor submits only changed approved fields",
+      "untrusted text is never rendered as HTML",
+      "fixed action has a unique confirmation-bound request ID",
+      "logout clears private state and rejects late responses",
+      "read-only operator cannot edit or save",
+      "read-only operator cannot start a job",
+      "responsive layout: 1280px",
+      "responsive layout: 390px",
+      "page exit clears management access"
+    ],
+    "viewports": [
+      1280,
+      390
+    ],
+    "passed": true
+  },
+  "protected_source_check": {
+    "baseCommit": "8bfeff87acb50e58a4a101fc65802dee424736d6",
+    "rustFilesChecked": 2874,
+    "protectedFilesChecked": 202,
+    "protectedSnippetsChecked": 2511,
+    "fullyProtectedFilesChecked": 93,
+    "changedTrackedFiles": 362,
+    "untrackedFiles": 17,
+    "failures": [],
+    "passed": true,
+    "scope": "Local byte-preservation check; not a license opinion or provenance proof."
+  },
+  "startup_observation": "One full-rehearsal readiness timeout occurred; an isolated retry passed. Root cause was not established. The harness labels initial/configured startup failures.",
+  "scope_limits": [
+    "Loopback disposable SQLite only; not a release/RocksDB/capacity/HA acceptance",
+    "No hardware MFA/passkey, external IdP or production credentials exercised",
+    "No real systemd backup/restore/renewal job executed",
+    "No production deployment, mail delivery, commit or push"
+  ],
+  "final_harness_recheck": true
+}

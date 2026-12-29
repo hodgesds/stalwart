@@ -3,11 +3,13 @@
 These local extensions target Stalwart **1.4.0** (`8bfeff87a`) on
 `community/mail-operations-v1.4.0`. They include native Community server paths
 and independent Rust companions. Protected Enterprise implementations, license
-gates, generated registry schemas and the upstream management UI are preserved.
+gates, generated registry schemas and the downloaded upstream UI bundle are preserved.
+The opt-in management integration adds a separate navigation shortcut to served admin HTML.
 New independently authored code is AGPL-3.0-only.
 
 | Component | Purpose | Instructions |
 | --- | --- | --- |
+| Management UI | Native sign-in, feature read/write grants, redacted settings, fixed jobs and independent branding | [management screens](native/COMMUNITY_MANAGEMENT.md) |
 | Native extensions | SQL blob replicas, filesystem/lookup shards, directory routing/LDAP failover, retained-mail recovery and a read-only operations console | [native](native/README.md) |
 | Mail history | Source-scoped OTLP observations, indexed history, dashboard, operational observations and durable outbound alerts | [mail-history](mail-history/README.md) |
 | Operations | Coordinated encrypted local-store backup/verified restore, certificates, host health and durable operational reports | [operations](operations/README.md) |

@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Community mail management</title><link rel="stylesheet" href="/api/community/management/management.css"><script src="/api/community/management/management.js" defer></script></head>
+<body>
+<div class="shell">
+<aside class="sidebar"><a class="wordmark" href="/api/community/management"><span class="mark" aria-hidden="true">M</span><span><span id="brand-title">Mail operations</span><small>COMMUNITY EDITION</small></span></a><nav id="navigation" aria-label="Management sections" hidden></nav><div class="sidebar-footer"><span class="status-dot" aria-hidden="true"></span> Independent community tools<a href="/admin/">Stalwart administration</a></div></aside>
+<main>
+<header class="topbar"><span id="instance-label">Mail management</span><div class="session-controls"><span id="identity" hidden></span><button id="logout" class="secondary" hidden>Sign out</button></div></header>
+<section id="login" class="login-card">
+<span class="eyebrow">OPERATOR ACCESS</span><h1>Your mail infrastructure,<br>in one place.</h1><p>Manage delivery history, recovery, configuration and operations with your authorized Stalwart account.</p>
+<button id="signin" class="primary">Sign in with Stalwart</button>
+<p class="muted">Sign-in opens Stalwart’s authentication page. Your existing MFA and account restrictions apply.</p>
+<details><summary>Use a native operator API key</summary><form id="key-form"><label for="api-key">Stalwart-issued API key</label><input id="api-key" type="password" autocomplete="off" spellcheck="false" maxlength="128" placeholder="API_…" required><button class="secondary" type="submit">Open management</button></form><p class="muted">Use a dedicated key with only the permissions required for your work.</p></details>
+</section>
+<p id="message" class="message" role="status" aria-live="polite"></p>
+<section id="workspace" hidden><div class="page-heading"><div><span id="section-eyebrow" class="eyebrow">OVERVIEW</span><h1 id="section-title">Mail operations</h1><p id="section-description"></p></div><button id="refresh" class="secondary">Refresh</button></div><div id="content" aria-live="polite"></div></section>
+<footer>Access is checked by the server on every request. Configuration changes take effect after the relevant service restarts.</footer>
+</main></div>
+<dialog id="confirmation"><form id="confirmation-form"><span class="eyebrow">CONFIRM CHANGE</span><h2 id="confirmation-title"></h2><p id="confirmation-description"></p><label id="confirmation-label" for="confirmation-value"></label><input id="confirmation-value" autocomplete="off" spellcheck="false" required maxlength="80"><div class="dialog-actions"><button id="confirmation-cancel" class="secondary" type="button">Cancel</button><button id="confirmation-submit" type="submit">Confirm</button></div></form></dialog>
+</body></html>

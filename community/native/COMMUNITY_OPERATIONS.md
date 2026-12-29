@@ -15,9 +15,11 @@ upstream issues, PRs, security reports, advisories or pushes from this work.
 
 The console is **disabled by default**. It serves a public, data-free sign-in
 template at `/api/community/operations` only when explicitly configured. All data
-reads require both an actual Stalwart-issued native `API_` key and an explicit
-native operator account-ID allowlist entry with effective `sysAccountGet`.
-Basic/OAuth/query-string credentials are not accepted by this console. Native
+reads require a Stalwart-issued native API key or OAuth bearer token and an
+explicit native operator account-ID allowlist entry with effective `sysAccountGet`.
+Basic and query-string credentials are rejected. The standalone console UI still
+accepts API keys; the [management screens](COMMUNITY_MANAGEMENT.md) use native
+OAuth sign-in for the same fixed history source. Native
 permission/IP/expiry checks still apply; the existing authentication in-flight
 guard remains alive throughout a read. An allowed operator can read the entire
 fixed companion source, not only that operator's own mailbox. Treat this as an

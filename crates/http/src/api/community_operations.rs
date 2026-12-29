@@ -59,6 +59,7 @@ struct Policy {
 /// Call before accepting connections. The immutable policy remains disabled
 /// when unset; malformed or unsafe configuration is a startup error.
 pub fn startup() -> Result<(), String> {
+    super::community_management::startup()?;
     current().map(|_| ())
 }
 fn current() -> Result<Option<Arc<Policy>>, String> {
@@ -515,20 +516,9 @@ pub async fn handle(
     let Ok(_concurrency) = policy.concurrency.try_acquire() else {
         return Ok(failure(StatusCode::TOO_MANY_REQUESTS, "busy"));
     };
-    let bearer = req.headers().get_all(header::AUTHORIZATION).iter().count() == 1
-        && req
-            .headers()
-            .get(header::AUTHORIZATION)
-            .and_then(|value| value.to_str().ok())
-            .is_some_and(|value| {
-                value.starts_with("Bearer API_")
-                    && value.len() <= 128
-                    && value
-                        .bytes()
-                        .all(|byte| byte.is_ascii_alphanumeric() || b" _-".contains(&byte))
-            });
+    let bearer = super::community_management::bearer(req.headers());
     if !bearer {
-        return Ok(failure(StatusCode::UNAUTHORIZED, "native_api_key_required"));
+        return Ok(failure(StatusCode::UNAUTHORIZED, "native_bearer_required"));
     }
     let HttpAuthenticated {
         in_flight: _in_flight,

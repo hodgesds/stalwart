@@ -1065,6 +1065,18 @@ impl ParseHttp for Server {
                     )
                     .await?
                 {
+                    #[cfg(not(feature = "enterprise"))]
+                    let mut resource = resource;
+                    #[cfg(not(feature = "enterprise"))]
+                    if external == "admin"
+                        && resource.resource.content_type.starts_with("text/html")
+                        && let Some(contents) = crate::api::community_management::with_navigation(
+                            &resource.resource.contents,
+                        )
+                    {
+                        resource.resource.contents = contents.into();
+                        resource.no_cache = true;
+                    }
                     let response = resource
                         .resource
                         .into_http_response()

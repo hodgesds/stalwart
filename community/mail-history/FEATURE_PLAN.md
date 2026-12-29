@@ -3,7 +3,7 @@
 Independent local extensions target Stalwart **1.4.0** (`8bfeff87a`) on branch
 `community/mail-operations-v1.4.0`. Native code uses Community extension points;
 protected Enterprise implementations, licensing gates, generated registry schemas
-and the upstream management UI remain unchanged. Companions run separately.
+and the downloaded upstream management UI bundle remain unchanged. Companions run separately.
 See the [native guide](../native/README.md) for explicit startup policies.
 
 | Requested category | Implemented in the local fork | Remaining operational or product scope |
@@ -20,7 +20,8 @@ See the [native guide](../native/README.md) for explicit startup policies.
 | SCIM provisioning | Isolated Users subset over actual Community Account JMAP, durable identity mapping, ETags, deactivation, tombstones and administrator-owned quota policy. | Full SCIM conformance, groups, password enrollment, force-import, domain creation and real IdP acceptance. DELETE deactivates/tombstones; it does not purge mail or prove every established session disconnects. |
 | LDAP failover | Independent native verified-TLS peer group with transport-only retry, bounded deadlines and cooldowns. | Real directory/staging failure drills. Credential, missing-identity, authority and certificate failures stop authentication rather than switching authority. |
 | Deleted email/account mail recovery | Native pre-delete/pre-purge capture, dedicated-key encrypted finite retention, operator API, identity-bound native Inbox ingestion and durable restore receipts. | Recovery of account identity/settings, original folder/UID layout, other groupware data, distributed coordination and offline key/migration tooling. Uncertain restores require review. |
-| UI branding | Independent native operations console with title, accent and bounded local PNG; companion dashboard assets remain editable. | Upstream management UI branding remains unchanged. New console assets contain no private history or stored API credentials. |
+| Community management UI | Independent native sign-in/PKCE, feature read/write grants, redacted scalar editors, fixed systemd job triggers, per-operator receipts and an opt-in navigation shortcut from served admin HTML. | Host policy enrollment, real service authorization, reviewed restarts and staging. Topology, authorities, credentials and grants remain host-managed. See [management](../native/COMMUNITY_MANAGEMENT.md). |
+| UI branding | Independent management title/accent and native operations console title/accent/bounded local PNG; companion dashboard assets remain editable. | Upstream branding gates are unchanged. Our UI stores no API credentials in browser storage. |
 
 The selected isolation model is separate actual instances, processes/OS identities,
 databases, blob roots, recovery keys and administration credentials per business.

@@ -28,7 +28,7 @@ fn failure(error: Failure) -> HttpResponse {
     reply(status, json!({"error":error.code()}))
 }
 
-fn public_record(record: Record) -> Value {
+pub(super) fn public_record(record: Record) -> Value {
     json!({"id":record.id,"sourceAccountId":record.envelope.source.account_id,
         "sourceCreatedAt":record.envelope.source.created_at,"originalDocumentId":record.envelope.document_id,
         "capturedAt":record.envelope.created_at,"expiresAt":record.envelope.expires_at,"status":record.status,

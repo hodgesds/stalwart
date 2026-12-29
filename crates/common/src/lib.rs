@@ -86,6 +86,8 @@ use utils::{
 pub mod auth;
 pub mod brand;
 pub mod cache;
+#[cfg(not(feature = "enterprise"))]
+pub mod community_management_client;
 pub mod config;
 pub mod expr;
 pub mod gateway;

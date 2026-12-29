@@ -37,6 +37,7 @@ proposing these changes.
 | Filesystem blob and in-memory shards | `STALWART_COMMUNITY_SHARDS_FILE` | Explicit immutable slot ownership, identity guards and bounded operations. New blob layout requires empty roots; migration and online resharding are not automatic. See [shards](COMMUNITY_SHARDS.md). |
 | Domain directories and LDAP peer failover | `STALWART_COMMUNITY_DIRECTORIES_FILE` | Explicit domain authorities, no ambiguous/default authority fallback, verified LDAP TLS and transport-only bounded retries. See [directory routing](../native-directories/README.md). |
 | Deleted email and deleted-account mail retention | `STALWART_COMMUNITY_RECOVERY_FILE` | Explicit capture scope, dedicated encryption key, bounded retention/capacity, native operator authorization and durable restore claims. See [mail recovery](COMMUNITY_RECOVERY.md); identity/settings and groupware recovery are outside its scope. |
+| Management screens | `STALWART_COMMUNITY_MANAGEMENT_FILE` | Native sign-in plus explicit operator/feature grants, bounded scalar editors, durable fixed-unit jobs and independent branding. See [management](COMMUNITY_MANAGEMENT.md). |
 | Operations console | `STALWART_COMMUNITY_OPERATIONS_FILE` | Native operator/API-key authorization, fixed source and read-only companion credential, bounded proxying, public static shell and independent branding. See [console](COMMUNITY_OPERATIONS.md). |
 
 Use protected configuration directories and private files owned by the service

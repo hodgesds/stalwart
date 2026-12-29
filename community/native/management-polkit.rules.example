@@ -1,0 +1,12 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Install as a root-owned file in /etc/polkit-1/rules.d/ only after reviewing
+// these exact preinstalled, root-owned units and the service identity.
+polkit.addRule(function(action, subject) {
+    if (action.id === "org.freedesktop.systemd1.manage-units" &&
+        subject.user === "stalwart" &&
+        action.lookup("verb") === "start" &&
+        ["stalwart-community-backup.service", "stalwart-community-health.service"]
+            .indexOf(action.lookup("unit")) !== -1) {
+        return polkit.Result.YES;
+    }
+});

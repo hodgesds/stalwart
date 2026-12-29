@@ -12,8 +12,9 @@ The active compiler is pinned by `rust-toolchain.toml` to Rust 1.100.0, required
 by the v1.4.0 lockfile. Historical receipts below target v1.3.2 unless explicitly
 labeled otherwise; see [v1.4.0 integration](../REBASE_V1_4_0.md) for current evidence.
 
-The fork defaults to the full Community build, including all optional
-production backend/protocol integrations and the native management UI:
+The fork defaults to all 13 optional production backend/protocol integrations
+and the original AGPL3/SEL datastore edition. Its independent management UI,
+operations console, mail recovery and delivery-feedback attribution also run in that build:
 
 ```sh
 cargo build --release
@@ -39,13 +40,36 @@ on the build host. Check the kernel OOM log and any container/systemd memory
 limit to identify the actual constraint. A successful `cargo check` does not test
 release optimization or final linking.
 
-The pinned toolchain selects Rust **1.100**. `enterprise` and `dev_mode` remain
-explicit opt-ins; `--all-features` selects both and is not this Community build.
-Runtime policies and operator grants remain required. Existing stores created by
-the other edition are rejected by Stalwart; this default change does not migrate
-them. Explicit feature lists in packaging recipes override these Cargo defaults.
+The pinned toolchain selects Rust **1.100**. The default `enterprise` Cargo
+feature retains the database edition used by the fork before the full-backend
+defaults were introduced. It does not bypass upstream license checks. Independent
+management and recovery policies work in either build edition, and native
+permissions and explicit feature grants remain required. `dev_mode` is still an
+explicit opt-in; avoid `--all-features` for production.
 
-For the smaller four-backend artifact used in the historical acceptance tests:
+### Existing database edition
+
+If startup says the store was created by the **AGPL3/SEL** edition, use the current
+default build above. To make the edition choice explicit:
+
+```sh
+cargo build --release --locked -p stalwart --features enterprise
+```
+
+This compiles the new code with the same edition-specific registry schema and
+version marker as the existing store. It neither edits the marker nor disables
+the schema check. It is not a cross-edition migration. Before replacing the
+service executable, stop the service, install the newly built binary, and start
+it with the existing configuration and data paths.
+
+If a store was created by an **AGPL3-only** build, keep that edition instead by
+using `--no-default-features` and the required backend features, omitting
+`enterprise`. The independent SQL blob-replica extension still requires that
+AGPL3-only build; the original build-time restriction is retained. Do not reuse
+edition-specific raw backups or recovery state across editions without a tested
+migration. Explicit feature lists in packaging recipes override Cargo defaults.
+
+For the smaller AGPL3-only four-backend artifact used in the historical acceptance tests:
 
 ```sh
 CARGO_BUILD_JOBS=2 cargo +1.100.0 build --locked -p stalwart \

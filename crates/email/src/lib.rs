@@ -8,19 +8,7 @@
 
 pub mod cache;
 
-#[cfg(not(feature = "enterprise"))]
 pub mod community_recovery;
-
-#[cfg(feature = "enterprise")]
-pub mod community_recovery {
-    pub fn initialize() -> Result<(), &'static str> {
-        if std::env::var_os("STALWART_COMMUNITY_RECOVERY_FILE").is_some() {
-            Err("Community recovery policy is not supported in Enterprise builds")
-        } else {
-            Ok(())
-        }
-    }
-}
 
 pub mod identity;
 pub mod mailbox;

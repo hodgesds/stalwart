@@ -17,22 +17,25 @@ New independently authored code is AGPL-3.0-only.
 | Delivery feedback | Opt-in native sender attribution, private bounded correlations and durable source-scoped HTTP feedback | [delivery-feedback](delivery-feedback/README.md) |
 | Runtime secrets | Version-pinned KV2 enrollment and immutable private tmpfs credential generations | [runtime-secrets](runtime-secrets/README.md) |
 
-The fork defaults to a full Community build with every optional production
-backend/protocol integration, including the native management UI. Build with
-`cargo build --release` using the pinned Rust 1.100 toolchain. The build uses
-one Cargo/CMake job, disables release LTO and splits code generation into 16
-units to reduce peak memory; see the [build guidance](native/README.md).
-`enterprise` and `dev_mode` remain explicit opt-ins; do not use `--all-features`
-for this artifact.
+The fork defaults to all 13 optional production backend/protocol integrations
+and retains the original AGPL3/SEL datastore edition through Cargo's `enterprise`
+feature. The independently authored management UI, operations console, mail
+recovery and delivery-feedback attribution are also available in this build;
+upstream license checks are unchanged.
+Build with `cargo build --release` using the pinned Rust 1.100 toolchain. The
+build uses one Cargo/CMake job, disables release LTO and uses 16 codegen units to
+reduce peak memory; see the [build guidance](native/README.md).
 Private startup policies and operator grants still control runtime access.
-For a smaller build, use `--no-default-features` with the required backends.
+`dev_mode` remains an explicit opt-in; avoid `--all-features` for production.
 Explicit feature lists in packaging recipes override these Cargo defaults.
 Follow each component's validation instructions; compiling all backends does not
 establish live integration coverage for each one.
 
-Stalwart rejects databases created by the other edition. Changing build defaults
-does not migrate an existing Enterprise-created store; plan that transition
-separately before replacing a running binary.
+Stalwart rejects databases created by the other edition. Existing AGPL3/SEL stores
+keep their original format with the default build; no edition marker is rewritten.
+For stores created by an AGPL3-only build, select that edition explicitly with
+`--no-default-features` and the required backends, omitting `enterprise`. The
+independent SQL blob-replica extension remains limited to that AGPL3-only build.
 
 The selected business boundary is one actual Stalwart instance per business:
 separate OS identities/processes, data stores, blobs, administration credentials

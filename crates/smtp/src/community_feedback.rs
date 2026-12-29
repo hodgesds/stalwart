@@ -124,7 +124,7 @@ fn generated_id(id: &str, from: &str) -> bool {
             }
         })
 }
-/// Call once before starting listeners. Explicit opt-in is unavailable in Enterprise builds.
+/// Call once before starting listeners. The same private opt-in policy applies in either edition.
 pub fn initialize() -> Result<(), &'static str> {
     if POLICY.get().is_some() {
         return Ok(());
@@ -134,9 +134,6 @@ pub fn initialize() -> Result<(), &'static str> {
         Err(std::env::VarError::NotPresent) => None,
         Err(_) => return Err("invalid community delivery-feedback policy"),
     };
-    if cfg!(feature = "enterprise") && path.is_some() {
-        return Err("community delivery feedback requires a Community build");
-    }
     let policy = path
         .map(|path| private_read(Path::new(&path)).and_then(|bytes| Policy::parse(&bytes)))
         .transpose()

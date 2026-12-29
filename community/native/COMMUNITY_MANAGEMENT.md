@@ -1,15 +1,19 @@
 # Community management screens
 
-This independently authored UI is embedded in the Community server at
-`/api/community/management`. Build/install the updated server from
+This independently authored UI is embedded in this fork at
+`/api/community/management` in either build edition. Build/install the updated server from
 `community/mail-operations-v1.4.0`; an upstream binary does not contain it.
 It does not require an Enterprise key. No Enterprise gate or generated schema is changed.
 
-A plain `cargo build --release` in this fork includes these screens and every
-optional production backend/protocol integration. Do not use `--all-features`:
-that also selects `enterprise` and `dev_mode`. Private policies and native
-permissions still determine access. A store created by the other edition cannot
-be opened directly by this Community build.
+A plain `cargo build --release` includes these screens, every optional
+production backend/protocol integration and the original AGPL3/SEL datastore
+edition. `--features enterprise` makes that edition selection explicit when
+rebuilding for an existing AGPL3/SEL store. The independent screens, native
+sign-in client and served navigation shortcut work in either build edition;
+private policies and native permissions still determine access. Upstream license
+checks are preserved. Keep the build edition matched to the store as described in
+[the build guide](README.md#existing-database-edition). Do not use `--all-features`
+for production because it also selects `dev_mode`.
 
 The standard `/admin/` HTML includes a separate **Community management** shortcut
 when this feature is configured. The shortcut appears when the admin navigation
@@ -190,5 +194,14 @@ bundle, treated as a black box. No SMTP, DNS, production data or host jobs are u
 The local [2026-12-29 validation receipt](MANAGEMENT_VALIDATION_20261229.json)
 records the tested debug SQLite artifact and scope. It also records a transient
 readiness timeout followed by a passing isolated retry; this is not a production
-startup reliability or release/RocksDB acceptance. Build the Community server
-with the datastore features required by your host before installing it.
+startup reliability or release/RocksDB acceptance. Build the server with the
+datastore features and edition required by your host before installing it.
+
+The later 2026-12-29 edition-compatibility change passed full 13-backend compile
+checks in both build editions. In the AGPL3/SEL build with SQLite, 32 focused tests
+passed: 11 management, six operations, one native client, 10 recovery and four
+feedback attribution tests. Formatting and protected-source preservation checks
+also passed. These are compile/unit/loopback-proxy checks, not a production
+RocksDB startup, release-link validation or a cross-edition migration rehearsal.
+The earlier native/browser receipt remains scoped to its recorded AGPL3-only
+artifact.

@@ -7,8 +7,10 @@ for current results and deployment limits.
 This local AGPL Community implementation retains encrypted mail before the
 native `emails_delete` mutation and before account-destruction tasks unlink
 mail blobs. It is opt-in and independent of Enterprise archival code. Existing
-Enterprise implementations and licensing gates are unchanged; setting this
-policy in an Enterprise build rejects startup.
+Enterprise implementations and licensing gates are unchanged. This independent
+policy and its capture/restore hooks now work in either build edition. Keep the
+build edition matched to the native store and do not transplant recovery state
+between editions without a tested migration.
 
 It recovers retained RFC5322 content, received time and allowed keywords into
 the target account's Inbox using native `EmailIngest` and its quota checks.

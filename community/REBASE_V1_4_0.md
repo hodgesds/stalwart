@@ -82,12 +82,14 @@ CARGO_BUILD_JOBS=2 cargo +1.100.0 build --locked -p stalwart \
   --no-default-features --features sqlite,postgres,mysql,redis
 ```
 
-The command above reproduces the original four-backend acceptance artifact.
-The fork now defaults to a full Community build with all optional production
-backends/protocol integrations; `cargo build --release` uses that selection.
-`enterprise` and `dev_mode` are explicit opt-ins, so avoid `--all-features` for
-Community builds. This default change does not migrate stores created by the
-other edition. Protected implementations, snippets, license gates and generated
+The command above reproduces the original AGPL3-only four-backend acceptance
+artifact. The fork's current default build enables all optional production
+backends/protocol integrations and retains the original AGPL3/SEL datastore
+edition through the `enterprise` Cargo feature. Independent management screens,
+operations and mail recovery also work in that build. `dev_mode` remains an
+explicit opt-in; avoid `--all-features` for production. Keep the build edition
+matched to an existing store; no cross-edition migration or marker rewrite is
+performed. Protected implementations, snippets, license gates and generated
 schemas match this upstream release. The preservation check is a byte comparison,
 not a legal opinion or provenance proof.
 

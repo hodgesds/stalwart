@@ -95,7 +95,6 @@ impl Server {
             );
         }
 
-        #[cfg(not(feature = "enterprise"))]
         if let Some(client) = self
             .app_origin_policy(ctx.origin)
             .and_then(|policy| crate::community_management_client::client(client_id, policy))

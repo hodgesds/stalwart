@@ -62,18 +62,11 @@ async fn async_main() -> ExitCode {
 
     if email::community_recovery::initialize().is_err() {
         eprintln!(
-            "Community mail recovery startup policy rejected; verify the private configuration/key/directory and Community build."
+            "Community mail recovery startup policy rejected; verify the private configuration/key/directory."
         );
         return ExitCode::FAILURE;
     }
 
-    #[cfg(feature = "enterprise")]
-    if std::env::var_os("STALWART_COMMUNITY_OPERATIONS_FILE").is_some() {
-        eprintln!("Community operations policy requires a Community build.");
-        return ExitCode::FAILURE;
-    }
-
-    #[cfg(not(feature = "enterprise"))]
     if http::api::community_operations::startup().is_err() {
         eprintln!(
             "Community operations startup policy rejected; verify the private configuration and endpoint policy."
@@ -83,7 +76,7 @@ async fn async_main() -> ExitCode {
 
     if smtp::community_feedback::initialize().is_err() {
         eprintln!(
-            "Community delivery-feedback startup policy rejected; verify the private configuration and Community build."
+            "Community delivery-feedback startup policy rejected; verify the private configuration."
         );
         return ExitCode::FAILURE;
     }

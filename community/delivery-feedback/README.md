@@ -3,8 +3,9 @@
 This opt-in AGPL companion correlates native authenticated SMTP queue events with
 explicit per-recipient SMTP responses and publishes bounded, replay-safe observations
 to a configured feedback receiver. It never sends email, resets send markers, issues complaints, or
-infers a bounce from an infrastructure failure. Native server builds keep the
-existing Community feature selection; no Enterprise gate is enabled.
+infers a bounce from an infrastructure failure. The independently authored native
+attribution hook accepts the same private startup policy in either build edition;
+no upstream Enterprise gate is enabled or changed.
 
 ## Event path and authority
 

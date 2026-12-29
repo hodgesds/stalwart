@@ -209,7 +209,6 @@ impl AccountManagement for Server {
         account_id: Id,
         account: &Account,
     ) -> trc::Result<()> {
-        #[cfg(not(feature = "enterprise"))]
         Box::pin(email::community_recovery::before_account_destroy(
             self,
             account_id.document_id(),

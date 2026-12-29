@@ -171,23 +171,22 @@ Authorization headers and sensitive query values from all proxy/access logs.
 
 ## Native integration seams
 
-Root integration adds the Community-only module and exact path dispatch in
+Root integration adds the independent module and exact path dispatch in either build edition in
 [`api/mod.rs`](../../crates/http/src/api/mod.rs):
 
 ```rust
-#[cfg(not(feature = "enterprise"))]
 pub mod community_operations;
 // In the native management path match:
-#[cfg(not(feature = "enterprise"))]
 "community" if path.get(1).copied() == Some("operations") => {
     community_operations::handle(self, req, session).await
 }
 ```
 
-Before boot/listeners, the Community build calls
+Before boot/listeners, either build edition calls
 `http::api::community_operations::startup()` and terminates with a fixed redacted
-error on failure. The native Enterprise build rejects this separate Community
-configuration variable; no existing Enterprise gate is enabled or changed.
+error on failure. The same private-file validation, explicit operator grants and
+native permissions apply in both builds; no existing Enterprise gate is enabled
+or changed.
 `crates/http/Cargo.toml` adds only the already-locked reqwest 0.13 dependency using
 its existing rustls/http2/stream features; there are no package upgrades.
 

@@ -19,8 +19,11 @@ New independently authored code is AGPL-3.0-only.
 
 The fork defaults to a full Community build with every optional production
 backend/protocol integration, including the native management UI. Build with
-`cargo build --release` using the pinned Rust 1.100 toolchain. `enterprise` and
-`dev_mode` remain explicit opt-ins; do not use `--all-features` for this artifact.
+`cargo build --release` using the pinned Rust 1.100 toolchain. The build uses
+one Cargo/CMake job, disables release LTO and splits code generation into 16
+units to reduce peak memory; see the [build guidance](native/README.md).
+`enterprise` and `dev_mode` remain explicit opt-ins; do not use `--all-features`
+for this artifact.
 Private startup policies and operator grants still control runtime access.
 For a smaller build, use `--no-default-features` with the required backends.
 Explicit feature lists in packaging recipes override these Cargo defaults.

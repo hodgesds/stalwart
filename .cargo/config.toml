@@ -1,4 +1,10 @@
+[build]
+# Bound simultaneous Rust and jobserver-aware native compiler work.
+# Override with cargo -j or CARGO_BUILD_JOBS on larger build hosts.
+jobs = 1
+
 [env]
+CMAKE_BUILD_PARALLEL_LEVEL = { value = "1", force = false }
 RUST_MIN_STACK = "8388608"
 CFLAGS_aarch64_unknown_linux_gnu = "-moutline-atomics"
 CFLAGS_aarch64_unknown_linux_musl = "-moutline-atomics"

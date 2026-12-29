@@ -19,6 +19,26 @@ production backend/protocol integrations and the native management UI:
 cargo build --release
 ```
 
+The build defaults to one Cargo job and one CMake job. The release profile keeps
+optimization level 3, disables LTO and uses 16 codegen units to reduce peak build
+memory. This trades some whole-program optimization for a smaller compiler
+working set; it is not a guarantee that the full build fits a particular VM.
+Existing environment settings and `-j` can override the checked-in defaults.
+No optional backend or management feature is removed.
+
+For an older checkout with the previous memory-heavy profile, retry without
+clearing the build cache:
+
+```sh
+CARGO_BUILD_JOBS=1 CMAKE_BUILD_PARALLEL_LEVEL=1 CARGO_PROFILE_RELEASE_LTO=off CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16 cargo build --release --locked -p stalwart
+```
+
+If one compiler/linker process still exceeds available memory, build on a larger
+compatible machine and copy the resulting binary, or provision sufficient swap
+on the build host. Check the kernel OOM log and any container/systemd memory
+limit to identify the actual constraint. A successful `cargo check` does not test
+release optimization or final linking.
+
 The pinned toolchain selects Rust **1.100**. `enterprise` and `dev_mode` remain
 explicit opt-ins; `--all-features` selects both and is not this Community build.
 Runtime policies and operator grants remain required. Existing stores created by

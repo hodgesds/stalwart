@@ -17,10 +17,19 @@ New independently authored code is AGPL-3.0-only.
 | Delivery feedback | Opt-in native sender attribution, private bounded correlations and durable source-scoped HTTP feedback | [delivery-feedback](delivery-feedback/README.md) |
 | Runtime secrets | Version-pinned KV2 enrollment and immutable private tmpfs credential generations | [runtime-secrets](runtime-secrets/README.md) |
 
-Native extensions are disabled unless their private startup policy is configured.
-Build the native server with Rust 1.100 and `--no-default-features`; the upstream
-default feature set selects Enterprise. Follow each component's build and
-validation commands rather than assuming one feature combination tests all paths.
+The fork defaults to a full Community build with every optional production
+backend/protocol integration, including the native management UI. Build with
+`cargo build --release` using the pinned Rust 1.100 toolchain. `enterprise` and
+`dev_mode` remain explicit opt-ins; do not use `--all-features` for this artifact.
+Private startup policies and operator grants still control runtime access.
+For a smaller build, use `--no-default-features` with the required backends.
+Explicit feature lists in packaging recipes override these Cargo defaults.
+Follow each component's validation instructions; compiling all backends does not
+establish live integration coverage for each one.
+
+Stalwart rejects databases created by the other edition. Changing build defaults
+does not migrate an existing Enterprise-created store; plan that transition
+separately before replacing a running binary.
 
 The selected business boundary is one actual Stalwart instance per business:
 separate OS identities/processes, data stores, blobs, administration credentials

@@ -49,9 +49,23 @@ tikv-jemallocator = "0.8"
 tikv-jemallocator = { version = "0.8", features = ["unprefixed_malloc_on_supported_platforms"] }
 
 [features]
-#default = ["sqlite", "postgres", "mysql", "rocks", "s3", "redis", "azure", "nats", "enterprise", "zenoh", "kafka"]
-#default = ["sqlite", "postgres", "mysql", "rocks", "s3", "redis", "azure", "nats", "enterprise"]
-default = ["rocks", "enterprise", "keep", "exchange"]
+# Full production Community build for this fork. Runtime policies still apply.
+# Enterprise and development mode are explicit opt-ins, not defaults.
+default = [
+    "sqlite",
+    "foundationdb",
+    "postgres",
+    "mysql",
+    "rocks",
+    "s3",
+    "redis",
+    "keep",
+    "azure",
+    "nats",
+    "zenoh",
+    "kafka",
+    "exchange",
+]
 sqlite = ["store/sqlite", "directory/sqlite"]
 foundationdb = ["store/foundationdb"]
 postgres = ["store/postgres", "directory/postgres"]

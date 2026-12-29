@@ -12,8 +12,20 @@ The active compiler is pinned by `rust-toolchain.toml` to Rust 1.100.0, required
 by the v1.4.0 lockfile. Historical receipts below target v1.3.2 unless explicitly
 labeled otherwise; see [v1.4.0 integration](../REBASE_V1_4_0.md) for current evidence.
 
-Build with Rust **1.100** and **without default features**. The upstream default
-feature set selects `enterprise`; it is not the Community artifact being tested:
+The fork defaults to the full Community build, including all optional
+production backend/protocol integrations and the native management UI:
+
+```sh
+cargo build --release
+```
+
+The pinned toolchain selects Rust **1.100**. `enterprise` and `dev_mode` remain
+explicit opt-ins; `--all-features` selects both and is not this Community build.
+Runtime policies and operator grants remain required. Existing stores created by
+the other edition are rejected by Stalwart; this default change does not migrate
+them. Explicit feature lists in packaging recipes override these Cargo defaults.
+
+For the smaller four-backend artifact used in the historical acceptance tests:
 
 ```sh
 CARGO_BUILD_JOBS=2 cargo +1.100.0 build --locked -p stalwart \

@@ -82,10 +82,14 @@ CARGO_BUILD_JOBS=2 cargo +1.100.0 build --locked -p stalwart \
   --no-default-features --features sqlite,postgres,mysql,redis
 ```
 
-Upstream default features select Enterprise; always disable them for this
-Community artifact. Protected implementations, snippets, license gates and
-generated schemas match this upstream release. The preservation check is a byte
-comparison, not a legal opinion or provenance proof.
+The command above reproduces the original four-backend acceptance artifact.
+The fork now defaults to a full Community build with all optional production
+backends/protocol integrations; `cargo build --release` uses that selection.
+`enterprise` and `dev_mode` are explicit opt-ins, so avoid `--all-features` for
+Community builds. This default change does not migrate stores created by the
+other edition. Protected implementations, snippets, license gates and generated
+schemas match this upstream release. The preservation check is a byte comparison,
+not a legal opinion or provenance proof.
 
 These checks use Linux, fresh disposable stores, private synthetic credentials
 and literal-loopback peers. No production state, external mail, DNS/ACME, cloud

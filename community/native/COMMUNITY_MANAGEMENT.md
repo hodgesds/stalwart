@@ -5,6 +5,12 @@ This independently authored UI is embedded in the Community server at
 `community/mail-operations-v1.4.0`; an upstream binary does not contain it.
 It does not require an Enterprise key. No Enterprise gate or generated schema is changed.
 
+A plain `cargo build --release` in this fork includes these screens and every
+optional production backend/protocol integration. Do not use `--all-features`:
+that also selects `enterprise` and `dev_mode`. Private policies and native
+permissions still determine access. A store created by the other edition cannot
+be opened directly by this Community build.
+
 The standard `/admin/` HTML includes a separate **Community management** shortcut
 when this feature is configured. The shortcut appears when the admin navigation
 is visible and opens a new tab. It does not share the standard UI's tokens.
